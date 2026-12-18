@@ -1,0 +1,2962 @@
+{
+  "status": "DECIDED",
+  "note": "Human-approved page selections and raw SHA-256 hashes are frozen before gold writing or retrieval; later changes require a dated D-001 note, including gold impact.",
+  "pages": [
+    {
+      "title": "Raspberry Pi computer hardware",
+      "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+      "path": "data/raw/Raspberry Pi computer hardware - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "babcd1a93fc422dabc786aca944091e0e0de07e81f60b0a65780bd48429d6d48",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "40-pin GPIO header",
+          "end": "RP1 products",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "gpio",
+              "text": "40-pin GPIO header"
+            },
+            {
+              "level": 3,
+              "id": "pin-layout",
+              "text": "Pin layout"
+            },
+            {
+              "level": 4,
+              "id": "gpio-pin-labels-and-positions",
+              "text": "GPIO pin labels and positions"
+            },
+            {
+              "level": 4,
+              "id": "gpio-pinout-map",
+              "text": "GPIO pinout map"
+            },
+            {
+              "level": 3,
+              "id": "pin-types",
+              "text": "Pin types"
+            },
+            {
+              "level": 3,
+              "id": "gpio-pin-inputs-outputs-and-communication-protocols",
+              "text": "GPIO pin inputs, outputs, and communication protocols"
+            },
+            {
+              "level": 4,
+              "id": "inputs",
+              "text": "Inputs"
+            },
+            {
+              "level": 4,
+              "id": "outputs",
+              "text": "Outputs"
+            },
+            {
+              "level": 4,
+              "id": "protocols",
+              "text": "Communication protocols (alternative functions)"
+            },
+            {
+              "level": 3,
+              "id": "pin-functions",
+              "text": "Pin functions"
+            },
+            {
+              "level": 3,
+              "id": "gpio-configuration",
+              "text": "GPIO configuration"
+            },
+            {
+              "level": 4,
+              "id": "gpio-permissions",
+              "text": "GPIO permissions"
+            },
+            {
+              "level": 4,
+              "id": "gpio-pads",
+              "text": "GPIO pads"
+            },
+            {
+              "level": 4,
+              "id": "power-on-states",
+              "text": "Power-on states"
+            },
+            {
+              "level": 4,
+              "id": "interrupts",
+              "text": "Interrupts"
+            },
+            {
+              "level": 3,
+              "id": "voltage-specifications",
+              "text": "Voltage specifications"
+            },
+            {
+              "level": 4,
+              "id": "bcm2835-bcm2836-bcm2837-and-rp3a0",
+              "text": "BCM2835, BCM2836, BCM2837, and RP3A0"
+            },
+            {
+              "level": 4,
+              "id": "bcm2711-products",
+              "text": "BCM2711 products"
+            },
+            {
+              "level": 4,
+              "id": "rp1-products",
+              "text": "RP1 products"
+            }
+          ]
+        },
+        {
+          "start": "Raspberry Pi boot EEPROM",
+          "end": "EEPROM write protect",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "raspberry-pi-boot-eeprom",
+              "text": "Raspberry Pi boot EEPROM"
+            },
+            {
+              "level": 3,
+              "id": "bootloader_reset",
+              "text": "Reset the Raspberry Pi bootloader"
+            },
+            {
+              "level": 4,
+              "id": "bootloader_diagnostics",
+              "text": "Diagnose bootloader issues"
+            },
+            {
+              "level": 4,
+              "id": "bootloader_reflash",
+              "text": "Reflash the bootloader"
+            },
+            {
+              "level": 3,
+              "id": "update-the-bootloader-configuration",
+              "text": "Update the bootloader configuration"
+            },
+            {
+              "level": 4,
+              "id": "read-the-current-bootloader-configuration",
+              "text": "Read the current bootloader configuration"
+            },
+            {
+              "level": 4,
+              "id": "read-the-configuration-from-an-bootloader-image",
+              "text": "Read the configuration from an bootloader image"
+            },
+            {
+              "level": 4,
+              "id": "editing-the-current-bootloader-configuration",
+              "text": "Editing the current bootloader configuration"
+            },
+            {
+              "level": 4,
+              "id": "applying-a-saved-configuration",
+              "text": "Applying a saved configuration"
+            },
+            {
+              "level": 3,
+              "id": "automaticupdates",
+              "text": "Automatic updates"
+            },
+            {
+              "level": 4,
+              "id": "rpi-eeprom-update",
+              "text": "rpi-eeprom-update"
+            },
+            {
+              "level": 4,
+              "id": "ab-bootloader-updates",
+              "text": "A/B bootloader updates"
+            },
+            {
+              "level": 5,
+              "id": "enable-ab-bootloader-updates",
+              "text": "Enable A/B bootloader updates"
+            },
+            {
+              "level": 3,
+              "id": "bootloader-release",
+              "text": "Bootloader release status"
+            },
+            {
+              "level": 4,
+              "id": "changing-the-bootloader-release",
+              "text": "Changing the bootloader release"
+            },
+            {
+              "level": 4,
+              "id": "updating-the-bootloader-configuration-in-an-bootloader-image-file",
+              "text": "Updating the bootloader configuration in an bootloader image file"
+            },
+            {
+              "level": 4,
+              "id": "recovery-bin",
+              "text": "recovery.bin"
+            },
+            {
+              "level": 4,
+              "id": "bootloader-update-files",
+              "text": "Bootloader update files"
+            },
+            {
+              "level": 4,
+              "id": "eeprom-write-protect",
+              "text": "EEPROM write protect"
+            }
+          ]
+        },
+        {
+          "start": "Network booting",
+          "end": "DHCP request/reply/ack sequence not correctly implemented",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "network-booting",
+              "text": "Network booting"
+            },
+            {
+              "level": 3,
+              "id": "network-boot-flow",
+              "text": "Network boot flow"
+            },
+            {
+              "level": 3,
+              "id": "debugging-network-boot-mode",
+              "text": "Debugging network boot mode"
+            },
+            {
+              "level": 4,
+              "id": "dhcp-request-reply",
+              "text": "DHCP request / reply"
+            },
+            {
+              "level": 4,
+              "id": "tftp-file-read",
+              "text": "TFTP file read"
+            },
+            {
+              "level": 3,
+              "id": "known-problems",
+              "text": "Known problems"
+            },
+            {
+              "level": 4,
+              "id": "dhcp-requests-time-out-after-five-tries",
+              "text": "DHCP requests time out after five tries"
+            },
+            {
+              "level": 4,
+              "id": "tftp-server-on-separate-subnet-not-supported",
+              "text": "TFTP server on separate subnet not supported"
+            },
+            {
+              "level": 4,
+              "id": "dhcp-relay-broken",
+              "text": "DHCP relay broken"
+            },
+            {
+              "level": 4,
+              "id": "raspberry-pi-boot-string",
+              "text": "Raspberry Pi boot string"
+            },
+            {
+              "level": 4,
+              "id": "dhcp-uuid-constant",
+              "text": "DHCP UUID constant"
+            },
+            {
+              "level": 4,
+              "id": "arp-check-can-fail-to-respond-in-the-middle-of-tftp-transaction",
+              "text": "ARP check can fail to respond in the middle of TFTP transaction"
+            },
+            {
+              "level": 4,
+              "id": "dhcp-requestreplyack-sequence-not-correctly-implemented",
+              "text": "DHCP request/reply/ack sequence not correctly implemented"
+            }
+          ]
+        },
+        {
+          "start": "Raspberry Pi bootloader configuration",
+          "end": "[config.txt] section",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "raspberry-pi-bootloader-configuration",
+              "text": "Raspberry Pi bootloader configuration"
+            },
+            {
+              "level": 3,
+              "id": "edit-the-configuration",
+              "text": "Edit the configuration"
+            },
+            {
+              "level": 3,
+              "id": "configuration-properties",
+              "text": "Configuration properties"
+            },
+            {
+              "level": 4,
+              "id": "BOOT_UART",
+              "text": "BOOT_UART"
+            },
+            {
+              "level": 4,
+              "id": "UART_BAUD",
+              "text": "UART_BAUD"
+            },
+            {
+              "level": 4,
+              "id": "WAKE_ON_GPIO",
+              "text": "WAKE_ON_GPIO"
+            },
+            {
+              "level": 4,
+              "id": "POWER_OFF_ON_HALT",
+              "text": "POWER_OFF_ON_HALT"
+            },
+            {
+              "level": 4,
+              "id": "WAIT_FOR_POWER_BUTTON",
+              "text": "WAIT_FOR_POWER_BUTTON"
+            },
+            {
+              "level": 4,
+              "id": "BOOT_ORDER",
+              "text": "BOOT_ORDER"
+            },
+            {
+              "level": 5,
+              "id": "boot_order-fields",
+              "text": "BOOT_ORDER fields"
+            },
+            {
+              "level": 5,
+              "id": "boot_order-examples",
+              "text": "BOOT_ORDER examples"
+            },
+            {
+              "level": 4,
+              "id": "BOOT_WATCHDOG_TIMEOUT",
+              "text": "BOOT_WATCHDOG_TIMEOUT"
+            },
+            {
+              "level": 4,
+              "id": "BOOT_WATCHDOG_PARTITION",
+              "text": "BOOT_WATCHDOG_PARTITION"
+            },
+            {
+              "level": 4,
+              "id": "MAX_RESTARTS",
+              "text": "MAX_RESTARTS"
+            },
+            {
+              "level": 4,
+              "id": "REBOOT_ON_FATAL_ERROR",
+              "text": "REBOOT_ON_FATAL_ERROR"
+            },
+            {
+              "level": 4,
+              "id": "SD_BOOT_MAX_RETRIES",
+              "text": "SD_BOOT_MAX_RETRIES"
+            },
+            {
+              "level": 4,
+              "id": "SD_OVERCURRENT_CHECK",
+              "text": "SD_OVERCURRENT_CHECK"
+            },
+            {
+              "level": 4,
+              "id": "SD_QUIRKS",
+              "text": "SD_QUIRKS"
+            },
+            {
+              "level": 4,
+              "id": "NET_BOOT_MAX_RETRIES",
+              "text": "NET_BOOT_MAX_RETRIES"
+            },
+            {
+              "level": 4,
+              "id": "DHCP_TIMEOUT",
+              "text": "DHCP_TIMEOUT"
+            },
+            {
+              "level": 4,
+              "id": "DHCP_REQ_TIMEOUT",
+              "text": "DHCP_REQ_TIMEOUT"
+            },
+            {
+              "level": 4,
+              "id": "TFTP_FILE_TIMEOUT",
+              "text": "TFTP_FILE_TIMEOUT"
+            },
+            {
+              "level": 4,
+              "id": "TFTP_IP",
+              "text": "TFTP_IP"
+            },
+            {
+              "level": 4,
+              "id": "TFTP_PREFIX",
+              "text": "TFTP_PREFIX"
+            },
+            {
+              "level": 4,
+              "id": "TFTP_PREFIX_STR",
+              "text": "TFTP_PREFIX_STR"
+            },
+            {
+              "level": 4,
+              "id": "PXE_OPTION43",
+              "text": "PXE_OPTION43"
+            },
+            {
+              "level": 4,
+              "id": "DHCP_OPTION97",
+              "text": "DHCP_OPTION97"
+            },
+            {
+              "level": 4,
+              "id": "MAC_ADDRESS",
+              "text": "MAC_ADDRESS"
+            },
+            {
+              "level": 4,
+              "id": "MAC_ADDRESS_OTP",
+              "text": "MAC_ADDRESS_OTP"
+            },
+            {
+              "level": 4,
+              "id": "static-ip-address-configuration",
+              "text": "Static IP address configuration"
+            },
+            {
+              "level": 5,
+              "id": "CLIENT_IP",
+              "text": "CLIENT_IP"
+            },
+            {
+              "level": 5,
+              "id": "SUBNET",
+              "text": "SUBNET"
+            },
+            {
+              "level": 5,
+              "id": "GATEWAY",
+              "text": "GATEWAY"
+            },
+            {
+              "level": 4,
+              "id": "DISABLE_HDMI",
+              "text": "DISABLE_HDMI"
+            },
+            {
+              "level": 4,
+              "id": "HDMI_DELAY",
+              "text": "HDMI_DELAY"
+            },
+            {
+              "level": 4,
+              "id": "ENABLE_SELF_UPDATE",
+              "text": "ENABLE_SELF_UPDATE"
+            },
+            {
+              "level": 4,
+              "id": "FREEZE_VERSION",
+              "text": "FREEZE_VERSION"
+            },
+            {
+              "level": 4,
+              "id": "HTTP_HOST",
+              "text": "HTTP_HOST"
+            },
+            {
+              "level": 4,
+              "id": "HTTP_PORT",
+              "text": "HTTP_PORT"
+            },
+            {
+              "level": 4,
+              "id": "HTTP_PATH",
+              "text": "HTTP_PATH"
+            },
+            {
+              "level": 4,
+              "id": "HTTP_CACERT_HASH",
+              "text": "HTTP_CACERT_HASH"
+            },
+            {
+              "level": 4,
+              "id": "IMAGER_REPO_URL",
+              "text": "IMAGER_REPO_URL"
+            },
+            {
+              "level": 4,
+              "id": "NET_INSTALL_ENABLED",
+              "text": "NET_INSTALL_ENABLED"
+            },
+            {
+              "level": 4,
+              "id": "NET_INSTALL_AT_POWER_ON",
+              "text": "NET_INSTALL_AT_POWER_ON"
+            },
+            {
+              "level": 4,
+              "id": "NET_INSTALL_KEYBOARD_WAIT",
+              "text": "NET_INSTALL_KEYBOARD_WAIT"
+            },
+            {
+              "level": 4,
+              "id": "NETCONSOLE",
+              "text": "NETCONSOLE – advanced logging"
+            },
+            {
+              "level": 5,
+              "id": "format",
+              "text": "Format"
+            },
+            {
+              "level": 4,
+              "id": "PARTITION",
+              "text": "PARTITION"
+            },
+            {
+              "level": 4,
+              "id": "PARTITION_WALK",
+              "text": "PARTITION_WALK"
+            },
+            {
+              "level": 4,
+              "id": "BOOTVAR0",
+              "text": "BOOTVAR0"
+            },
+            {
+              "level": 4,
+              "id": "PCIE_PROBE",
+              "text": "PCIE_PROBE"
+            },
+            {
+              "level": 4,
+              "id": "PSU_MAX_CURRENT",
+              "text": "PSU_MAX_CURRENT"
+            },
+            {
+              "level": 4,
+              "id": "USB_MSD_EXCLUDE_VID_PID",
+              "text": "USB_MSD_EXCLUDE_VID_PID"
+            },
+            {
+              "level": 4,
+              "id": "USB_MSD_DISCOVER_TIMEOUT",
+              "text": "USB_MSD_DISCOVER_TIMEOUT"
+            },
+            {
+              "level": 4,
+              "id": "USB_MSD_LUN_TIMEOUT",
+              "text": "USB_MSD_LUN_TIMEOUT"
+            },
+            {
+              "level": 4,
+              "id": "USB_MSD_PWR_OFF_TIME",
+              "text": "USB_MSD_PWR_OFF_TIME"
+            },
+            {
+              "level": 4,
+              "id": "USB_MSD_STARTUP_DELAY",
+              "text": "USB_MSD_STARTUP_DELAY"
+            },
+            {
+              "level": 4,
+              "id": "VL805",
+              "text": "VL805"
+            },
+            {
+              "level": 4,
+              "id": "XHCI_DEBUG",
+              "text": "XHCI_DEBUG"
+            },
+            {
+              "level": 4,
+              "id": "SDRAM_BANKLOW",
+              "text": "SDRAM_BANKLOW"
+            },
+            {
+              "level": 4,
+              "id": "config_txt",
+              "text": "[config.txt] section"
+            }
+          ]
+        },
+        {
+          "start": "Power supply",
+          "end": "Back-powering",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "power-supply",
+              "text": "Power supply"
+            },
+            {
+              "level": 3,
+              "id": "recommended-power-supplies",
+              "text": "Recommended power supplies"
+            },
+            {
+              "level": 3,
+              "id": "power-over-ethernet-poe-connector",
+              "text": "Power over Ethernet (PoE) connector"
+            },
+            {
+              "level": 3,
+              "id": "typical-power-requirements",
+              "text": "Typical power requirements"
+            },
+            {
+              "level": 5,
+              "id": null,
+              "text": "Extra PMIC features on Raspberry Pi 4, Raspberry Pi 5 and Compute Module 4"
+            },
+            {
+              "level": 4,
+              "id": "decrease-raspberry-pi-5-wattage-when-turned-off",
+              "text": "Decrease Raspberry Pi 5 wattage when turned off"
+            },
+            {
+              "level": 3,
+              "id": "power-supply-warnings",
+              "text": "Power supply warnings"
+            },
+            {
+              "level": 5,
+              "id": null,
+              "text": "Making a more resilient file system"
+            },
+            {
+              "level": 3,
+              "id": "power-supplies-and-raspberry-pi-os",
+              "text": "Power supplies and Raspberry Pi OS"
+            },
+            {
+              "level": 3,
+              "id": "back-powering",
+              "text": "Back-powering"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [
+        "GPIO pads control",
+        "Product compliance and safety",
+        "Frequency management and thermal control",
+        "Boot diagnostics",
+        "Raspberry Pi boot modes",
+        "USB boot modes",
+        "USB mass storage boot",
+        "GPIO boot mode",
+        "NVMe SSD boot",
+        "HTTP boot",
+        "Boot sequence",
+        "EEPROM boot flow",
+        "Display Parallel Interface (DPI)",
+        "Industrial use of the Raspberry Pi",
+        "OTP register and bit definitions",
+        "Raspberry Pi connector for PCIe",
+        "Power button",
+        "Real Time Clock (RTC)",
+        "Serial peripheral interface (SPI)",
+        "Universal Serial Bus (USB)",
+        "Raspberry Pi revision codes"
+      ],
+      "table_count": 112
+    },
+    {
+      "title": "Configuration",
+      "url": "https://www.raspberrypi.com/documentation/computers/configuration.html",
+      "path": "data/raw/Configuration - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "85bcc31be9a5460cfefb590af575eb9cd63c349ff4a57b06a019babb07db8f13",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Networking",
+          "end": "Configure your Raspberry Pi to use a proxy server",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "networking",
+              "text": "Networking"
+            },
+            {
+              "level": 3,
+              "id": "hostname",
+              "text": "Change the hostname"
+            },
+            {
+              "level": 3,
+              "id": "dhcp-ip",
+              "text": "Manage DHCP and static IP"
+            },
+            {
+              "level": 3,
+              "id": "network-priority",
+              "text": "Set network priority"
+            },
+            {
+              "level": 3,
+              "id": "predictable-names",
+              "text": "Enable or disable predictable network interface names"
+            },
+            {
+              "level": 3,
+              "id": "link-local",
+              "text": "Enable or disable link-local address fallback"
+            },
+            {
+              "level": 3,
+              "id": "proxy",
+              "text": "Configure your Raspberry Pi to use a proxy server"
+            }
+          ]
+        },
+        {
+          "start": "Wireless connection",
+          "end": "Connect Bluetooth peripherals",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "wireless-connection",
+              "text": "Wireless connection"
+            },
+            {
+              "level": 3,
+              "id": "wlan-country",
+              "text": "Enable wireless networking (set WLAN country)"
+            },
+            {
+              "level": 3,
+              "id": "find-networks",
+              "text": "Find networks"
+            },
+            {
+              "level": 3,
+              "id": "connect-to-wireless",
+              "text": "Connect to a wireless network"
+            },
+            {
+              "level": 3,
+              "id": "wlan-power",
+              "text": "Enable or disable WLAN power saving"
+            },
+            {
+              "level": 3,
+              "id": "bt",
+              "text": "Connect Bluetooth peripherals"
+            }
+          ]
+        },
+        {
+          "start": "Hardware communication",
+          "end": "Enable additional UARTs on Raspberry Pi 4, 400, CM4, and CM4S",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "hardware-communication",
+              "text": "Hardware communication"
+            },
+            {
+              "level": 3,
+              "id": "spi",
+              "text": "Enable or disable SPI"
+            },
+            {
+              "level": 3,
+              "id": "i2c",
+              "text": "Enable or disable I2C"
+            },
+            {
+              "level": 3,
+              "id": "one-wire",
+              "text": "Enable or disable the one-wire interface"
+            },
+            {
+              "level": 3,
+              "id": "serial-port",
+              "text": "Enable or disable serial port"
+            },
+            {
+              "level": 3,
+              "id": "uarts",
+              "text": "Configure UARTs"
+            },
+            {
+              "level": 4,
+              "id": "prerequisite-information",
+              "text": "Prerequisite information"
+            },
+            {
+              "level": 5,
+              "id": "uart-types",
+              "text": "UART types"
+            },
+            {
+              "level": 5,
+              "id": "primary-and-secondary-uart",
+              "text": "Primary and secondary UARTs"
+            },
+            {
+              "level": 5,
+              "id": "linux-device-names",
+              "text": "Linux device names"
+            },
+            {
+              "level": 5,
+              "id": "mini-uart-and-core-frequency",
+              "text": "Mini UART and core frequency"
+            },
+            {
+              "level": 4,
+              "id": "change-primary-uart",
+              "text": "Change the primary UART"
+            },
+            {
+              "level": 4,
+              "id": "disable-the-linux-serial-console",
+              "text": "Disable the Linux serial console"
+            },
+            {
+              "level": 4,
+              "id": "enable-early-console-for-linux",
+              "text": "Enable early console for Linux"
+            },
+            {
+              "level": 4,
+              "id": "configure-device-tree-overlays-for-uarts",
+              "text": "Configure Device Tree Overlays for UARTs"
+            },
+            {
+              "level": 5,
+              "id": "disable-bt-primary",
+              "text": "Disable Bluetooth and make UART0 primary"
+            },
+            {
+              "level": 5,
+              "id": "miniuart-bt-primary",
+              "text": "Switch Bluetooth to use mini UART and make UART0 primary"
+            },
+            {
+              "level": 5,
+              "id": "enable-additional-uarts-on-raspberry-pi-4-400-cm4-and-cm4s",
+              "text": "Enable additional UARTs on Raspberry Pi 4, 400, CM4, and CM4S"
+            }
+          ]
+        },
+        {
+          "start": "Boot behaviour",
+          "end": "Additional kernel command line entries",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "boot-behaviour",
+              "text": "Boot behaviour"
+            },
+            {
+              "level": 3,
+              "id": "console-or-desktop",
+              "text": "Boot to console or desktop"
+            },
+            {
+              "level": 3,
+              "id": "splash-screens",
+              "text": "Configure splash screens"
+            },
+            {
+              "level": 4,
+              "id": "show-or-remove-the-plymouth-splash-screen",
+              "text": "Show or remove the Plymouth splash screen"
+            },
+            {
+              "level": 4,
+              "id": "customise-the-early-boot-splash-screen",
+              "text": "Customise the early boot splash screen"
+            },
+            {
+              "level": 5,
+              "id": "apt-package",
+              "text": "Use the APT package"
+            },
+            {
+              "level": 5,
+              "id": "cli-splash",
+              "text": "Edit the cmdline.txt system file"
+            },
+            {
+              "level": 3,
+              "id": "cmdline",
+              "text": "Configure the kernel command line"
+            },
+            {
+              "level": 4,
+              "id": "access-and-edit-cmdline-txt",
+              "text": "Access and edit cmdline.txt"
+            },
+            {
+              "level": 4,
+              "id": "view-current-settings",
+              "text": "View current settings"
+            },
+            {
+              "level": 4,
+              "id": "define-core-parameters",
+              "text": "Define core parameters"
+            },
+            {
+              "level": 4,
+              "id": "additional-kernel-command-line-entries",
+              "text": "Additional kernel command line entries"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [
+        "Configuration methods",
+        "Desktop appearance",
+        "Audio and visual output",
+        "Keyboard, system, and localisation",
+        "User access and management",
+        "Remote access",
+        "Performance",
+        "LED behaviour",
+        "Firmware",
+        "External storage",
+        "Further reference"
+      ],
+      "table_count": 54
+    },
+    {
+      "title": "config.txt",
+      "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+      "path": "data/raw/config.txt - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "55489f3985679b75b50178820c65a227b60ce7af0ede70d1e8a8d893bb3ca9ee",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "What is config.txt?",
+          "end": "Conditional filtering",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "what-is-config-txt",
+              "text": "What is config.txt?"
+            },
+            {
+              "level": 3,
+              "id": "file-format",
+              "text": "File format"
+            },
+            {
+              "level": 3,
+              "id": "advanced-features",
+              "text": "Advanced features"
+            },
+            {
+              "level": 4,
+              "id": "include",
+              "text": "include"
+            },
+            {
+              "level": 4,
+              "id": "conditional-filtering",
+              "text": "Conditional filtering"
+            }
+          ]
+        },
+        {
+          "start": "autoboot.txt",
+          "end": "Committing or cancelling the update",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "autoboot-txt",
+              "text": "autoboot.txt"
+            },
+            {
+              "level": 3,
+              "id": "boot_partition",
+              "text": "boot_partition"
+            },
+            {
+              "level": 3,
+              "id": "connection-to-cmdline-txt-and-root-filesystem-selection",
+              "text": "Connection to cmdline.txt and root filesystem selection"
+            },
+            {
+              "level": 3,
+              "id": "tryboot_a_b",
+              "text": "tryboot_a_b"
+            },
+            {
+              "level": 3,
+              "id": "example-update-flow-for-ab-booting",
+              "text": "Example update flow for A/B booting"
+            },
+            {
+              "level": 4,
+              "id": "installing-the-update",
+              "text": "Installing the update"
+            },
+            {
+              "level": 4,
+              "id": "committing-or-cancelling-the-update",
+              "text": "Committing or cancelling the update"
+            }
+          ]
+        },
+        {
+          "start": "Common options",
+          "end": "power_force_3v3_pwm",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "common-options",
+              "text": "Common options"
+            },
+            {
+              "level": 3,
+              "id": "common-display-options",
+              "text": "Common display options"
+            },
+            {
+              "level": 4,
+              "id": "hdmi_enable_4kp60",
+              "text": "hdmi_enable_4kp60"
+            },
+            {
+              "level": 3,
+              "id": "common-hardware-configuration-options",
+              "text": "Common hardware configuration options"
+            },
+            {
+              "level": 4,
+              "id": "camera_auto_detect",
+              "text": "camera_auto_detect"
+            },
+            {
+              "level": 4,
+              "id": "display_auto_detect",
+              "text": "display_auto_detect"
+            },
+            {
+              "level": 4,
+              "id": "dtoverlay",
+              "text": "dtoverlay"
+            },
+            {
+              "level": 4,
+              "id": "dtparam",
+              "text": "dtparam"
+            },
+            {
+              "level": 4,
+              "id": "arm_boost",
+              "text": "arm_boost"
+            },
+            {
+              "level": 4,
+              "id": "power_force_3v3_pwm",
+              "text": "power_force_3v3_pwm"
+            }
+          ]
+        },
+        {
+          "start": "Boot Options",
+          "end": "program_jtag_lock",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "boot-options",
+              "text": "Boot Options"
+            },
+            {
+              "level": 3,
+              "id": "start_file-fixup_file",
+              "text": "start_file, fixup_file"
+            },
+            {
+              "level": 3,
+              "id": "cmdline",
+              "text": "cmdline"
+            },
+            {
+              "level": 3,
+              "id": "kernel",
+              "text": "kernel"
+            },
+            {
+              "level": 3,
+              "id": "arm_64bit",
+              "text": "arm_64bit"
+            },
+            {
+              "level": 3,
+              "id": "armstub",
+              "text": "armstub"
+            },
+            {
+              "level": 3,
+              "id": "ramfsfile",
+              "text": "ramfsfile"
+            },
+            {
+              "level": 3,
+              "id": "ramfsaddr",
+              "text": "ramfsaddr"
+            },
+            {
+              "level": 3,
+              "id": "initramfs",
+              "text": "initramfs"
+            },
+            {
+              "level": 3,
+              "id": "auto_initramfs",
+              "text": "auto_initramfs"
+            },
+            {
+              "level": 3,
+              "id": "disable_poe_fan",
+              "text": "disable_poe_fan"
+            },
+            {
+              "level": 3,
+              "id": "disable_splash",
+              "text": "disable_splash"
+            },
+            {
+              "level": 3,
+              "id": "enable_uart",
+              "text": "enable_uart"
+            },
+            {
+              "level": 3,
+              "id": "force_eeprom_read",
+              "text": "force_eeprom_read"
+            },
+            {
+              "level": 3,
+              "id": "os_prefix",
+              "text": "os_prefix"
+            },
+            {
+              "level": 3,
+              "id": "otg_mode-raspberry-pi-4-only",
+              "text": "otg_mode (Raspberry Pi 4 only)"
+            },
+            {
+              "level": 3,
+              "id": "overlay_prefix",
+              "text": "overlay_prefix"
+            },
+            {
+              "level": 3,
+              "id": "configuration-properties",
+              "text": "Configuration Properties"
+            },
+            {
+              "level": 4,
+              "id": "boot_ramdisk",
+              "text": "boot_ramdisk"
+            },
+            {
+              "level": 4,
+              "id": "boot_load_flags",
+              "text": "boot_load_flags"
+            },
+            {
+              "level": 4,
+              "id": "enable_rp1_uart",
+              "text": "enable_rp1_uart"
+            },
+            {
+              "level": 4,
+              "id": "pciex4_reset",
+              "text": "pciex4_reset"
+            },
+            {
+              "level": 4,
+              "id": "sha256",
+              "text": "sha256"
+            },
+            {
+              "level": 4,
+              "id": "uart_2ndstage",
+              "text": "uart_2ndstage"
+            },
+            {
+              "level": 4,
+              "id": "erase_eeprom",
+              "text": "erase_eeprom"
+            },
+            {
+              "level": 4,
+              "id": "set_reboot_arg1",
+              "text": "set_reboot_arg1"
+            },
+            {
+              "level": 4,
+              "id": "set_reboot_order",
+              "text": "set_reboot_order"
+            },
+            {
+              "level": 4,
+              "id": "kernel_watchdog_timeout",
+              "text": "kernel_watchdog_timeout"
+            },
+            {
+              "level": 4,
+              "id": "kernel_watchdog_partition",
+              "text": "kernel_watchdog_partition"
+            },
+            {
+              "level": 4,
+              "id": "eeprom_write_protect",
+              "text": "eeprom_write_protect"
+            },
+            {
+              "level": 4,
+              "id": "os_check",
+              "text": "os_check"
+            },
+            {
+              "level": 4,
+              "id": "bootloader_update",
+              "text": "bootloader_update"
+            },
+            {
+              "level": 3,
+              "id": "secure-boot-configuration-properties",
+              "text": "Secure Boot configuration properties"
+            },
+            {
+              "level": 5,
+              "id": null,
+              "text": "How to use Raspberry Pi Secure Boot"
+            },
+            {
+              "level": 4,
+              "id": "program_pubkey",
+              "text": "program_pubkey"
+            },
+            {
+              "level": 4,
+              "id": "revoke_devkey",
+              "text": "revoke_devkey"
+            },
+            {
+              "level": 4,
+              "id": "program_rpiboot_gpio",
+              "text": "program_rpiboot_gpio"
+            },
+            {
+              "level": 4,
+              "id": "program_jtag_lock",
+              "text": "program_jtag_lock"
+            }
+          ]
+        },
+        {
+          "start": "Conditional filters",
+          "end": "Combine conditional filters",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "conditional-filters",
+              "text": "Conditional filters"
+            },
+            {
+              "level": 3,
+              "id": "the-all-filter",
+              "text": "The [all] filter"
+            },
+            {
+              "level": 3,
+              "id": "model-filters",
+              "text": "Model filters"
+            },
+            {
+              "level": 3,
+              "id": "the-none-filter",
+              "text": "The [none] filter"
+            },
+            {
+              "level": 3,
+              "id": "the-expression-filter",
+              "text": "The expression filter"
+            },
+            {
+              "level": 4,
+              "id": "boot_arg1",
+              "text": "boot_arg1"
+            },
+            {
+              "level": 4,
+              "id": "cust_otpn",
+              "text": "cust_otpN"
+            },
+            {
+              "level": 4,
+              "id": "bootvar0",
+              "text": "bootvar0"
+            },
+            {
+              "level": 4,
+              "id": "boot_count",
+              "text": "boot_count"
+            },
+            {
+              "level": 4,
+              "id": "boot_partition-2",
+              "text": "boot_partition"
+            },
+            {
+              "level": 4,
+              "id": "partition",
+              "text": "partition"
+            },
+            {
+              "level": 3,
+              "id": "the-tryboot-filter",
+              "text": "The [tryboot] filter"
+            },
+            {
+              "level": 3,
+              "id": "the-edid-filter",
+              "text": "The [EDID=*] filter"
+            },
+            {
+              "level": 3,
+              "id": "the-serial-number-filter",
+              "text": "The serial number filter"
+            },
+            {
+              "level": 3,
+              "id": "the-gpio-filter",
+              "text": "The GPIO filter"
+            },
+            {
+              "level": 3,
+              "id": "combine-conditional-filters",
+              "text": "Combine conditional filters"
+            }
+          ]
+        },
+        {
+          "start": "Camera settings",
+          "end": "awb_auto_is_greyworld",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "camera-settings",
+              "text": "Camera settings"
+            },
+            {
+              "level": 3,
+              "id": "disable_camera_led",
+              "text": "disable_camera_led"
+            },
+            {
+              "level": 3,
+              "id": "awb_auto_is_greyworld",
+              "text": "awb_auto_is_greyworld"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [
+        "Onboard analogue audio (3.5 mm jack)",
+        "HDMI audio",
+        "GPIO control",
+        "Overclocking options",
+        "Memory options",
+        "Licence key and codec options",
+        "Video options"
+      ],
+      "table_count": 37
+    },
+    {
+      "title": "Compute Module hardware",
+      "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+      "path": "data/raw/Compute Module hardware - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "816b766a97cefd63c8d298e9c2b5305d467ac0075c96d11b7723fd7d2536a38f",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Compute Modules",
+          "end": "Compute Module 1",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "compute-modules",
+              "text": "Compute Modules"
+            },
+            {
+              "level": 3,
+              "id": "memory-storage-and-wireless-variants",
+              "text": "Memory, storage, and wireless variants"
+            },
+            {
+              "level": 3,
+              "id": "models",
+              "text": "Models"
+            },
+            {
+              "level": 3,
+              "id": "cm5",
+              "text": "Compute Module 5"
+            },
+            {
+              "level": 3,
+              "id": "cm4s",
+              "text": "Compute Module 4S"
+            },
+            {
+              "level": 3,
+              "id": "cm4",
+              "text": "Compute Module 4"
+            },
+            {
+              "level": 3,
+              "id": "cm3plus",
+              "text": "Compute Module 3+"
+            },
+            {
+              "level": 3,
+              "id": "cm3",
+              "text": "Compute Module 3"
+            },
+            {
+              "level": 3,
+              "id": "cm1",
+              "text": "Compute Module 1"
+            }
+          ]
+        },
+        {
+          "start": "Compute Module EEPROM bootloader",
+          "end": "Modify the bootloader configuration",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "compute-module-eeprom-bootloader",
+              "text": "Compute Module EEPROM bootloader"
+            },
+            {
+              "level": 3,
+              "id": "flash-compute-module-bootloader-eeprom",
+              "text": "Flash Compute Module bootloader EEPROM"
+            },
+            {
+              "level": 3,
+              "id": "flash-storage-devices-other-than-sd-cards",
+              "text": "Flash storage devices other than SD cards"
+            },
+            {
+              "level": 3,
+              "id": "update-the-compute-module-bootloader",
+              "text": "Update the Compute Module bootloader"
+            },
+            {
+              "level": 3,
+              "id": "modify-the-bootloader-configuration",
+              "text": "Modify the bootloader configuration"
+            }
+          ]
+        },
+        {
+          "start": "Wire peripherals",
+          "end": "Attach an ENC28J60 SPI Ethernet controller on Bank 0",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "wire-peripherals",
+              "text": "Wire peripherals"
+            },
+            {
+              "level": 3,
+              "id": "bcm283x-gpios",
+              "text": "BCM283x GPIOs"
+            },
+            {
+              "level": 3,
+              "id": "bcm283x-boot-process",
+              "text": "BCM283x boot process"
+            },
+            {
+              "level": 3,
+              "id": "device-tree",
+              "text": "Device Tree"
+            },
+            {
+              "level": 3,
+              "id": "dt-blob-bin",
+              "text": "dt-blob.bin"
+            },
+            {
+              "level": 3,
+              "id": "arm-linux-device-tree",
+              "text": "Arm Linux Device Tree"
+            },
+            {
+              "level": 3,
+              "id": "device-tree-source-and-compilation",
+              "text": "Device Tree source and compilation"
+            },
+            {
+              "level": 3,
+              "id": "device-tree-debugging",
+              "text": "Device Tree debugging"
+            },
+            {
+              "level": 3,
+              "id": "examples",
+              "text": "Examples"
+            },
+            {
+              "level": 4,
+              "id": "attach-an-i2c-rtc-to-bank-1-pins",
+              "text": "Attach an I2C RTC to Bank 1 pins"
+            },
+            {
+              "level": 4,
+              "id": "attach-an-enc28j60-spi-ethernet-controller-on-bank-0",
+              "text": "Attach an ENC28J60 SPI Ethernet controller on Bank 0"
+            }
+          ]
+        },
+        {
+          "start": "Attach a Camera Module",
+          "end": "GPIO pins for shutdown",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "attach-a-camera-module",
+              "text": "Attach a Camera Module"
+            },
+            {
+              "level": 3,
+              "id": "update-your-system",
+              "text": "Update your system"
+            },
+            {
+              "level": 3,
+              "id": "connect-one-camera",
+              "text": "Connect one camera"
+            },
+            {
+              "level": 3,
+              "id": "connect-two-cameras",
+              "text": "Connect two cameras"
+            },
+            {
+              "level": 3,
+              "id": "software",
+              "text": "Software"
+            },
+            {
+              "level": 4,
+              "id": "specify-which-camera-to-use",
+              "text": "Specify which camera to use"
+            },
+            {
+              "level": 3,
+              "id": "i2c-mapping-of-gpio-pins",
+              "text": "I2C mapping of GPIO pins"
+            },
+            {
+              "level": 4,
+              "id": "gpio-pins-for-shutdown",
+              "text": "GPIO pins for shutdown"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [
+        "Companion boards",
+        "CM5 and CM5IO accessories",
+        "Flash an image to a Compute Module",
+        "Attach a Touch Display LCD panel",
+        "Specifications"
+      ],
+      "table_count": 17
+    },
+    {
+      "title": "Camera Module hardware",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+      "path": "data/raw/Camera Module hardware - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "6230fe0d373c03840168700eb8d6e79d5036f719f150fc4acade910110a36195",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Camera Module hardware",
+          "end": "Camera connector pinout (22-pin)",
+          "inclusive": true,
+          "end_boundary": "end of article",
+          "expected_headings": [
+            {
+              "level": 1,
+              "id": null,
+              "text": "Camera Module hardware"
+            },
+            {
+              "level": 2,
+              "id": "about-the-camera-modules",
+              "text": "Camera Hardware"
+            },
+            {
+              "level": 3,
+              "id": "legacy-camera-modules",
+              "text": "Legacy Camera Modules"
+            },
+            {
+              "level": 2,
+              "id": "hardware-specification",
+              "text": "Hardware specifications"
+            },
+            {
+              "level": 2,
+              "id": "ir-filter",
+              "text": "IR filter"
+            },
+            {
+              "level": 3,
+              "id": "filter-removal",
+              "text": "Filter removal"
+            },
+            {
+              "level": 2,
+              "id": "mechanical-drawings-and-schematics",
+              "text": "Mechanical drawings and schematics"
+            },
+            {
+              "level": 2,
+              "id": "pinout-information",
+              "text": "Pinout information"
+            },
+            {
+              "level": 3,
+              "id": "locating-pin-1",
+              "text": "Locating pin 1"
+            },
+            {
+              "level": 3,
+              "id": "camera-connector-pinout-15-pin",
+              "text": "Camera connector pinout (15-pin)"
+            },
+            {
+              "level": 3,
+              "id": "camera-connector-pinout-22-pin",
+              "text": "Camera connector pinout (22-pin)"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [],
+      "table_count": 10
+    },
+    {
+      "title": "Camera Module software and installation",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+      "path": "data/raw/Camera Module software and installation - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "ed078de93c31c9802c0b72e5e6026ee408029443783ee2bedb0ae47e69d167c0",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Install a Raspberry Pi camera",
+          "end": "Step 4. Prepare the software",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "install-a-raspberry-pi-camera",
+              "text": "Install a Raspberry Pi camera"
+            },
+            {
+              "level": 3,
+              "id": "step-1-prepare",
+              "text": "Step 1. Prepare"
+            },
+            {
+              "level": 3,
+              "id": "step-2-connect-the-cable-to-your-raspberry-pi",
+              "text": "Step 2. Connect the cable to your Raspberry Pi"
+            },
+            {
+              "level": 3,
+              "id": "step-3-connect-the-cable-to-the-camera",
+              "text": "Step 3. Connect the cable to the camera"
+            },
+            {
+              "level": 3,
+              "id": "step-4-prepare-the-software",
+              "text": "Step 4. Prepare the software"
+            }
+          ]
+        },
+        {
+          "start": "rpicam-apps",
+          "end": "Dev packages",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "rpicam-apps",
+              "text": "rpicam-apps"
+            },
+            {
+              "level": 3,
+              "id": "libcamera",
+              "text": "libcamera"
+            },
+            {
+              "level": 3,
+              "id": "rpicam-hello",
+              "text": "rpicam-hello"
+            },
+            {
+              "level": 4,
+              "id": "display-an-image-sensor-preview",
+              "text": "Display an image sensor preview"
+            },
+            {
+              "level": 3,
+              "id": "rpicam-jpeg",
+              "text": "rpicam-jpeg"
+            },
+            {
+              "level": 3,
+              "id": "rpicam-still",
+              "text": "rpicam-still"
+            },
+            {
+              "level": 4,
+              "id": "encoders",
+              "text": "Encoders"
+            },
+            {
+              "level": 4,
+              "id": "capture-raw-images",
+              "text": "Capture raw images"
+            },
+            {
+              "level": 4,
+              "id": "capture-long-exposures",
+              "text": "Capture long exposures"
+            },
+            {
+              "level": 4,
+              "id": "create-a-time-lapse-video",
+              "text": "Create a time lapse video"
+            },
+            {
+              "level": 5,
+              "id": "stitch-images-together",
+              "text": "Stitch images together"
+            },
+            {
+              "level": 3,
+              "id": "rpicam-vid",
+              "text": "rpicam-vid"
+            },
+            {
+              "level": 4,
+              "id": "encoders-2",
+              "text": "Encoders"
+            },
+            {
+              "level": 4,
+              "id": "capture-high-framerate-video",
+              "text": "Capture high framerate video"
+            },
+            {
+              "level": 4,
+              "id": "libav-integration-with-rpicam-vid",
+              "text": "libav integration with rpicam-vid"
+            },
+            {
+              "level": 4,
+              "id": "low-latency-video-with-raspberry-pi-5",
+              "text": "Low latency video with Raspberry Pi 5"
+            },
+            {
+              "level": 3,
+              "id": "rpicam-raw",
+              "text": "rpicam-raw"
+            },
+            {
+              "level": 3,
+              "id": "rpicam-detect",
+              "text": "rpicam-detect"
+            },
+            {
+              "level": 3,
+              "id": "configuration",
+              "text": "Configuration"
+            },
+            {
+              "level": 4,
+              "id": "tuning-files",
+              "text": "Tweak camera behaviour with tuning files"
+            },
+            {
+              "level": 3,
+              "id": "use-multiple-cameras",
+              "text": "Use multiple cameras"
+            },
+            {
+              "level": 4,
+              "id": "software-camera-synchronisation",
+              "text": "Software Camera Synchronisation"
+            },
+            {
+              "level": 4,
+              "id": "wired-synchronisation",
+              "text": "Wired synchronisation"
+            },
+            {
+              "level": 5,
+              "id": "libcamera-configuration",
+              "text": "Libcamera configuration"
+            },
+            {
+              "level": 5,
+              "id": "starting-the-cameras",
+              "text": "Starting the cameras"
+            },
+            {
+              "level": 3,
+              "id": "install-libcamera-and-rpicam-apps",
+              "text": "Install libcamera and rpicam-apps"
+            },
+            {
+              "level": 4,
+              "id": "dependencies",
+              "text": "Dependencies"
+            },
+            {
+              "level": 4,
+              "id": "dev-packages",
+              "text": "Dev packages"
+            }
+          ]
+        },
+        {
+          "start": "rpicam-apps options reference",
+          "end": "gap",
+          "inclusive": true,
+          "end_boundary": "before next level-2 heading, or end of article",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "rpicam-apps-options-reference",
+              "text": "rpicam-apps options reference"
+            },
+            {
+              "level": 3,
+              "id": "common-options",
+              "text": "Common options"
+            },
+            {
+              "level": 4,
+              "id": "help",
+              "text": "help"
+            },
+            {
+              "level": 4,
+              "id": "version",
+              "text": "version"
+            },
+            {
+              "level": 4,
+              "id": "list-cameras",
+              "text": "list-cameras"
+            },
+            {
+              "level": 4,
+              "id": "camera",
+              "text": "camera"
+            },
+            {
+              "level": 4,
+              "id": "config",
+              "text": "config"
+            },
+            {
+              "level": 4,
+              "id": "timeout",
+              "text": "timeout"
+            },
+            {
+              "level": 4,
+              "id": "preview",
+              "text": "preview"
+            },
+            {
+              "level": 4,
+              "id": "fullscreen",
+              "text": "fullscreen"
+            },
+            {
+              "level": 4,
+              "id": "qt-preview",
+              "text": "qt-preview"
+            },
+            {
+              "level": 4,
+              "id": "preview-backend",
+              "text": "preview-backend"
+            },
+            {
+              "level": 4,
+              "id": "nopreview",
+              "text": "nopreview"
+            },
+            {
+              "level": 4,
+              "id": "info-text",
+              "text": "info-text"
+            },
+            {
+              "level": 4,
+              "id": "width-and-height",
+              "text": "width and height"
+            },
+            {
+              "level": 4,
+              "id": "viewfinder-width-and-viewfinder-height",
+              "text": "viewfinder-width and viewfinder-height"
+            },
+            {
+              "level": 4,
+              "id": "mode",
+              "text": "mode"
+            },
+            {
+              "level": 5,
+              "id": "packed-format-details",
+              "text": "Packed format details"
+            },
+            {
+              "level": 5,
+              "id": "unpacked-format-details",
+              "text": "Unpacked format details"
+            },
+            {
+              "level": 4,
+              "id": "viewfinder-mode",
+              "text": "viewfinder-mode"
+            },
+            {
+              "level": 4,
+              "id": "lores-width-and-lores-height",
+              "text": "lores-width and lores-height"
+            },
+            {
+              "level": 4,
+              "id": "hflip",
+              "text": "hflip"
+            },
+            {
+              "level": 4,
+              "id": "vflip",
+              "text": "vflip"
+            },
+            {
+              "level": 4,
+              "id": "rotation",
+              "text": "rotation"
+            },
+            {
+              "level": 4,
+              "id": "roi",
+              "text": "roi"
+            },
+            {
+              "level": 4,
+              "id": "hdr",
+              "text": "hdr"
+            },
+            {
+              "level": 3,
+              "id": "camera-control-options",
+              "text": "Camera control options"
+            },
+            {
+              "level": 4,
+              "id": "sharpness",
+              "text": "sharpness"
+            },
+            {
+              "level": 4,
+              "id": "contrast",
+              "text": "contrast"
+            },
+            {
+              "level": 4,
+              "id": "brightness",
+              "text": "brightness"
+            },
+            {
+              "level": 4,
+              "id": "saturation",
+              "text": "saturation"
+            },
+            {
+              "level": 4,
+              "id": "ev",
+              "text": "ev"
+            },
+            {
+              "level": 4,
+              "id": "shutter",
+              "text": "shutter"
+            },
+            {
+              "level": 4,
+              "id": "gain",
+              "text": "gain"
+            },
+            {
+              "level": 4,
+              "id": "metering",
+              "text": "metering"
+            },
+            {
+              "level": 4,
+              "id": "exposure",
+              "text": "exposure"
+            },
+            {
+              "level": 4,
+              "id": "awb",
+              "text": "awb"
+            },
+            {
+              "level": 4,
+              "id": "awbgains",
+              "text": "awbgains"
+            },
+            {
+              "level": 4,
+              "id": "denoise",
+              "text": "denoise"
+            },
+            {
+              "level": 4,
+              "id": "tuning-file",
+              "text": "tuning-file"
+            },
+            {
+              "level": 4,
+              "id": "autofocus-mode",
+              "text": "autofocus-mode"
+            },
+            {
+              "level": 4,
+              "id": "autofocus-range",
+              "text": "autofocus-range"
+            },
+            {
+              "level": 4,
+              "id": "autofocus-speed",
+              "text": "autofocus-speed"
+            },
+            {
+              "level": 4,
+              "id": "autofocus-window",
+              "text": "autofocus-window"
+            },
+            {
+              "level": 4,
+              "id": "lens-position",
+              "text": "lens-position"
+            },
+            {
+              "level": 4,
+              "id": "verbose",
+              "text": "verbose"
+            },
+            {
+              "level": 3,
+              "id": "output-file-options",
+              "text": "Output file options"
+            },
+            {
+              "level": 4,
+              "id": "output",
+              "text": "output"
+            },
+            {
+              "level": 4,
+              "id": "wrap",
+              "text": "wrap"
+            },
+            {
+              "level": 4,
+              "id": "flush",
+              "text": "flush"
+            },
+            {
+              "level": 4,
+              "id": "post-process-file",
+              "text": "post-process-file"
+            },
+            {
+              "level": 4,
+              "id": "buffer-count",
+              "text": "buffer-count"
+            },
+            {
+              "level": 4,
+              "id": "viewfinder-buffer-count",
+              "text": "viewfinder-buffer-count"
+            },
+            {
+              "level": 4,
+              "id": "metadata",
+              "text": "metadata"
+            },
+            {
+              "level": 4,
+              "id": "metadata-format",
+              "text": "metadata-format"
+            },
+            {
+              "level": 3,
+              "id": "image-options",
+              "text": "Image options"
+            },
+            {
+              "level": 4,
+              "id": "quality",
+              "text": "quality"
+            },
+            {
+              "level": 4,
+              "id": "exif",
+              "text": "exif"
+            },
+            {
+              "level": 4,
+              "id": "timelapse",
+              "text": "timelapse"
+            },
+            {
+              "level": 4,
+              "id": "framestart",
+              "text": "framestart"
+            },
+            {
+              "level": 4,
+              "id": "datetime",
+              "text": "datetime"
+            },
+            {
+              "level": 4,
+              "id": "timestamp",
+              "text": "timestamp"
+            },
+            {
+              "level": 4,
+              "id": "restart",
+              "text": "restart"
+            },
+            {
+              "level": 4,
+              "id": "immediate",
+              "text": "immediate"
+            },
+            {
+              "level": 4,
+              "id": "keypress",
+              "text": "keypress"
+            },
+            {
+              "level": 4,
+              "id": "signal",
+              "text": "signal"
+            },
+            {
+              "level": 4,
+              "id": "thumb",
+              "text": "thumb"
+            },
+            {
+              "level": 4,
+              "id": "encoding",
+              "text": "encoding"
+            },
+            {
+              "level": 4,
+              "id": "raw",
+              "text": "raw"
+            },
+            {
+              "level": 4,
+              "id": "latest",
+              "text": "latest"
+            },
+            {
+              "level": 4,
+              "id": "autofocus-on-capture",
+              "text": "autofocus-on-capture"
+            },
+            {
+              "level": 3,
+              "id": "video-options",
+              "text": "Video options"
+            },
+            {
+              "level": 4,
+              "id": "quality-2",
+              "text": "quality"
+            },
+            {
+              "level": 4,
+              "id": "bitrate",
+              "text": "bitrate"
+            },
+            {
+              "level": 4,
+              "id": "intra",
+              "text": "intra"
+            },
+            {
+              "level": 4,
+              "id": "profile",
+              "text": "profile"
+            },
+            {
+              "level": 4,
+              "id": "level",
+              "text": "level"
+            },
+            {
+              "level": 4,
+              "id": "codec",
+              "text": "codec"
+            },
+            {
+              "level": 4,
+              "id": "save-pts",
+              "text": "save-pts"
+            },
+            {
+              "level": 4,
+              "id": "keypress-2",
+              "text": "keypress"
+            },
+            {
+              "level": 4,
+              "id": "signal-2",
+              "text": "signal"
+            },
+            {
+              "level": 4,
+              "id": "initial",
+              "text": "initial"
+            },
+            {
+              "level": 4,
+              "id": "split",
+              "text": "split"
+            },
+            {
+              "level": 4,
+              "id": "segment",
+              "text": "segment"
+            },
+            {
+              "level": 4,
+              "id": "circular",
+              "text": "circular"
+            },
+            {
+              "level": 4,
+              "id": "inline",
+              "text": "inline"
+            },
+            {
+              "level": 4,
+              "id": "listen",
+              "text": "listen"
+            },
+            {
+              "level": 4,
+              "id": "frames",
+              "text": "frames"
+            },
+            {
+              "level": 4,
+              "id": "framerate",
+              "text": "framerate"
+            },
+            {
+              "level": 4,
+              "id": "low-latency",
+              "text": "low-latency"
+            },
+            {
+              "level": 4,
+              "id": "sync",
+              "text": "sync"
+            },
+            {
+              "level": 3,
+              "id": "libav-options",
+              "text": "libav options"
+            },
+            {
+              "level": 4,
+              "id": "libav-format",
+              "text": "libav-format"
+            },
+            {
+              "level": 4,
+              "id": "libav-audio",
+              "text": "libav-audio"
+            },
+            {
+              "level": 4,
+              "id": "audio-codec",
+              "text": "audio-codec"
+            },
+            {
+              "level": 4,
+              "id": "audio-bitrate",
+              "text": "audio-bitrate"
+            },
+            {
+              "level": 4,
+              "id": "audio-samplerate",
+              "text": "audio-samplerate"
+            },
+            {
+              "level": 4,
+              "id": "audio-device",
+              "text": "audio-device"
+            },
+            {
+              "level": 4,
+              "id": "av-sync",
+              "text": "av-sync"
+            },
+            {
+              "level": 3,
+              "id": "detection-options",
+              "text": "Detection options"
+            },
+            {
+              "level": 4,
+              "id": "object",
+              "text": "object"
+            },
+            {
+              "level": 4,
+              "id": "gap",
+              "text": "gap"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [
+        "Stream video over a network with rpicam-apps",
+        "Post-processing with rpicam-apps",
+        "Advanced rpicam-apps",
+        "Use a USB webcam",
+        "V4L2 drivers",
+        "Unicam",
+        "Troubleshooting",
+        "Getting help"
+      ],
+      "table_count": 48
+    },
+    {
+      "title": "Camera Module 2",
+      "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+      "path": "data/raw/Camera Module 2 - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "415fab4dbe645ae7ffc5a9e16064768a6db5985e47b4b15fe78b856d18bc9a27",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Camera Module 2",
+          "end": "Updating your Linux driver",
+          "inclusive": true,
+          "end_boundary": "end of article",
+          "expected_headings": [
+            {
+              "level": 1,
+              "id": null,
+              "text": "Camera Module 2"
+            },
+            {
+              "level": 2,
+              "id": "camera-module-2",
+              "text": "Camera Module 2"
+            },
+            {
+              "level": 2,
+              "id": "variants",
+              "text": "Variants"
+            },
+            {
+              "level": 2,
+              "id": "sensor-change",
+              "text": "Sensor change"
+            },
+            {
+              "level": 3,
+              "id": "identifying-the-sensor",
+              "text": "Identifying the sensor"
+            },
+            {
+              "level": 3,
+              "id": "updating-your-linux-driver",
+              "text": "Updating your Linux driver"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [],
+      "table_count": 0
+    },
+    {
+      "title": "High Quality Camera",
+      "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+      "path": "data/raw/High Quality Camera - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "b5ec34e1c3f8d5856a346f1f8913aeea0b1ae546ccbebf8c38a1cae2f3317969",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "High Quality Camera",
+          "end": "Driver configuration",
+          "inclusive": true,
+          "end_boundary": "end of article",
+          "expected_headings": [
+            {
+              "level": 1,
+              "id": null,
+              "text": "High Quality Camera"
+            },
+            {
+              "level": 2,
+              "id": "transmission-characteristics",
+              "text": "Transmission characteristics"
+            },
+            {
+              "level": 2,
+              "id": "hq-lenses",
+              "text": "Recommended lenses"
+            },
+            {
+              "level": 3,
+              "id": "ccs-lenses",
+              "text": "C/CS lenses"
+            },
+            {
+              "level": 3,
+              "id": "m12-lenses",
+              "text": "M12 lenses"
+            },
+            {
+              "level": 2,
+              "id": "synchronous-captures",
+              "text": "Synchronous captures"
+            },
+            {
+              "level": 3,
+              "id": "connecting-the-cameras",
+              "text": "Connecting the cameras"
+            },
+            {
+              "level": 3,
+              "id": "driver-configuration",
+              "text": "Driver configuration"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [],
+      "table_count": 4
+    },
+    {
+      "title": "Getting started",
+      "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+      "path": "data/raw/Getting started - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "86b3c0ff140d065326cd167357f80c68567a8ec29060955dbcf5c5aef63ca65b",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Getting started",
+          "end": "Resources",
+          "inclusive": true,
+          "end_boundary": "end of article",
+          "expected_headings": [
+            {
+              "level": 1,
+              "id": null,
+              "text": "Getting started"
+            },
+            {
+              "level": 2,
+              "id": "hardware-prerequisites",
+              "text": "Hardware prerequisites"
+            },
+            {
+              "level": 3,
+              "id": "boot-media",
+              "text": "Boot media"
+            },
+            {
+              "level": 4,
+              "id": "recommended-capacity",
+              "text": "Recommended minimum storage requirements"
+            },
+            {
+              "level": 4,
+              "id": "maximum-supported-capacity",
+              "text": "Maximum supported capacity"
+            },
+            {
+              "level": 4,
+              "id": "inserting-a-microsd-card",
+              "text": "Inserting a microSD card"
+            },
+            {
+              "level": 3,
+              "id": "equipment",
+              "text": "Equipment"
+            },
+            {
+              "level": 4,
+              "id": "input-peripherals",
+              "text": "Input peripherals (keyboard and mouse)"
+            },
+            {
+              "level": 5,
+              "id": "raspberry-pi-zero-usb-devices",
+              "text": "Raspberry Pi Zero USB devices"
+            },
+            {
+              "level": 5,
+              "id": "wireless-input-devices",
+              "text": "Wireless input devices"
+            },
+            {
+              "level": 4,
+              "id": "output-peripherals",
+              "text": "Output peripherals (display and audio)"
+            },
+            {
+              "level": 5,
+              "id": "displays",
+              "text": "Displays"
+            },
+            {
+              "level": 5,
+              "id": "audio",
+              "text": "Audio"
+            },
+            {
+              "level": 3,
+              "id": "power",
+              "text": "Power supply"
+            },
+            {
+              "level": 4,
+              "id": "recommended-power-supply",
+              "text": "Recommended power supply"
+            },
+            {
+              "level": 4,
+              "id": "connecting-to-power",
+              "text": "Connecting to power"
+            },
+            {
+              "level": 2,
+              "id": "networking",
+              "text": "Networking"
+            },
+            {
+              "level": 2,
+              "id": "setup",
+              "text": "Set up your Raspberry Pi"
+            },
+            {
+              "level": 3,
+              "id": "desktop-setup",
+              "text": "Standard (desktop) setup"
+            },
+            {
+              "level": 4,
+              "id": "step-1-prepare-your-boot-media",
+              "text": "Step 1. Prepare your boot media"
+            },
+            {
+              "level": 4,
+              "id": "step-2-connect-peripherals",
+              "text": "Step 2. Connect peripherals"
+            },
+            {
+              "level": 4,
+              "id": "step-3-connect-to-power",
+              "text": "Step 3. Connect to power"
+            },
+            {
+              "level": 4,
+              "id": "step-4-connect-to-a-network-optional",
+              "text": "Step 4. Connect to a network (optional)"
+            },
+            {
+              "level": 5,
+              "id": "connect-to-a-wireless-network",
+              "text": "Connect to a wireless network"
+            },
+            {
+              "level": 5,
+              "id": "connect-to-a-wired-network",
+              "text": "Connect to a wired network"
+            },
+            {
+              "level": 3,
+              "id": "headless-setup",
+              "text": "Headless (remote) setup"
+            },
+            {
+              "level": 4,
+              "id": "step-1-prepare-your-boot-media-2",
+              "text": "Step 1. Prepare your boot media"
+            },
+            {
+              "level": 4,
+              "id": "step-2-connect-to-power",
+              "text": "Step 2. Connect to power"
+            },
+            {
+              "level": 4,
+              "id": "step-3-connect-to-a-network",
+              "text": "Step 3. Connect to a network"
+            },
+            {
+              "level": 5,
+              "id": "connect-to-a-wireless-network-2",
+              "text": "Connect to a wireless network"
+            },
+            {
+              "level": 5,
+              "id": "headless-ethernet",
+              "text": "Connect to a wired network"
+            },
+            {
+              "level": 4,
+              "id": "step-4-access-your-raspberry-pi",
+              "text": "Step 4. Access your Raspberry Pi"
+            },
+            {
+              "level": 4,
+              "id": "manual-ssh-setup",
+              "text": "Manual setup for SSH"
+            },
+            {
+              "level": 2,
+              "id": "install",
+              "text": "Install an OS onto boot media"
+            },
+            {
+              "level": 3,
+              "id": "exceptions",
+              "text": "Exceptions"
+            },
+            {
+              "level": 3,
+              "id": "prerequisites",
+              "text": "Prerequisites"
+            },
+            {
+              "level": 3,
+              "id": "imager-install",
+              "text": "Install using Imager"
+            },
+            {
+              "level": 3,
+              "id": "network-install",
+              "text": "Install over the network"
+            },
+            {
+              "level": 2,
+              "id": "configuration",
+              "text": "Configuration"
+            },
+            {
+              "level": 3,
+              "id": "first-configuration",
+              "text": "Configuration on first boot"
+            },
+            {
+              "level": 4,
+              "id": "welcome-and-bluetooth",
+              "text": "Welcome and Bluetooth"
+            },
+            {
+              "level": 4,
+              "id": "country",
+              "text": "Country"
+            },
+            {
+              "level": 4,
+              "id": "user",
+              "text": "User"
+            },
+            {
+              "level": 4,
+              "id": "wireless-network",
+              "text": "Wireless network"
+            },
+            {
+              "level": 4,
+              "id": "default-browser",
+              "text": "Default browser"
+            },
+            {
+              "level": 4,
+              "id": "software-update",
+              "text": "Software update"
+            },
+            {
+              "level": 4,
+              "id": "finish",
+              "text": "Finish"
+            },
+            {
+              "level": 3,
+              "id": "configuration-changes",
+              "text": "Configuration changes"
+            },
+            {
+              "level": 2,
+              "id": "shutdown",
+              "text": "Shutdown options"
+            },
+            {
+              "level": 3,
+              "id": "desktop-shutdown",
+              "text": "Desktop shutdown options"
+            },
+            {
+              "level": 3,
+              "id": "open-shutdown-options-from-the-desktop",
+              "text": "Open shutdown options from the desktop"
+            },
+            {
+              "level": 3,
+              "id": "cmd-shutdown",
+              "text": "Shutdown options from the command line"
+            },
+            {
+              "level": 2,
+              "id": "troubleshooting",
+              "text": "Troubleshooting"
+            },
+            {
+              "level": 2,
+              "id": "next",
+              "text": "Next steps"
+            },
+            {
+              "level": 3,
+              "id": "recommended-applications",
+              "text": "Recommended applications"
+            },
+            {
+              "level": 3,
+              "id": "resources",
+              "text": "Resources"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [],
+      "table_count": 15
+    },
+    {
+      "title": "Remote access",
+      "url": "https://www.raspberrypi.com/documentation/computers/remote-access.html",
+      "path": "data/raw/Remote access - Raspberry Pi Documentation.html",
+      "retrieval_date": "2026-12-18",
+      "sha256": "a920a1d6dd11766974c6321c2128a2fedab4b76ac20260d3f9ebd1de8d4c7784",
+      "license": "CC BY-SA 4.0; eLinux-derived content may be CC BY-SA 3.0 (page-specific attribution pending review)",
+      "provenance": "saved by a human from a browser as HTML-only; may be a browser-serialized document, not byte-identical to the server response. Automated download was attempted and returned HTTP 403 (site blocks scripted requests; we did not circumvent it).",
+      "selection_status": "DECIDED; boundaries and SHA-256 frozen",
+      "included_heading_ranges": [
+        {
+          "start": "Network boot your Raspberry Pi",
+          "end": "Ethernet MAC address",
+          "inclusive": true,
+          "end_boundary": "before Configure a network boot server",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "network-boot-your-raspberry-pi",
+              "text": "Network boot your Raspberry Pi"
+            },
+            {
+              "level": 3,
+              "id": "configure-a-network-boot-client",
+              "text": "Configure a network boot client"
+            },
+            {
+              "level": 4,
+              "id": "raspberry-pi-3-model-b",
+              "text": "Raspberry Pi 3 Model B"
+            },
+            {
+              "level": 4,
+              "id": "raspberry-pi-4-model-b",
+              "text": "Raspberry Pi 4 Model B"
+            },
+            {
+              "level": 3,
+              "id": "ethernet-mac-address",
+              "text": "Ethernet MAC address"
+            }
+          ]
+        },
+        {
+          "start": "Network boot using IPv6",
+          "end": "Kernel Boot",
+          "inclusive": true,
+          "end_boundary": "before Test setup",
+          "expected_headings": [
+            {
+              "level": 2,
+              "id": "network-boot-using-ipv6",
+              "text": "Network boot using IPv6"
+            },
+            {
+              "level": 3,
+              "id": "how-it-works",
+              "text": "How it works"
+            },
+            {
+              "level": 4,
+              "id": "network-addresses",
+              "text": "Network addresses"
+            },
+            {
+              "level": 4,
+              "id": "tftp-address",
+              "text": "TFTP address"
+            },
+            {
+              "level": 4,
+              "id": "boot-process",
+              "text": "Boot process"
+            },
+            {
+              "level": 4,
+              "id": "kernel-boot",
+              "text": "Kernel Boot"
+            }
+          ]
+        }
+      ],
+      "excluded_sections": [
+        "Introduction to remote access",
+        "Find the IP address of your Raspberry Pi",
+        "Access a remote terminal with SSH",
+        "Screen share with VNC",
+        "Remote access with Raspberry Pi Connect",
+        "Share files with SCP",
+        "Synchronise folders between computers with rsync",
+        "Network File System (NFS)",
+        "Samba (SMB/CIFS)",
+        "Set up an Apache web server",
+        "Configure a network boot server",
+        "Set up NFS root",
+        "Test setup"
+      ],
+      "table_count": 17
+    }
+  ],
+  "freeze_date": "2026-12-18"
+}
