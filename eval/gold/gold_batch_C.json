@@ -1,0 +1,347 @@
+[
+  {
+    "question_id": "Q-C-01",
+    "conversation_id": "C-C-01",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "factual"
+    ],
+    "question": "Which official power supply should I get for a Pi 5?",
+    "answerable": true,
+    "evidence_snippets": [
+      "For Raspberry Pi 5, we recommend the 27 W USB-C Power Supply."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:power-supply-recommended-power-supplies:001",
+    "expected_facts": [
+      [
+        "27 W",
+        "27W"
+      ],
+      [
+        "USB-C"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-02",
+    "conversation_id": "C-C-01",
+    "turn": 2,
+    "split": "dev",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "What about the Pi 4 Model B?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Raspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply"
+    ],
+    "source_hint": "getting-started.md / getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+    "expected_facts": [
+      [
+        "15 W",
+        "15W"
+      ],
+      [
+        "USB-C"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "Which official power supply should I get for a Pi 5?",
+        "a": "27 W USB-C power supply."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-03",
+    "conversation_id": "C-C-02",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "factual"
+    ],
+    "question": "Which UART does the Pi 5 use by default for bootloader debug output?",
+    "answerable": true,
+    "evidence_snippets": [
+      "On Raspberry Pi 5, this is `UART10` by default, which is exposed on the debug UART connector."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001",
+    "expected_facts": [
+      [
+        "UART10"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-04",
+    "conversation_id": "C-C-02",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "Where is that output exposed on the Pi 4?",
+    "answerable": true,
+    "evidence_snippets": [
+      "On Raspberry Pi 4, the primary UART is exposed on GPIO 14 and 15."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001",
+    "expected_facts": [
+      [
+        "GPIO 14",
+        "GPIO14"
+      ],
+      [
+        "15"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "Which UART does the Pi 5 use by default for bootloader debug output?",
+        "a": "UART10 on the debug UART connector."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-05",
+    "conversation_id": "C-C-03",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "Which config.txt model filter covers the Pi 4B and Pi 400?",
+    "answerable": true,
+    "evidence_snippets": [
+      "`[pi4]` | 4B, 400, Compute Module 4, Compute Module 4S"
+    ],
+    "source_hint": "config_txt.md / config-txt:conditional-filters-model-filters:001",
+    "expected_facts": [
+      [
+        "[pi4]"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-06",
+    "conversation_id": "C-C-03",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "And for the Pi 5 and Pi 500?",
+    "answerable": true,
+    "evidence_snippets": [
+      "`[pi5]` | 5, 500, 500+, Compute Module 5"
+    ],
+    "source_hint": "config_txt.md / config-txt:conditional-filters-model-filters:001",
+    "expected_facts": [
+      [
+        "[pi5]"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "Which config.txt model filter covers the Pi 4B and Pi 400?",
+        "a": "[pi4]."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-07",
+    "conversation_id": "C-C-04",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "What config.txt setting hides the rainbow screen at startup?",
+    "answerable": true,
+    "evidence_snippets": [
+      "If `disable_splash` is set to `1`, the rainbow splash screen will not be shown on boot."
+    ],
+    "source_hint": "config_txt.md / config-txt:boot-options-disable-splash:001",
+    "expected_facts": [
+      [
+        "disable_splash=1",
+        "disable_splash = 1"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-08",
+    "conversation_id": "C-C-05",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "Which config.txt setting stops firmware reading the HAT EEPROM at power-up, and what value?",
+    "answerable": true,
+    "evidence_snippets": [
+      "config.txt > Boot Options > force_eeprom_read\n\nSet this option to `0` to prevent the firmware from trying to read an I2C HAT EEPROM"
+    ],
+    "source_hint": "config_txt.md / config-txt:boot-options-force-eeprom-read:001",
+    "expected_facts": [
+      [
+        "force_eeprom_read=0",
+        "force_eeprom_read = 0"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-09",
+    "conversation_id": "C-C-06",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "cross-section",
+      "exact-term"
+    ],
+    "question": "For bootloader UART debugging on a Pi 5, which default UART is used and what config.txt option also enables start.elf UART logging?",
+    "answerable": true,
+    "evidence_snippets": [
+      "On Raspberry Pi 5, this is `UART10` by default, which is exposed on the debug UART connector.",
+      "If `uart_2ndstage` is `1` then enable debug logging to the UART. This option also automatically enables UART logging in `start.elf`."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001; config_txt.md / config-txt:boot-options-configuration-properties-uart-2ndstage:001",
+    "expected_facts": [
+      [
+        "UART10"
+      ],
+      [
+        "uart_2ndstage=1",
+        "uart_2ndstage = 1"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-10",
+    "conversation_id": "C-C-07",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "cross-section",
+      "factual"
+    ],
+    "question": "For a Pi 4B, what official supply wattage is recommended and which PoE standard does its Ethernet jack support?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Raspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply",
+      "The Ethernet jack on Raspberry Pi 4B and 3B+ is PoE capable, supporting the IEEE 802.3af-2003 PoE standard."
+    ],
+    "source_hint": "getting-started.md / getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001; raspberry-pi.md / raspberry-pi:power-supply-power-over-ethernet-poe-connector:001",
+    "expected_facts": [
+      [
+        "15 W",
+        "15W"
+      ],
+      [
+        "802.3af"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-C-11",
+    "conversation_id": "C-C-08",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "What is the maximum permitted output voltage ripple of the official Pi 5 power supply?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five pages (no supporting chunk)",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "voltage ripple",
+      "ripple voltage",
+      "output ripple"
+    ],
+    "notes": "Near-miss: supply ratings are documented, ripple limit is not."
+  },
+  {
+    "question_id": "Q-C-12",
+    "conversation_id": "C-C-09",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "How many erase cycles is the Pi 4 boot EEPROM rated for?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five pages (no supporting chunk)",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "erase cycles",
+      "write cycles",
+      "EEPROM endurance"
+    ],
+    "notes": "Near-miss: EEPROM updates are documented, endurance is not."
+  },
+  {
+    "question_id": "Q-C-13",
+    "conversation_id": "C-C-10",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "factual"
+    ],
+    "question": "Where is network boot implemented on the Pi 4 and Pi 5?",
+    "answerable": true,
+    "evidence_snippets": [
+      "On Raspberry Pi 4 and 5, network booting is implemented in the second stage bootloader in the EEPROM."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:network-booting:001",
+    "expected_facts": [
+      [
+        "second stage",
+        "second-stage"
+      ],
+      [
+        "EEPROM"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  }
+]

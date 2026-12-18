@@ -1,0 +1,622 @@
+[
+  {
+    "question_id": "Q-B-01",
+    "conversation_id": "C-B-01",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "factual"
+    ],
+    "question": "which sensor do the newer Camera Module 2 boards use?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Camera modules manufactured from November 2026 use the Sony IMX355 sensor."
+    ],
+    "source_hint": "camera-module-2.md / camera-module-2:sensor-change:001",
+    "expected_facts": [
+      [
+        "IMX355"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-02",
+    "conversation_id": "C-B-01",
+    "turn": 2,
+    "split": "dev",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "what sensor did the older ones use before the change?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Camera Module 2s manufactured before November 2026 use the Sony IMX219 sensor."
+    ],
+    "source_hint": "camera-module-2.md / camera-module-2:sensor-change:001",
+    "expected_facts": [
+      [
+        "IMX219"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "which sensor do the newer Camera Module 2 boards use?",
+        "a": "Sony IMX355."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-03",
+    "conversation_id": "C-B-01",
+    "turn": 3,
+    "split": "dev",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "how can I check which one I have from terminal?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Run the following command:\n\nrpicam-hello --list-cameras\n\nThe terminal returns a list of connected cameras, including the sensor type."
+    ],
+    "source_hint": "camera-module-2.md / camera-module-2:sensor-change-identifying-the-sensor:001",
+    "expected_facts": [
+      [
+        "rpicam-hello --list-cameras"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "which sensor do the newer Camera Module 2 boards use?",
+        "a": "Sony IMX355."
+      },
+      {
+        "q": "what sensor did the older ones use before the change?",
+        "a": "Sony IMX219."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-04",
+    "conversation_id": "C-B-02",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "which cable do I need to hook an official camera up to a Pi 5?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Raspberry Pi 5, all Raspberry Pi Zero models, and Compute Module IO boards use the mini, 22-pin connector. For these boards, use the Standard-Mini camera cable."
+    ],
+    "source_hint": "camera-software.md / camera-software:install-a-raspberry-pi-camera-step-1-prepare:001",
+    "expected_facts": [
+      [
+        "Standard-Mini"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-05",
+    "conversation_id": "C-B-02",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "what about on a 4?",
+    "answerable": true,
+    "evidence_snippets": [
+      "For these boards, use the Standard-Standard camera cable provided with your camera."
+    ],
+    "source_hint": "camera-software.md / camera-software:install-a-raspberry-pi-camera-step-1-prepare:001",
+    "expected_facts": [
+      [
+        "Standard-Standard"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "which cable do I need to hook an official camera up to a Pi 5?",
+        "a": "Use a Standard-Mini camera cable."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-06",
+    "conversation_id": "C-B-02",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "how many pins does the connector on that board have?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Raspberry Pi flagship models up to and including Raspberry Pi 4 use the standard, 15-pin connector."
+    ],
+    "source_hint": "camera-software.md / camera-software:install-a-raspberry-pi-camera-step-1-prepare:001",
+    "expected_facts": [
+      [
+        "15-pin",
+        "15 pins"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "which cable do I need to hook an official camera up to a Pi 5?",
+        "a": "Use a Standard-Mini camera cable."
+      },
+      {
+        "q": "what about on a 4?",
+        "a": "Use a Standard-Standard camera cable."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-07",
+    "conversation_id": "C-B-03",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "conceptual"
+    ],
+    "question": "why does the HQ camera have an infrared filter?",
+    "answerable": true,
+    "evidence_snippets": [
+      "reduce the camera’s sensitivity to infrared light and help outdoor photos look more natural."
+    ],
+    "source_hint": "camera.md / camera:ir-filter:001",
+    "expected_facts": [
+      [
+        "reduce",
+        "reduces",
+        "lower",
+        "less"
+      ],
+      [
+        "infrared",
+        "IR"
+      ],
+      [
+        "natural"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-08",
+    "conversation_id": "C-B-03",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "which exact filter is it?",
+    "answerable": true,
+    "evidence_snippets": [
+      "The High Quality Camera uses a Hoya CM500 infrared filter."
+    ],
+    "source_hint": "high-quality-camera.md / high-quality-camera:transmission-characteristics:001",
+    "expected_facts": [
+      [
+        "Hoya CM500",
+        "CM500"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "why does the HQ camera have an infrared filter?",
+        "a": "It reduces infrared sensitivity and helps outdoor photos look more natural."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-09",
+    "conversation_id": "C-B-03",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "conceptual",
+      "follow-up"
+    ],
+    "question": "will taking it out affect my warranty?",
+    "answerable": true,
+    "evidence_snippets": [
+      "This action is permanent and voids the warranty."
+    ],
+    "source_hint": "high-quality-camera.md / high-quality-camera:transmission-characteristics:001",
+    "expected_facts": [
+      [
+        "voids the warranty",
+        "void your warranty",
+        "warranty is void",
+        "void the warranty"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "why does the HQ camera have an infrared filter?",
+        "a": "It reduces infrared sensitivity and helps outdoor photos look more natural."
+      },
+      {
+        "q": "which exact filter is it?",
+        "a": "Hoya CM500."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-10",
+    "conversation_id": "C-B-04",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "what command keeps the rpicam-hello preview running forever?",
+    "answerable": true,
+    "evidence_snippets": [
+      "A value of `0` runs the preview indefinitely:\n\n$ rpicam-hello --timeout 0"
+    ],
+    "source_hint": "camera-software.md / camera-software:rpicam-apps-rpicam-hello:001",
+    "expected_facts": [
+      [
+        "rpicam-hello --timeout 0"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-11",
+    "conversation_id": "C-B-04",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "and if I want no window at all?",
+    "answerable": true,
+    "evidence_snippets": [
+      "To suppress the preview window entirely, pass the `nopreview` flag:\n\n$ rpicam-hello -n"
+    ],
+    "source_hint": "camera-software.md / camera-software:rpicam-apps-rpicam-hello-display-an-image-sensor-preview:001",
+    "expected_facts": [
+      [
+        "rpicam-hello -n",
+        "rpicam-hello --nopreview"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "what command keeps the rpicam-hello preview running forever?",
+        "a": "Run rpicam-hello --timeout 0."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-12",
+    "conversation_id": "C-B-04",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "what unit is that timeout measured in?",
+    "answerable": true,
+    "evidence_snippets": [
+      "You can pass an optional duration (in milliseconds) with the `timeout` option."
+    ],
+    "source_hint": "camera-software.md / camera-software:rpicam-apps-rpicam-hello:001",
+    "expected_facts": [
+      [
+        "milliseconds",
+        "ms"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "what command keeps the rpicam-hello preview running forever?",
+        "a": "Run rpicam-hello --timeout 0."
+      },
+      {
+        "q": "and if I want no window at all?",
+        "a": "Run rpicam-hello -n."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-13",
+    "conversation_id": "C-B-05",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "factual"
+    ],
+    "question": "how long can the Camera Module 2 expose a photo for at most?",
+    "answerable": true,
+    "evidence_snippets": [
+      "It has adjustable focus and can record an exposure time of up to 11.76 seconds."
+    ],
+    "source_hint": "camera-module-2.md / camera-module-2:camera-module-2:001",
+    "expected_facts": [
+      [
+        "11.76 seconds",
+        "11.76 s"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-14",
+    "conversation_id": "C-B-05",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "factual",
+      "topic-switch"
+    ],
+    "question": "Which Pi models support the experimental IPv6 netboot feature?",
+    "answerable": true,
+    "evidence_snippets": [
+      "This only works on Raspberry Pi 4 and Compute Module 4."
+    ],
+    "source_hint": "remote-access.md / remote-access:network-boot-using-ipv6:001",
+    "expected_facts": [
+      [
+        "Raspberry Pi 4",
+        "Pi 4"
+      ],
+      [
+        "Compute Module 4",
+        "CM4"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "how long can the Camera Module 2 expose a photo for at most?",
+        "a": "11.76 seconds."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-15",
+    "conversation_id": "C-B-05",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "which DHCP server is suggested for that instead of dnsmasq?",
+    "answerable": true,
+    "evidence_snippets": [
+      "so for the time being you will have to use a different DHCP server such as ISC DHCP."
+    ],
+    "source_hint": "remote-access.md / remote-access:network-boot-using-ipv6-how-it-works:001",
+    "expected_facts": [
+      [
+        "ISC DHCP"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "how long can the Camera Module 2 expose a photo for at most?",
+        "a": "11.76 seconds."
+      },
+      {
+        "q": "Which Pi models support the experimental IPv6 netboot feature?",
+        "a": "Raspberry Pi 4 and Compute Module 4."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-16",
+    "conversation_id": "C-B-06",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "cross-section",
+      "factual"
+    ],
+    "question": "what is the HQ camera’s longest exposure and which overlay sets it as a wired sync sink?",
+    "answerable": true,
+    "evidence_snippets": [
+      "It can record an exposure time of up to 670.74 seconds.",
+      "Or for a sink:\n\ndtoverlay=imx477,always-on,sync-sink"
+    ],
+    "source_hint": "high-quality-camera.md / high-quality-camera:introduction:001; high-quality-camera.md / high-quality-camera:synchronous-captures-driver-configuration:001",
+    "expected_facts": [
+      [
+        "670.74 seconds",
+        "670.74 s"
+      ],
+      [
+        "dtoverlay=imx477,always-on,sync-sink"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": "The exposure limit also appears in the camera comparison table."
+  },
+  {
+    "question_id": "Q-B-17",
+    "conversation_id": "C-B-07",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "what overlay line sets an HQ camera as the wired sync source?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Append this line for a source camera:\n\ndtoverlay=imx477,always-on,sync-source"
+    ],
+    "source_hint": "high-quality-camera.md / high-quality-camera:synchronous-captures-driver-configuration:001",
+    "expected_facts": [
+      [
+        "dtoverlay=imx477,always-on,sync-source"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-18",
+    "conversation_id": "C-B-08",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "conceptual"
+    ],
+    "question": "does changing the filename extension in rpicam-still change the image format?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Use the `encoding` option to specify an output format. The file name passed to `output` has no impact on the output file type."
+    ],
+    "source_hint": "camera-software.md / camera-software:rpicam-apps-rpicam-still-encoders:001",
+    "expected_facts": [
+      [
+        "encoding"
+      ],
+      [
+        "no impact",
+        "no effect",
+        "does not",
+        "doesn’t",
+        "does not change"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-19",
+    "conversation_id": "C-B-09",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "factual"
+    ],
+    "question": "what is the I2C clock pin number on the 22-pin camera connector?",
+    "answerable": true,
+    "evidence_snippets": [
+      "20 | SCL | I2C Clock | Bidirectional, 3.3 V"
+    ],
+    "source_hint": "camera.md / camera:pinout-information-camera-connector-pinout-22-pin:003",
+    "expected_facts": [
+      [
+        "pin 20",
+        "20"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-B-20",
+    "conversation_id": "C-B-10",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "what filter thread diameter does the recommended 16 mm HQ telephoto lens have?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five Batch B pages",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "filter diameter",
+      "filter thread",
+      "thread diameter"
+    ],
+    "notes": "Near-miss retained after verification: the Recommended lenses tables specify resolution, image format, aperture, mount, field of view, back focal length, minimum object distance and external dimensions, but do not specify filter thread diameter. All three absent probes returned zero case-insensitive matches across the five Batch B pages."
+  },
+  {
+    "question_id": "Q-B-21",
+    "conversation_id": "C-B-11",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "what is the rated mating cycle count for the 22-pin CSI connector?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five Batch B pages",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "mating cycles",
+      "insertion cycles",
+      "connector durability"
+    ],
+    "notes": "Near-miss: connector model and pinout are present, but rated mating life is absent."
+  },
+  {
+    "question_id": "Q-B-22",
+    "conversation_id": "C-B-12",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "what is the IMX355 sensor read noise in electrons RMS?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five Batch B pages",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "read noise",
+      "readout noise",
+      "electrons rms"
+    ],
+    "notes": "Near-miss: sensor change and resolution are documented, but read noise is absent."
+  }
+]

@@ -12,6 +12,8 @@
 
 ## AI-generated and manually changed work
 
+Gold drafted by Claude in separate chat sessions from the parsed corpus; every item reviewed by the human; validated by eval/validate_gold.py
+
 - Task 1 files were agent-generated; the project brief was supplied by the human. Task 2 documentation and scaffold fixes were agent-generated from human directions. Human review is pending.
 
 ## Skills used

@@ -1,0 +1,668 @@
+[
+  {
+    "question_id": "Q-A-01",
+    "conversation_id": "C-A-01",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "factual"
+    ],
+    "question": "what RAM sizes can I buy the CM5 in?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Memory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM."
+    ],
+    "source_hint": "compute-module.md / compute-module:compute-modules-compute-module-5:001",
+    "expected_facts": [
+      [
+        "2 GB",
+        "2GB"
+      ],
+      [
+        "4 GB",
+        "4GB"
+      ],
+      [
+        "8 GB",
+        "8GB"
+      ],
+      [
+        "16 GB",
+        "16GB"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-02",
+    "conversation_id": "C-A-01",
+    "turn": 2,
+    "split": "dev",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "and the onboard storage choices?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Storage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory."
+    ],
+    "source_hint": "compute-module.md / compute-module:compute-modules-compute-module-5:001",
+    "expected_facts": [
+      [
+        "0 GB",
+        "0GB",
+        "CM5Lite",
+        "no onboard storage"
+      ],
+      [
+        "16 GB",
+        "16GB"
+      ],
+      [
+        "32 GB",
+        "32GB"
+      ],
+      [
+        "64 GB",
+        "64GB"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "what RAM sizes can I buy the CM5 in?",
+        "a": "CM5 comes with 2, 4, 8 or 16 GB of RAM."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-03",
+    "conversation_id": "C-A-01",
+    "turn": 3,
+    "split": "dev",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "what about the CM4, for RAM?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Memory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM."
+    ],
+    "source_hint": "compute-module.md / compute-module:compute-modules-compute-module-4:001",
+    "expected_facts": [
+      [
+        "1 GB",
+        "1GB"
+      ],
+      [
+        "2 GB",
+        "2GB"
+      ],
+      [
+        "4 GB",
+        "4GB"
+      ],
+      [
+        "8 GB",
+        "8GB"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "what RAM sizes can I buy the CM5 in?",
+        "a": "CM5 comes with 2, 4, 8 or 16 GB of RAM."
+      },
+      {
+        "q": "and the onboard storage choices?",
+        "a": "Its eMMC choices are 0 GB (CM5Lite), 16 GB, 32 GB and 64 GB."
+      }
+    ],
+    "absent_probes": [],
+    "notes": "Identical RAM sentence also occurs in CM4S; use CM4 chunk as source hint."
+  },
+  {
+    "question_id": "Q-A-04",
+    "conversation_id": "C-A-02",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "factual"
+    ],
+    "question": "how much current can one GPIO output supply?",
+    "answerable": true,
+    "evidence_snippets": [
+      "An individual GPIO pin can supply up to 16 mA to an attached device"
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001",
+    "expected_facts": [
+      [
+        "16 mA",
+        "16mA",
+        "16 milliamps"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-05",
+    "conversation_id": "C-A-02",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "and all of them together?",
+    "answerable": true,
+    "evidence_snippets": [
+      "all GPIO pins combined can supply a maximum total current of 50 mA."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001",
+    "expected_facts": [
+      [
+        "50 mA",
+        "50mA",
+        "50 milliamps"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "how much current can one GPIO output supply?",
+        "a": "One GPIO pin can supply up to 16 mA."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-06",
+    "conversation_id": "C-A-02",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "conceptual",
+      "follow-up"
+    ],
+    "question": "can I feed 5 volts into one of those?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Raspberry Pi GPIO pins operate at 3.3 V and aren’t 5 V tolerant."
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-inputs:001",
+    "expected_facts": [
+      [
+        "no",
+        "not 5 V tolerant",
+        "not 5V tolerant",
+        "never apply 5 V"
+      ],
+      [
+        "3.3 V",
+        "3.3V",
+        "3.3 volts"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "how much current can one GPIO output supply?",
+        "a": "One GPIO pin can supply up to 16 mA."
+      },
+      {
+        "q": "and all of them together?",
+        "a": "All GPIO pins combined can supply a maximum of 50 mA."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-07",
+    "conversation_id": "C-A-03",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "factual"
+    ],
+    "question": "what SD card size do you recommend for Raspberry Pi OS Lite?",
+    "answerable": true,
+    "evidence_snippets": [
+      "For Raspberry Pi OS Lite (a command-line-only version for headless setups), we recommend using an SD card with at least 8 GB of storage."
+    ],
+    "source_hint": "getting-started.md / getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+    "expected_facts": [
+      [
+        "8 GB",
+        "8GB",
+        "8 gigabytes"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-08",
+    "conversation_id": "C-A-03",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "and for the full desktop version?",
+    "answerable": true,
+    "evidence_snippets": [
+      "For Raspberry Pi OS Full (desktop with basic software and recommended applications), we recommend using an SD card with at least 32 GB of storage."
+    ],
+    "source_hint": "getting-started.md / getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+    "expected_facts": [
+      [
+        "32 GB",
+        "32GB",
+        "32 gigabytes"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "what SD card size do you recommend for Raspberry Pi OS Lite?",
+        "a": "At least 8 GB is recommended."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-09",
+    "conversation_id": "C-A-03",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "factual",
+      "follow-up"
+    ],
+    "question": "which way should its label face when I put it in?",
+    "answerable": true,
+    "evidence_snippets": [
+      "insert it into the microSD slot with the label facing away from the Raspberry Pi."
+    ],
+    "source_hint": "getting-started.md / getting-started:hardware-prerequisites-boot-media-inserting-a-microsd-card:001",
+    "expected_facts": [
+      [
+        "away from the Raspberry Pi",
+        "away from the Pi",
+        "away from the board"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "what SD card size do you recommend for Raspberry Pi OS Lite?",
+        "a": "At least 8 GB is recommended."
+      },
+      {
+        "q": "and for the full desktop version?",
+        "a": "At least 32 GB is recommended."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-10",
+    "conversation_id": "C-A-04",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "conceptual"
+    ],
+    "question": "how does the Pi choose between saved wifi networks with positive priorities?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Networks with higher numbers have higher priority; your Raspberry Pi tries to connect to the largest positive number first."
+    ],
+    "source_hint": "configuration.md / configuration:networking-set-network-priority:001",
+    "expected_facts": [
+      [
+        "largest positive number",
+        "highest positive priority",
+        "highest priority number"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-11",
+    "conversation_id": "C-A-04",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "conceptual",
+      "follow-up"
+    ],
+    "question": "what if I give one a negative number?",
+    "answerable": true,
+    "evidence_snippets": [
+      "your Raspberry Pi only connects to a network with negative priority if no other known network is available."
+    ],
+    "source_hint": "configuration.md / configuration:networking-set-network-priority:001",
+    "expected_facts": [
+      [
+        "no other known network is available",
+        "no other known networks are available",
+        "only if no other known network"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "how does the Pi choose between saved wifi networks with positive priorities?",
+        "a": "It tries the network with the largest positive priority number first."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-12",
+    "conversation_id": "C-A-04",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "how do I list those priorities in terminal?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Before setting the priority of a network, run the following command to view the existing priority of known networks:\n\n$ nmcli --fields AUTOCONNECT-PRIORITY,NAME connection"
+    ],
+    "source_hint": "configuration.md / configuration:networking-set-network-priority:002",
+    "expected_facts": [
+      [
+        "nmcli --fields AUTOCONNECT-PRIORITY,NAME connection"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "how does the Pi choose between saved wifi networks with positive priorities?",
+        "a": "It tries the network with the largest positive priority number first."
+      },
+      {
+        "q": "what if I give one a negative number?",
+        "a": "It only connects to a negative-priority network if no other known network is available."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-13",
+    "conversation_id": "C-A-05",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "where does Raspberry Pi OS look for config.txt?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Raspberry Pi OS looks for this file in the boot partition, located at `/boot/firmware/`."
+    ],
+    "source_hint": "config_txt.md / config-txt:what-is-config-txt:001",
+    "expected_facts": [
+      [
+        "/boot/firmware/",
+        "/boot/firmware"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-14",
+    "conversation_id": "C-A-05",
+    "turn": 2,
+    "split": "test",
+    "tags": [
+      "conceptual",
+      "topic-switch"
+    ],
+    "question": "What does Lite mean on a Compute Module?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Variants with no on-board storage are referred to with the suffix Lite or L, for example, \"CM5Lite\" or \"CM3L\"."
+    ],
+    "source_hint": "compute-module.md / compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+    "expected_facts": [
+      [
+        "no on-board storage",
+        "no onboard storage",
+        "no built-in storage",
+        "no eMMC"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "where does Raspberry Pi OS look for config.txt?",
+        "a": "It looks in /boot/firmware/."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-15",
+    "conversation_id": "C-A-05",
+    "turn": 3,
+    "split": "test",
+    "tags": [
+      "exact-term",
+      "follow-up"
+    ],
+    "question": "which suffix does the CM5 use for that?",
+    "answerable": true,
+    "evidence_snippets": [
+      "Storage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory."
+    ],
+    "source_hint": "compute-module.md / compute-module:compute-modules-compute-module-5:001",
+    "expected_facts": [
+      [
+        "CM5Lite"
+      ]
+    ],
+    "gold_history": [
+      {
+        "q": "where does Raspberry Pi OS look for config.txt?",
+        "a": "It looks in /boot/firmware/."
+      },
+      {
+        "q": "What does Lite mean on a Compute Module?",
+        "a": "Lite or L indicates a variant without on-board storage."
+      }
+    ],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-16",
+    "conversation_id": "C-A-06",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "which config.txt setting stops automatic overlays for CSI cameras?",
+    "answerable": true,
+    "evidence_snippets": [
+      "To disable, set `camera_auto_detect=0` (or remove `camera_auto_detect=1`)."
+    ],
+    "source_hint": "config_txt.md / config-txt:common-options-common-hardware-configuration-options-camera-auto-detect:001",
+    "expected_facts": [
+      [
+        "camera_auto_detect=0",
+        "camera_auto_detect = 0"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-17",
+    "conversation_id": "C-A-07",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "cross-section",
+      "exact-term"
+    ],
+    "question": "what physical pin is GP17 on, and what command shows the pin map?",
+    "answerable": true,
+    "evidence_snippets": [
+      "For example, `GP17` is physically located at pin 11 on a Raspberry Pi board.",
+      "$ pinout"
+    ],
+    "source_hint": "raspberry-pi.md / raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001; raspberry-pi.md / raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pinout-map:001",
+    "expected_facts": [
+      [
+        "pin 11",
+        "physical pin 11"
+      ],
+      [
+        "pinout"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-18",
+    "conversation_id": "C-A-08",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "conceptual"
+    ],
+    "question": "what's the recommended way to keep a Pi on the same IP without setting it manually?",
+    "answerable": true,
+    "evidence_snippets": [
+      "DHCP reservation (recommended). Sometimes called a static lease, a DHCP reservation is configured on your router.",
+      "It ensures that your Raspberry Pi always receives the same IP address based on its MAC address"
+    ],
+    "source_hint": "configuration.md / configuration:networking-manage-dhcp-and-static-ip:001",
+    "expected_facts": [
+      [
+        "DHCP reservation",
+        "static lease"
+      ],
+      [
+        "router"
+      ],
+      [
+        "MAC address"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-19",
+    "conversation_id": "C-A-09",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "exact-term"
+    ],
+    "question": "what boot order value do I use on a Compute Module to try USB then eMMC?",
+    "answerable": true,
+    "evidence_snippets": [
+      "For USB boot failing over to eMMC, use `BOOT_ORDER=0xf15`."
+    ],
+    "source_hint": "compute-module.md / compute-module:compute-module-eeprom-bootloader-modify-the-bootloader-configuration:001",
+    "expected_facts": [
+      [
+        "BOOT_ORDER=0xf15",
+        "0xf15"
+      ]
+    ],
+    "gold_history": [],
+    "absent_probes": [],
+    "notes": ""
+  },
+  {
+    "question_id": "Q-A-20",
+    "conversation_id": "C-A-10",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "how many terabytes can I write to the CM5's 64 GB eMMC before it wears out?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five pages checked",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "TBW",
+      "write endurance",
+      "erase cycles"
+    ],
+    "notes": "Near-miss: capacity is documented, endurance is not."
+  },
+  {
+    "question_id": "Q-A-21",
+    "conversation_id": "C-A-11",
+    "turn": 1,
+    "split": "dev",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "how many hours does the default DHCP lease last on a Pi?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five pages checked",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "lease duration",
+      "lease time",
+      "lease lifetime"
+    ],
+    "notes": "Near-miss: DHCP is discussed, but no default duration is specified."
+  },
+  {
+    "question_id": "Q-A-22",
+    "conversation_id": "C-A-12",
+    "turn": 1,
+    "split": "test",
+    "tags": [
+      "unanswerable",
+      "factual"
+    ],
+    "question": "how many times can I plug and unplug the CM5 carrier board connectors before they're rated to wear out?",
+    "answerable": false,
+    "evidence_snippets": [],
+    "source_hint": "All five pages checked",
+    "expected_facts": [],
+    "gold_history": [],
+    "absent_probes": [
+      "insertion cycles",
+      "mating cycles",
+      "connector durability"
+    ],
+    "notes": "Near-miss: connector form factor is documented, but rated mating life is not."
+  }
+]
