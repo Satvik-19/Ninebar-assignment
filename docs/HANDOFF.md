@@ -76,3 +76,14 @@
 - Next (max 3, ordered): 1. Obtain human decision on chunker change and freeze. 2. Build gold validator, metrics, and runner using fake fixtures. 3. Build and test dense row A without real gold.
 - Gotchas: Future parser/chunker changes after freeze require prior human notice and a gold-validator rerun; bake the embedding model into Docker later.
 - Needs human input: Approve or reject the short-section merge, then explicitly freeze the chunker.
+
+### [8] 2026-12-18 19:26 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: 036f79b (first slice)
+- Goal: Freeze the chunker and implement gold validation, relevance metrics, and offline dense Row A.
+- Done: Human declined sibling merging; added validator, seeded bootstrap and slices, runner, raw-query dense retrieval, and synthetic tests.
+- Files touched: eval/metrics.py, eval/validate_gold.py, eval/run_eval.py, app/retrieval/dense.py, tests/, Makefile, README.md, GLOSSARY.md, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0004-embedding-chunking.md.
+- Tests/eval status: 28 tests passed with pinned dependencies; `make eval` fails before reading gold because the regression threshold is unset. No real evaluation row run.
+- Broken / in progress: Human gold batches exist untracked; they were not edited, staged, or evaluated. No baseline results yet.
+- Decisions (D-NNN): D-004 chunker frozen as-is; future parser/chunker changes require advance human notice and rerunning the gold validator.
+- Next (max 3, ordered): 1. Human review and authorize validation of gold batches. 2. Run and commit baseline Row A after gold is ready. 3. Set a dev-only regression threshold after baseline.
+- Gotchas: Baseline opens cached model locally only; no rewrite or LLM. Human gold and evaluation results remain separate from test fixtures.
+- Needs human input: Review gold and choose the regression threshold after the baseline exists.

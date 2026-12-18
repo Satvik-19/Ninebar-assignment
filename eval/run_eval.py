@@ -1,5 +1,7 @@
 """Run an injected retrieval row and write reproducible JSON and Markdown reports."""
+import argparse
 import json
+import os
 from pathlib import Path
 import re
 
@@ -33,8 +35,41 @@ def run_row(questions, retrieve, row_name, output_dir, k=5, bootstrap_samples=10
 
 
 def main():
-    print('No retrieval row configured yet; the regression threshold is unset.')
-    return 1
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--gold-dir',default='eval/gold')
+    parser.add_argument('--parsed-dir',default='data/parsed')
+    parser.add_argument('--output-dir',default='eval/results')
+    parser.add_argument('--min-recall-at-5',type=float,default=os.environ.get('EVAL_MIN_RECALL_AT_5'))
+    parser.add_argument('--no-gate',action='store_true',help='Run a baseline without a regression gate')
+    args=parser.parse_args()
+    if args.min_recall_at_5 is None and not args.no_gate:
+        parser.error('Regression threshold is unset; set --min-recall-at-5 after the baseline, or explicitly use --no-gate')
+    if args.min_recall_at_5 is not None and not 0<=args.min_recall_at_5<=1:
+        parser.error('Threshold must be between 0 and 1')
+    from eval.validate_gold import load_gold,load_chunks,validate_questions
+    try:
+        questions=load_gold(args.gold_dir)
+        validation=validate_questions(questions,load_chunks(args.parsed_dir))
+        if validation['errors']:
+            print('Gold validation failed:')
+            for error in validation['errors']:print('-',error)
+            return 1
+        for warning in validation['warnings']:print('Gold review warning:',warning)
+        from app.retrieval.dense import open_local_baseline
+        retriever=open_local_baseline(Path.cwd())
+        try:result=run_row(questions,retriever.retrieve,'A',args.output_dir)
+        finally:retriever.close()
+    except (OSError,ValueError) as exc:
+        print('Evaluation error:',exc);return 1
+    print('Row A complete; answerable questions:',result['summary']['overall']['n'])
+    if not args.no_gate:
+        # Gate only on dev, so the test split is never used to select a threshold.
+        dev=result['summary']['slices'].get('split:dev')
+        if not dev or dev['recall@5']['mean'] is None:
+            print('Cannot gate: no answerable dev questions');return 1
+        if dev['recall@5']['mean']<args.min_recall_at_5:
+            print('Regression gate failed on dev Recall@5');return 1
+    return 0
 
 
 if __name__=='__main__':
