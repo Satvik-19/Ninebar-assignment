@@ -14,3 +14,7 @@
 - **Chunk:** A heading-aware piece of document text used for retrieval.
 - **Section:** A part of a document identified by its heading path.
 - **Dev/test split:** Separate question sets, with thresholds tuned on dev only and evaluated on test.
+
+- **Recall@k:** The fraction of an answerable question’s evidence snippets contained in at least one of its first k retrieved chunks; report Recall@3 and Recall@5.
+- **Hit@k:** Whether at least one evidence snippet occurs in the first k retrieved chunks; report Hit@1.
+- **MRR:** The mean, over answerable questions, of the reciprocal rank of the first retrieved chunk containing any evidence snippet; a miss contributes zero.

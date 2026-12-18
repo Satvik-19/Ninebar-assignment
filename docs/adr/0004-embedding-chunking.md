@@ -9,3 +9,4 @@
 - Status: DECIDED.
 - Model artifact revision used for this run: `aa8f8b060edb00e03bfdd08813a2949946c8ba55`; chunk payloads record this revision and the content hash.
 - Observed exceptions: the Network booting DHCP request/reply block exceeded the model limit and was split at line boundaries; three sections exceeded the 275-token target while staying within 512: Compute Module camera selection; rpicam-still raw captures; and the `list-cameras` option.
+- 2026-12-18: Chunker frozen as-is; 64% of chunks under 200 tokens, 29% under 100; sibling merging considered and declined to avoid mixing unrelated evidence; listed as a known limitation.
