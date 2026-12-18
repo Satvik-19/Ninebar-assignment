@@ -16,6 +16,16 @@ On 49 answerable questions, Recall@3 is 0.592, Recall@5 0.673, MRR 0.505, and Hi
 
 The generator flags malformed or unretrieved markers, removes invalid markers, and flags missing citations on answers and partial answers. The generation evaluator reports invalid and missing citations separately. In the 57-question cached Gemini replay, 12 responses contained malformed grouped markers such as `[1, 2]`; after those markers were removed, 9 responses had no required valid citation. These counts are validity findings, not claim-support judgments. Validity is separate from retrieval relevance and human-reviewed citation support.
 
+The citation fix accepts comma-grouped numeric markers, resolves each only against retrieved chunks, and abstains on malformed, unretrieved, missing, ambiguous, or metadata-incomplete citations. Counts below are responses out of 57; valid mappings are unique marker-to-source mappings counted per response. The original validator flagged failures but did not fail closed. The separate new recording uses the same configured model and prompt; differences between recordings are not an answer-quality comparison.
+
+| Run | Responses with valid mappings | Valid mappings | Malformed responses | Missing citations | Validation failures / flags |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original validator, original responses | 32 | 38 | 12 | 9 | 12 flags |
+| Fixed validator, same original responses | 41 | 67 | 0 | 0 | 0 |
+| Fixed validator, separate new recording | 41 | 62 | 0 | 0 | 0 |
+
+The separately recorded run and retrieved contexts are in `eval/results/citation_review_replay.json`. Both sets of raw responses remain in their separate cache directories. None of these numbers establish that a claim is supported.
+
 ## Human-reviewed citation support
 
 Not yet reviewed. Human support review is separate from automatic citation validity and retrieval relevance.
@@ -31,3 +41,228 @@ The generation evaluator reports expected-fact coverage separately from citation
 The runner reports n and 95% bootstrap intervals. Row A on the human-reviewed gold has 49 answerable questions; see `eval/results/row_a.md` for overall, dev/test, standalone/follow-up, and per-tag results. Extractive-mode answers are grounded by construction, so real answer-quality comparisons require cached LLM runs. An honest null result is acceptable.
 
 ## Failure analysis
+
+## Citation review: deterministic examples
+
+Selection: first question ID alphabetically in each category; if no new validation failure exists, select the first original failure with a missing citation. These are syntax/mapping examples; all claim support requires human review.
+
+### Answer candidate
+
+Run: new recording
+
+Question ID: Q-A-01
+Question: what RAM sizes can I buy the CM5 in?
+
+Returned outcome: answer
+Returned answer: You can buy the CM5 with 2 GB, 4 GB, 8 GB, or 16 GB of RAM [1].
+Citation issues: none
+
+All retrieved chunk IDs:
+- compute-module:compute-modules-compute-module-5:001 | Compute Module hardware > Compute Modules > Compute Module 5
+- compute-module:compute-modules-memory-storage-and-wireless-variants:001 | Compute Module hardware > Compute Modules > Memory, storage, and wireless variants
+- compute-module:compute-modules-compute-module-4s:001 | Compute Module hardware > Compute Modules > Compute Module 4S
+- compute-module:compute-modules-compute-module-3:001 | Compute Module hardware > Compute Modules > Compute Module 3+
+- compute-module:compute-modules-compute-module-4:001 | Compute Module hardware > Compute Modules > Compute Module 4
+
+Returned citation mappings:
+- [1] → compute-module:compute-modules-compute-module-5:001 | https://www.raspberrypi.com/documentation/computers/compute-module.html
+
+Cited evidence, unchanged:
+
+#### compute-module:compute-modules-compute-module-5:001
+
+```text
+Compute Module hardware > Compute Modules > Compute Module 5
+
+Compute Module 5 (CM5) combines the core components of Raspberry Pi 5 with optional flash storage. Key features include:
+
+Processor. Broadcom BCM2712.
+
+Memory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM.
+
+Storage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory.
+
+Form factor. Two 100-pin high-density connectors for connecting to the companion carrier board.
+
+CM5 uses the same form factor as CM4 and provides input/output (I/O) interfaces beyond those available on standard Raspberry Pi boards, offering expanded options for more complex systems and designs.
+```
+
+### Partial candidate
+
+Run: new recording
+
+Question ID: Q-C-02
+Question: What about the Pi 4 Model B?
+
+Returned outcome: partial
+Returned answer: The Raspberry Pi 4 Model B is based on the Broadcom BCM2711 SoC, featuring a VideoCore VI GPU and a CPU with 4 × Cortex-A72 at 1.5 GHz [1]. It features two micro-HDMI ports and a 3.5 mm TRRS jack for audio and composite video [4], and it includes extra PMIC features providing functionality alongside voltage supply [5].
+Missing: Detailed specifications regarding all features, memory options, and general capabilities of the Raspberry Pi 4 Model B beyond its SoC, CPU, GPU, display outputs, and PMIC features are missing from the evidence.
+Citation issues: none
+
+All retrieved chunk IDs:
+- compute-module:compute-modules-models:001 | Compute Module hardware > Compute Modules > Models
+- compute-module:compute-modules-compute-module-4:001 | Compute Module hardware > Compute Modules > Compute Module 4
+- compute-module:compute-modules-compute-module-4s:001 | Compute Module hardware > Compute Modules > Compute Module 4S
+- getting-started:hardware-prerequisites-equipment-output-peripherals-display-and-audio-displays:003 | Getting started > Hardware prerequisites > Equipment > Output peripherals (display and audio) > Displays
+- raspberry-pi:power-supply-typical-power-requirements-extra-pmic-features-on-raspberry-pi-4-raspberry-pi-5-and-compute-module-4:001 | Raspberry Pi computer hardware > Power supply > Typical power requirements > Extra PMIC features on Raspberry Pi 4, Raspberry Pi 5 and Compute Module 4
+
+Returned citation mappings:
+- [1] → compute-module:compute-modules-models:001 | https://www.raspberrypi.com/documentation/computers/compute-module.html
+- [4] → getting-started:hardware-prerequisites-equipment-output-peripherals-display-and-audio-displays:003 | https://www.raspberrypi.com/documentation/computers/getting-started.html
+- [5] → raspberry-pi:power-supply-typical-power-requirements-extra-pmic-features-on-raspberry-pi-4-raspberry-pi-5-and-compute-module-4:001 | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+
+Cited evidence, unchanged:
+
+#### compute-module:compute-modules-models:001
+
+```text
+Compute Module hardware > Compute Modules > Models
+
+The following table summarises Raspberry Pi Compute Modules in reverse chronological order, listing their SoC, GPU, CPU, and form factor for quick reference. For more information about each of these models, including memory and storage options, see the following dedicated sections on this page.
+
+Model | Based on | SoC | GPU | CPU | Form factor
+CM5 (2024) | Raspberry Pi 5 | Broadcom BCM2712 | VideoCore VII | 4 × Cortex-A76 at 2.4 GHz | Dual 100-pin connectors
+
+Model | Based on | SoC | GPU | CPU | Form factor
+CM4S (2022) | Raspberry Pi 4 Model B (in CM3 form factor) | Broadcom BCM2711 | VideoCore VI | 4 × Cortex-A72 at 1.5 GHz | DDR2 SODIMM
+
+Model | Based on | SoC | GPU | CPU | Form factor
+CM4 (2020) | Raspberry Pi 4 Model B | Broadcom BCM2711 | VideoCore VI | 4 × Cortex-A72 at 1.5 GHz | Dual 100-pin connectors
+```
+
+#### getting-started:hardware-prerequisites-equipment-output-peripherals-display-and-audio-displays:003
+
+```text
+Getting started > Hardware prerequisites > Equipment > Output peripherals (display and audio) > Displays
+
+Model | Display outputs | Cables and adapters for displays using full-size HDMI
+Raspberry Pi 4 Model B | Two micro-HDMI ports, plus a 3.5 mm TRRS jack for audio and composite video. | Use a micro-HDMI-to-HDMI cable; connect the larger (full HDMI) end of the cable to your display.
+
+Model | Display outputs | Cables and adapters for displays using full-size HDMI
+Raspberry Pi 3 (all models) | HDMI port plus a 3.5 mm TRRS jack for audio and composite video. | Use a standard HDMI cable.
+
+Model | Display outputs | Cables and adapters for displays using full-size HDMI
+Raspberry Pi 2 Model B | HDMI port plus a 3.5 mm TRRS jack for audio and composite video. | Use a standard HDMI cable.
+
+Model | Display outputs | Cables and adapters for displays using full-size HDMI
+Raspberry Pi 1 Model A+ and B+ | HDMI port plus a 3.5 mm TRRS jack for audio and composite video. | Use a standard HDMI cable.
+```
+
+#### raspberry-pi:power-supply-typical-power-requirements-extra-pmic-features-on-raspberry-pi-4-raspberry-pi-5-and-compute-module-4:001
+
+```text
+Raspberry Pi computer hardware > Power supply > Typical power requirements > Extra PMIC features on Raspberry Pi 4, Raspberry Pi 5 and Compute Module 4
+
+Extra PMIC features on Raspberry Pi 4, Raspberry Pi 5 and Compute Module 4
+
+A range of PMIC devices have been used on Raspberry Pi 4, Raspberry Pi 5, and CM4. All the PMICs provide extra functionality alongside that of voltage supply. This document describes how to access these features in software.
+```
+
+### Failure example
+
+Run: original recording, old validator failure with missing citation; fixed replay shown
+
+Question ID: Q-A-04
+Question: how much current can one GPIO output supply?
+
+Original model answer: An individual GPIO pin can supply up to 16 mA to an attached device [1, 4]. For RP1 products, output currents vary depending on drive strength, ranging from min values of 4.5 mA up to max values of 40.5 mA under various conditions [3, 5].
+Old validator issues: malformed_citation, missing_citation
+
+Returned outcome: answer
+Returned answer: An individual GPIO pin can supply up to 16 mA to an attached device [1][4]. For RP1 products, output currents vary depending on drive strength, ranging from min values of 4.5 mA up to max values of 40.5 mA under various conditions [3][5].
+Citation issues: none
+
+All retrieved chunk IDs:
+- raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001 | Raspberry Pi computer hardware > 40-pin GPIO header > GPIO pin inputs, outputs, and communication protocols > Outputs
+- raspberry-pi:40-pin-gpio-header-voltage-specifications:001 | Raspberry Pi computer hardware > 40-pin GPIO header > Voltage specifications
+- raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002 | Raspberry Pi computer hardware > 40-pin GPIO header > Voltage specifications > RP1 products
+- raspberry-pi:power-supply-typical-power-requirements:005 | Raspberry Pi computer hardware > Power supply > Typical power requirements
+- raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:003 | Raspberry Pi computer hardware > 40-pin GPIO header > Voltage specifications > RP1 products
+
+Returned citation mappings:
+- [1] → raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001 | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+- [3] → raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002 | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+- [4] → raspberry-pi:power-supply-typical-power-requirements:005 | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+- [5] → raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:003 | https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+
+Cited evidence, unchanged:
+
+#### raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001
+
+```text
+Raspberry Pi computer hardware > 40-pin GPIO header > GPIO pin inputs, outputs, and communication protocols > Outputs
+
+A GPIO pin designated as an output can be set to high (3.3 V) or low (0 V) to control connected electronic components.
+
+An individual GPIO pin can supply up to 16 mA to an attached device, and all GPIO pins combined can supply a maximum total current of 50 mA.
+
+Warning | While connecting simple components to GPIO pins is generally safe when wired correctly, take care when connecting electronic components to your Raspberry Pi. For LEDs, use a suitable current-limiting resistor. For motors, use a suitable motor driver, such as an H-bridge or motor controller board; never connect motors directly to GPIO pins.
+```
+
+#### raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002
+
+```text
+Raspberry Pi computer hardware > 40-pin GPIO header > Voltage specifications > RP1 products
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOL | Output current | Drive strength = 4 mA | 9.2 | 14.3 | 20.2 | mA
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOL | Output current | Drive strength = 8 mA | 15.3 | 23.9 | 33.7 | mA
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOL | Output current | Drive strength = 12 mA | 18.4 | 28.7 | 40.5 | mA
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOH | Output current | Drive strength = 2 mA | 4.5 | 6.3 | 8.4 | mA
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOH | Output current | Drive strength = 4 mA | 6.8 | 9.5 | 12.6 | mA
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOH | Output current | Drive strength = 8 mA | 11.4 | 15.8 | 21 | mA
+```
+
+#### raspberry-pi:power-supply-typical-power-requirements:005
+
+```text
+Raspberry Pi computer hardware > Power supply > Typical power requirements
+
+Interface or peripheral | Typical current draw
+GPIO pin (individual) | Up to 16 mA
+
+Interface or peripheral | Typical current draw
+HDMI port | 50 mA
+
+Interface or peripheral | Typical current draw
+Camera Module | 250 mA
+
+Interface or peripheral | Typical current draw
+Case fan | 60 mA at 5 V (300 mW)
+
+Interface or peripheral | Typical current draw
+USB keyboard or mouse | 100 mA to 1,000 mA
+
+The following table describes the current (in amps) drawn by different Raspberry Pi models across various workloads:
+
+ |  | Raspberry Pi 1B+ | Raspberry Pi 2B | Raspberry Pi 3B | Raspberry Pi Zero | Raspberry Pi 4B
+Boot | Max | 0.26 | 0.40 | 0.75 | 0.20 | 0.85
+
+ |  | Raspberry Pi 1B+ | Raspberry Pi 2B | Raspberry Pi 3B | Raspberry Pi Zero | Raspberry Pi 4B
+ | Avg | 0.22 | 0.22 | 0.35 | 0.15 | 0.7
+```
+
+#### raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:003
+
+```text
+Raspberry Pi computer hardware > 40-pin GPIO header > Voltage specifications > RP1 products
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+IOH | Output current | Drive strength = 12 mA | 13.6 | 19 | 25.2 | mA
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+RPU | Pull-up resistor | - | 37 | 55 | 86 | kΩ
+
+Symbol | Parameter | Conditions | Min | Typical | Max | Unit
+RPD | Pulldown resistor | - | 35 | 55 | 98 | kΩ
+```

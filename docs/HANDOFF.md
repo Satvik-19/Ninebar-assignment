@@ -109,3 +109,14 @@
 - Next (max 3, ordered): 1. Human chooses a score threshold using the dev report. 2. Human reviews citation support. 3. Design rewriting and session state separately.
 - Gotchas: Dev calibration has 17 questions, four unanswerable; cosine similarity is not a probability. Extractive fallback is conservative and explicitly labeled.
 - Needs human input: Select the abstention threshold and later provide the human-owned rewrite prompt; regression threshold also remains unset.
+
+### [11] 2026-12-18 23:38 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: d97f9e4 (parent)
+- Goal: Repair grouped citation handling and fail closed on citation validation errors.
+- Done: Inspected all 57 original responses; parsed grouped and duplicate markers, validated source metadata, and abstained on invalid/missing citations. Recorded and replayed 57 separate review calls.
+- Files touched: app/generation/answer.py, app/generation/citations.py, eval/generation_eval.py, tests/test_citations.py, tests/test_generation.py, tests/test_generation_eval.py, cache/citation_review/, eval/results/citation_review_live.json, eval/results/citation_review_replay.json, docs/EVAL.md, docs/adr/0005-generation-replay.md, docs/DECISIONS.md, docs/HANDOFF.md.
+- Tests/eval status: 62 tests passed; fresh 57/57 replayed with no key and network blocked. `make eval` failed as expected because its regression threshold is unset.
+- Broken / in progress: Original run: 32 responses with valid mappings, 12 malformed, nine missing, 12 flagged. New run: 41 with mappings, zero malformed, missing, or validation failures; 16 abstentions.
+- Decisions (D-NNN): D-005 updated for grouped markers and fail-closed behavior; no abstention threshold selected.
+- Next (max 3, ordered): 1. Human reviews deterministic answer, partial, and historical failure examples in docs/EVAL.md. 2. Human reviews citation support. 3. Decide next work after review.
+- Gotchas: Citation validity is structural, not proof of claim support; fresh and original recordings can differ. Original caches, gold, frozen chunker, 638-point index, and Row A results remain unchanged.
+- Needs human input: Review example claims against cited retrieved chunks; abstention and regression thresholds remain undecided.

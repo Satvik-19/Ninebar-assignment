@@ -23,19 +23,24 @@ def evaluate_generation(questions,retrieve,cache,model,threshold=None,strict_liv
             groups=row.get('expected_facts',[])
             answer=normalize_evidence(response['answer'])
             coverage=(sum(any(normalize_evidence(v) in answer for v in group) for group in groups)/len(groups)) if groups else None
-        details.append({'question_id':row['question_id'],'answerable':row['answerable'],'response':response,'expected_fact_coverage':coverage})
+        details.append({'question_id':row['question_id'],'question':row['question'],'answerable':row['answerable'],
+                        'retrieved':[{key:c.get(key) for key in ('chunk_id','doc','url','heading_path','text')} for c in chunks],
+                        'response':response,'expected_fact_coverage':coverage})
     valid=[d['expected_fact_coverage'] for d in details if d['expected_fact_coverage'] is not None]
     eligible=[d for d in details if d['response'].get('error') is None]
     predicted=sum(d['response']['abstained'] for d in eligible)
     positives=sum(not d['answerable'] for d in eligible)
     true_positive=sum(d['response']['abstained'] and not d['answerable'] for d in eligible)
-    invalid=sum(any(x in d['response']['citation_issues'] for x in ('unretrieved_citation','malformed_citation')) for d in eligible)
+    invalid=sum(any(x in d['response']['citation_issues'] for x in ('unretrieved_citation','malformed_citation','missing_source_metadata','ambiguous_retrieval_context')) for d in eligible)
     missing=sum('missing_citation' in d['response']['citation_issues'] for d in eligible)
     return {'n':len(details),'retrieval_errors':len(details)-len(eligible),'score_threshold':threshold,'sources':dict(Counter(d['response']['source'] for d in details)),
             'answer_correctness':{'n':len(valid),'mean_expected_fact_coverage':mean(valid) if valid else None},
             'abstention':{'precision':true_positive/predicted if predicted else None,'recall':true_positive/positives if positives else None,
                           'predicted':predicted,'unanswerable':positives},
-            'citation_validity':{'responses_with_invalid_citations':invalid,'responses_missing_required_citations':missing},
+            'citation_validity':{'responses_with_valid_citations':sum(bool(d['response']['citations']) for d in eligible),
+                                 'responses_with_malformed_citations':sum('malformed_citation' in d['response']['citation_issues'] for d in eligible),
+                                 'responses_with_invalid_citations':invalid,'responses_missing_required_citations':missing,
+                                 'validation_failures':sum(d['response'].get('failure_reason')=='citation_validation_failed' for d in eligible)},
             'citation_support':None,'questions':details}
 
 
@@ -46,6 +51,7 @@ def main():
     parser.add_argument('--live',action='store_true',help='Call Gemini instead of replaying cached calls')
     parser.add_argument('--refresh',action='store_true',help='Regenerate existing live cache entries')
     parser.add_argument('--output',default='eval/results/generation_dev.json')
+    parser.add_argument('--cache-dir',default='cache',help='Separate cache directory for a labelled recording or replay')
     args=parser.parse_args()
     from eval.validate_gold import load_gold
     from app.retrieval.dense import open_local_baseline
@@ -58,7 +64,7 @@ def main():
     if args.mode=='gemini':
         if not model:parser.error('GEMINI_MODEL is required for Gemini record or replay')
         transport=None if settings['replay'] else GeminiTransport(settings['api_key'])
-        cache=LLMCache(Path('cache'),replay=settings['replay'],transport=transport,refresh=args.refresh)
+        cache=LLMCache(Path(args.cache_dir),replay=settings['replay'],transport=transport,refresh=args.refresh)
     rows=[r for r in load_gold('eval/gold') if args.split=='all' or r['split']==args.split]
     retriever=open_local_baseline(Path.cwd())
     try:

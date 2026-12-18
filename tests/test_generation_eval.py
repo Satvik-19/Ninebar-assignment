@@ -17,11 +17,13 @@ class GenerationEvalTest(unittest.TestCase):
         gold=[{'question_id':'Q1','question':'What voltage?','answerable':True,'expected_facts':[['5 V','secret gold']],
                'evidence_snippets':['secret snippet'], 'split':'dev'}]
         cache=FakeCache()
-        retrieval=lambda query,k:{'chunks':[{'chunk_id':'fake:sec:001','text':'Voltage is 5 V.','score':0.7}]}
+        retrieval=lambda query,k:{'chunks':[{'chunk_id':'fake:sec:001','doc':'Fake','url':'https://example.test','heading_path':['Fake'],'text':'Voltage is 5 V.','score':0.7}]}
         report=evaluate_generation(gold,retrieval,cache,'model')
         self.assertNotIn('secret gold',cache.prompts[0]);self.assertNotIn('secret snippet',cache.prompts[0])
         self.assertEqual(report['answer_correctness']['mean_expected_fact_coverage'],1)
         self.assertEqual(report['citation_validity']['responses_with_invalid_citations'],0)
+        self.assertEqual(report['citation_validity']['responses_with_valid_citations'],1)
+        self.assertEqual(report['questions'][0]['retrieved'][0]['chunk_id'],'fake:sec:001')
         self.assertIsNone(report['citation_support'])
 
     def test_retrieval_errors_are_not_scored_as_abstentions(self):

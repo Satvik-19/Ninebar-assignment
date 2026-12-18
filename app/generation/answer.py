@@ -61,6 +61,12 @@ def answer_question(question,chunks,cache,model,params=None,threshold=None,retri
                 parsed=extract_answer(question,chunks);source='extractive';reason='malformed_model_output'
     if parsed['outcome']=='partial':parsed['answer']+='\nMissing: '+parsed['missing']
     checked=validate_citations(parsed['answer'],chunks,parsed['outcome'])
+    if parsed['outcome']=='abstain' and not checked['citations']:
+        checked['answer']='I cannot answer from the available evidence.'
+    if checked['issues']:
+        return {'outcome':'abstain','answer':'I cannot provide a reliably cited answer from the retrieved evidence.',
+                'citations':[],'citation_issues':checked['issues'],'source':source,'fallback_reason':reason,
+                'failure_detail':failure_detail,'failure_reason':'citation_validation_failed','abstained':True,'error':None}
     return {'outcome':parsed['outcome'],'answer':checked['answer'],'citations':checked['citations'],
             'citation_issues':checked['issues'],'source':source,'fallback_reason':reason,'failure_detail':failure_detail,
             'abstained':parsed['outcome']=='abstain','error':None}

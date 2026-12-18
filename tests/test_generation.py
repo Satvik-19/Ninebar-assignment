@@ -57,6 +57,9 @@ class GenerationTest(unittest.TestCase):
         self.assertIn('unretrieved_citation',result['citation_issues'])
         self.assertIn('missing_citation',result['citation_issues'])
         self.assertNotIn('[99]',result['answer'])
+        self.assertEqual(result['outcome'],'abstain')
+        self.assertEqual(result['citations'],[])
+        self.assertEqual(result['failure_reason'],'citation_validation_failed')
         result=answer_question('What voltage for Pi 5?',self.chunks,FakeCache('not json'),'model')
         self.assertEqual(result['source'],'extractive')
         self.assertEqual(result['fallback_reason'],'malformed_model_output')
@@ -72,3 +75,40 @@ class GenerationTest(unittest.TestCase):
         self.assertEqual(parsed['outcome'],'abstain')
         self.assertTrue(parsed['answer'])
         self.assertIsNone(parsed['missing'])
+
+    def test_grouped_valid_citations_keep_answer_and_metadata(self):
+        chunks=self.chunks+[{'chunk_id':'pi:power:002','doc':'Second','url':'https://example.test/2','heading_path':['Second'],'text':'5 A.'}]
+        cache=FakeCache(json.dumps({'outcome':'answer','answer':'5 V and 5 A [1, 2]','missing':None}))
+        result=answer_question('What power?',chunks,cache,'model')
+        self.assertEqual(result['outcome'],'answer')
+        self.assertEqual(result['answer'],'5 V and 5 A [1][2]')
+        self.assertEqual([c['chunk_id'] for c in result['citations']],['pi:power:001','pi:power:002'])
+        self.assertEqual(result['citations'][1]['url'],'https://example.test/2')
+
+    def test_missing_or_mixed_invalid_citations_fail_closed(self):
+        for text in ('Unsupported claim','Claim [1, 99]','Claim [1] [bogus]','Claim [1,,2]'):
+            cache=FakeCache(json.dumps({'outcome':'answer','answer':text,'missing':None}))
+            result=answer_question('What power?',self.chunks,cache,'model')
+            self.assertEqual(result['outcome'],'abstain',text)
+            self.assertTrue(result['citation_issues'])
+            self.assertNotIn('Claim',result['answer'])
+
+    def test_missing_citation_in_partial_fails_closed(self):
+        cache=FakeCache(json.dumps({'outcome':'partial','answer':'5 V','missing':'current'}))
+        result=answer_question('What power?',self.chunks,cache,'model')
+        self.assertEqual(result['outcome'],'abstain')
+        self.assertIn('missing_citation',result['citation_issues'])
+
+    def test_missing_source_metadata_causes_explicit_abstention(self):
+        chunks=[{'chunk_id':'pi:power:001','text':'Pi voltage is 5 V.','score':0.8}]
+        cache=FakeCache(json.dumps({'outcome':'answer','answer':'5 V [1]','missing':None}))
+        result=answer_question('What voltage?',chunks,cache,'model')
+        self.assertEqual(result['outcome'],'abstain')
+        self.assertIn('missing_source_metadata',result['citation_issues'])
+        self.assertEqual(result['failure_reason'],'citation_validation_failed')
+
+    def test_uncited_abstention_cannot_include_unverified_claims(self):
+        cache=FakeCache(json.dumps({'outcome':'abstain','answer':'Pi 5 costs $999; I cannot confirm.','missing':None}))
+        result=answer_question('What price?',self.chunks,cache,'model')
+        self.assertEqual(result['outcome'],'abstain')
+        self.assertNotIn('$999',result['answer'])

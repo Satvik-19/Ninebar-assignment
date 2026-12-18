@@ -7,5 +7,5 @@
 - Revisit if: The human selects the dev threshold or the model, cache, or evidence policy changes.
 - Decided by: Human requirements and Codex implementation defaults.
 - Status: DECIDED for generation/replay; abstention threshold pending human decision.
-- Recorded limitation: grouped markers such as `[1, 2]` do not match the `[n]` contract and are removed and flagged, which can leave an answer without a valid citation. Human citation-support review remains outstanding.
+- Historical limitation: the original validator rejected grouped markers such as `[1, 2]`, which left some answers without a valid citation. The citation review now expands valid groups, verifies each source and metadata against retrieved chunks, and abstains on invalid or missing citations; human citation-support review remains outstanding.
 - The human selected `gemini-3.5-flash-lite`; 57 answer calls for the current questions are cached. Rewrite calls and caches are outside this slice.
