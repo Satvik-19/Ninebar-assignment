@@ -31,7 +31,7 @@ Planned; see the project brief.
 
 ## Evaluation
 
-The validator, retrieval metrics, and Row A runner are implemented. No real evaluation results are recorded; human-owned gold must be validated before running. `make eval` fails until a dev regression threshold is configured.
+The validator, retrieval metrics, and Row A runner are implemented. Row A results are recorded in `eval/results/row_a.md`; human-owned gold must be validated before running. `make eval` fails until a dev regression threshold is configured.
 
 ## Assumptions and tradeoffs
 
@@ -39,7 +39,7 @@ See the indexed decision records in `docs/DECISIONS.md`.
 
 ## Limitations and risks
 
-The corpus snapshots and boundaries are approved and frozen. The current heading-aware ingestion produces 638 chunks, above the approximate 250–600 target; answer generation and the conversational app are not implemented; no real evaluation has run.
+The corpus snapshots and boundaries are approved and frozen. The current heading-aware ingestion produces 638 chunks, above the approximate 250–600 target; answer generation and the conversational app are not implemented; the recorded evaluation covers retrieval relevance only.
 
 ## Production measurement
 

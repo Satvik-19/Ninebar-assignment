@@ -45,7 +45,7 @@ def summarize(rows, bootstrap_samples=1000, seed=0):
             continue
         groups['overall'].append(score)
         labels={'tag:'+tag for tag in question.get('tags',[])}
-        labels.add('turn:'+('follow-up' if question['turn']>1 else 'standalone'))
+        labels.add('turn:'+('follow-up' if 'follow-up' in question.get('tags',[]) else 'standalone'))
         labels.add('split:'+question['split'])
         for label in labels:
             groups.setdefault(label,[]).append(score)

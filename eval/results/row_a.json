@@ -1,0 +1,4092 @@
+{
+  "row": "row_a",
+  "n_questions": 57,
+  "n_answerable": 49,
+  "machine": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "python": "3.10.11",
+    "ram_bytes": 7852855296,
+    "run_conditions": "Model and index loaded; one warmup query excluded from timings; no cold-start timings."
+  },
+  "latency_ms": {
+    "embed": {
+      "p50": 13.47080001141876,
+      "p95": 21.370040019974105
+    },
+    "search": {
+      "p50": 3.2299000013154,
+      "p95": 4.551979998359457
+    },
+    "total": {
+      "p50": 16.940000001341105,
+      "p95": 25.364780012750987
+    }
+  },
+  "bootstrap": {
+    "samples": 1000,
+    "seed": 0,
+    "confidence": 0.95
+  },
+  "summary": {
+    "overall": {
+      "n": 49,
+      "recall@3": {
+        "mean": 0.5918367346938775,
+        "ci95": [
+          0.4489795918367347,
+          0.7142857142857143
+        ]
+      },
+      "recall@5": {
+        "mean": 0.673469387755102,
+        "ci95": [
+          0.5510204081632653,
+          0.7959183673469388
+        ]
+      },
+      "mrr": {
+        "mean": 0.5047619047619047,
+        "ci95": [
+          0.3969302721088435,
+          0.6204591836734693
+        ]
+      },
+      "hit@1": {
+        "mean": 0.3877551020408163,
+        "ci95": [
+          0.2653061224489796,
+          0.5306122448979592
+        ]
+      }
+    },
+    "slices": {
+      "split:dev": {
+        "n": 13,
+        "recall@3": {
+          "mean": 0.7692307692307693,
+          "ci95": [
+            0.5384615384615384,
+            0.9230769230769231
+          ]
+        },
+        "recall@5": {
+          "mean": 0.8461538461538461,
+          "ci95": [
+            0.6153846153846154,
+            1.0
+          ]
+        },
+        "mrr": {
+          "mean": 0.6307692307692307,
+          "ci95": [
+            0.43846153846153846,
+            0.823076923076923
+          ]
+        },
+        "hit@1": {
+          "mean": 0.46153846153846156,
+          "ci95": [
+            0.23076923076923078,
+            0.6942307692307674
+          ]
+        }
+      },
+      "split:test": {
+        "n": 36,
+        "recall@3": {
+          "mean": 0.5277777777777778,
+          "ci95": [
+            0.3611111111111111,
+            0.6944444444444444
+          ]
+        },
+        "recall@5": {
+          "mean": 0.6111111111111112,
+          "ci95": [
+            0.4444444444444444,
+            0.75
+          ]
+        },
+        "mrr": {
+          "mean": 0.45925925925925926,
+          "ci95": [
+            0.3096990740740741,
+            0.5959259259259259
+          ]
+        },
+        "hit@1": {
+          "mean": 0.3611111111111111,
+          "ci95": [
+            0.19444444444444445,
+            0.5277777777777778
+          ]
+        }
+      },
+      "tag:conceptual": {
+        "n": 8,
+        "recall@3": {
+          "mean": 0.5,
+          "ci95": [
+            0.125,
+            0.875
+          ]
+        },
+        "recall@5": {
+          "mean": 0.625,
+          "ci95": [
+            0.25,
+            0.875
+          ]
+        },
+        "mrr": {
+          "mean": 0.2604166666666667,
+          "ci95": [
+            0.10416666666666666,
+            0.40625
+          ]
+        },
+        "hit@1": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "tag:cross-section": {
+        "n": 4,
+        "recall@3": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "recall@5": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mrr": {
+          "mean": 0.875,
+          "ci95": [
+            0.625,
+            1.0
+          ]
+        },
+        "hit@1": {
+          "mean": 0.75,
+          "ci95": [
+            0.25,
+            1.0
+          ]
+        }
+      },
+      "tag:exact-term": {
+        "n": 18,
+        "recall@3": {
+          "mean": 0.5555555555555556,
+          "ci95": [
+            0.3333333333333333,
+            0.7777777777777778
+          ]
+        },
+        "recall@5": {
+          "mean": 0.6666666666666666,
+          "ci95": [
+            0.4444444444444444,
+            0.8888888888888888
+          ]
+        },
+        "mrr": {
+          "mean": 0.5527777777777778,
+          "ci95": [
+            0.33319444444444457,
+            0.775
+          ]
+        },
+        "hit@1": {
+          "mean": 0.5,
+          "ci95": [
+            0.2777777777777778,
+            0.7222222222222222
+          ]
+        }
+      },
+      "tag:factual": {
+        "n": 23,
+        "recall@3": {
+          "mean": 0.6521739130434783,
+          "ci95": [
+            0.43478260869565216,
+            0.8260869565217391
+          ]
+        },
+        "recall@5": {
+          "mean": 0.6956521739130435,
+          "ci95": [
+            0.4782608695652174,
+            0.8695652173913043
+          ]
+        },
+        "mrr": {
+          "mean": 0.5521739130434783,
+          "ci95": [
+            0.3782608695652174,
+            0.7174999999999999
+          ]
+        },
+        "hit@1": {
+          "mean": 0.43478260869565216,
+          "ci95": [
+            0.2608695652173913,
+            0.6521739130434783
+          ]
+        }
+      },
+      "tag:follow-up": {
+        "n": 21,
+        "recall@3": {
+          "mean": 0.19047619047619047,
+          "ci95": [
+            0.047619047619047616,
+            0.38095238095238093
+          ]
+        },
+        "recall@5": {
+          "mean": 0.2857142857142857,
+          "ci95": [
+            0.09523809523809523,
+            0.47619047619047616
+          ]
+        },
+        "mrr": {
+          "mean": 0.18571428571428572,
+          "ci95": [
+            0.04761904761904762,
+            0.3523809523809524
+          ]
+        },
+        "hit@1": {
+          "mean": 0.14285714285714285,
+          "ci95": [
+            0.0,
+            0.2857142857142857
+          ]
+        }
+      },
+      "tag:topic-switch": {
+        "n": 2,
+        "recall@3": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "recall@5": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mrr": {
+          "mean": 0.5,
+          "ci95": [
+            0.5,
+            0.5
+          ]
+        },
+        "hit@1": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "turn:follow-up": {
+        "n": 21,
+        "recall@3": {
+          "mean": 0.19047619047619047,
+          "ci95": [
+            0.047619047619047616,
+            0.38095238095238093
+          ]
+        },
+        "recall@5": {
+          "mean": 0.2857142857142857,
+          "ci95": [
+            0.09523809523809523,
+            0.47619047619047616
+          ]
+        },
+        "mrr": {
+          "mean": 0.18571428571428572,
+          "ci95": [
+            0.04761904761904762,
+            0.3523809523809524
+          ]
+        },
+        "hit@1": {
+          "mean": 0.14285714285714285,
+          "ci95": [
+            0.0,
+            0.2857142857142857
+          ]
+        }
+      },
+      "turn:standalone": {
+        "n": 28,
+        "recall@3": {
+          "mean": 0.8928571428571429,
+          "ci95": [
+            0.7857142857142857,
+            1.0
+          ]
+        },
+        "recall@5": {
+          "mean": 0.9642857142857143,
+          "ci95": [
+            0.8928571428571429,
+            1.0
+          ]
+        },
+        "mrr": {
+          "mean": 0.7440476190476191,
+          "ci95": [
+            0.6190476190476191,
+            0.8571428571428571
+          ]
+        },
+        "hit@1": {
+          "mean": 0.5714285714285714,
+          "ci95": [
+            0.39285714285714285,
+            0.75
+          ]
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "question_id": "Q-A-01",
+      "question": "what RAM sizes can I buy the CM5 in?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "compute-module:compute-modules-compute-module-5:001",
+        "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+        "compute-module:compute-modules-compute-module-4s:001",
+        "compute-module:compute-modules-compute-module-3:001",
+        "compute-module:compute-modules-compute-module-4:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 5"
+          ],
+          "score": 0.755366822236756
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Memory, storage, and wireless variants"
+          ],
+          "score": 0.6766258508776617
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4S"
+          ],
+          "score": 0.6765707506875154
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-3:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 3+"
+          ],
+          "score": 0.6626555734845723
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4"
+          ],
+          "score": 0.6580357485595363
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.809800013201311,
+        "search": 3.0038999975658953,
+        "total": 15.845899994019419
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-02",
+      "question": "and the onboard storage choices?",
+      "turn": 2,
+      "split": "dev",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+        "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+        "getting-started:install-an-os-onto-boot-media-prerequisites:001",
+        "compute-module:compute-module-eeprom-bootloader-flash-storage-devices-other-than-sd-cards:001",
+        "compute-module:compute-modules-compute-module-5:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Boot media",
+            "Recommended minimum storage requirements"
+          ],
+          "score": 0.704642993536531
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Memory, storage, and wireless variants"
+          ],
+          "score": 0.6872410279040819
+        },
+        {
+          "chunk_id": "getting-started:install-an-os-onto-boot-media-prerequisites:001",
+          "heading_path": [
+            "Getting started",
+            "Install an OS onto boot media",
+            "Prerequisites"
+          ],
+          "score": 0.6811279235354668
+        },
+        {
+          "chunk_id": "compute-module:compute-module-eeprom-bootloader-flash-storage-devices-other-than-sd-cards:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Module EEPROM bootloader",
+            "Flash storage devices other than SD cards"
+          ],
+          "score": 0.6596014834400798
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 5"
+          ],
+          "score": 0.657355076211399
+        }
+      ],
+      "latency_ms": {
+        "embed": 11.02909998735413,
+        "search": 3.3899999980349094,
+        "total": 14.433999982429668
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.2
+      }
+    },
+    {
+      "question_id": "Q-A-03",
+      "question": "what about the CM4, for RAM?",
+      "turn": 3,
+      "split": "dev",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "compute-module:compute-modules-compute-module-4s:001",
+        "compute-module:compute-modules-compute-module-4:001",
+        "compute-module:compute-modules-compute-module-5:001",
+        "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+        "compute-module:compute-modules-compute-module-3:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4S"
+          ],
+          "score": 0.7520231545953906
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4"
+          ],
+          "score": 0.7415933181411276
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 5"
+          ],
+          "score": 0.6950634069993864
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Memory, storage, and wireless variants"
+          ],
+          "score": 0.6805592574893774
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-3:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 3+"
+          ],
+          "score": 0.6792845491206685
+        }
+      ],
+      "latency_ms": {
+        "embed": 11.052399990148842,
+        "search": 2.8645000129472464,
+        "total": 13.939399999799207
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-04",
+      "question": "how much current can one GPIO output supply?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001",
+        "raspberry-pi:40-pin-gpio-header-voltage-specifications:001",
+        "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002",
+        "raspberry-pi:power-supply-typical-power-requirements:005",
+        "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:003"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-gpio-pin-inputs-outputs-and-communication-protocols-outputs:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "GPIO pin inputs, outputs, and communication protocols",
+            "Outputs"
+          ],
+          "score": 0.8123980705685231
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Voltage specifications"
+          ],
+          "score": 0.7776828928409936
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Voltage specifications",
+            "RP1 products"
+          ],
+          "score": 0.7608980032891219
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:005",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.7545586186320221
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:003",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Voltage specifications",
+            "RP1 products"
+          ],
+          "score": 0.742081314591218
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.26179999159649,
+        "search": 3.65960001363419,
+        "total": 16.940000001341105
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-05",
+      "question": "and all of them together?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:conditional-filters-the-all-filter:001",
+        "config-txt:conditional-filters-combine-conditional-filters:001",
+        "config-txt:conditional-filters-model-filters:002",
+        "camera-software:rpicam-apps-use-multiple-cameras:001",
+        "high-quality-camera:synchronous-captures-connecting-the-cameras:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:conditional-filters-the-all-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [all] filter"
+          ],
+          "score": 0.5202057008633842
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-combine-conditional-filters:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "Combine conditional filters"
+          ],
+          "score": 0.47873901947277614
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-model-filters:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "Model filters"
+          ],
+          "score": 0.4681238383898349
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-use-multiple-cameras:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "Use multiple cameras"
+          ],
+          "score": 0.4604162033275575
+        },
+        {
+          "chunk_id": "high-quality-camera:synchronous-captures-connecting-the-cameras:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Synchronous captures",
+            "Connecting the cameras"
+          ],
+          "score": 0.45317214925626215
+        }
+      ],
+      "latency_ms": {
+        "embed": 10.390300012659281,
+        "search": 2.969900000607595,
+        "total": 13.375500013353303
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-A-06",
+      "question": "can I feed 5 volts into one of those?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "conceptual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+        "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+        "raspberry-pi:power-supply-typical-power-requirements:004",
+        "raspberry-pi:power-supply-recommended-power-supplies:001",
+        "raspberry-pi:power-supply:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Power supply",
+            "Recommended power supply"
+          ],
+          "score": 0.6632677197108343
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Power supply",
+            "Recommended power supply"
+          ],
+          "score": 0.6532242900085212
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:004",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.6512729509545816
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-recommended-power-supplies:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Recommended power supplies"
+          ],
+          "score": 0.6357861815152344
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply"
+          ],
+          "score": 0.6279887226001191
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.125900004524738,
+        "search": 3.2299000013154,
+        "total": 16.369899996789172
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-A-07",
+      "question": "what SD card size do you recommend for Raspberry Pi OS Lite?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+        "getting-started:hardware-prerequisites-boot-media-maximum-supported-capacity:001",
+        "getting-started:hardware-prerequisites-boot-media:002",
+        "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+        "raspberry-pi:power-supply-typical-power-requirements:005"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Boot media",
+            "Recommended minimum storage requirements"
+          ],
+          "score": 0.8394894311682429
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-boot-media-maximum-supported-capacity:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Boot media",
+            "Maximum supported capacity"
+          ],
+          "score": 0.7805786556345309
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-boot-media:002",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Boot media"
+          ],
+          "score": 0.7523483625707164
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Memory, storage, and wireless variants"
+          ],
+          "score": 0.7378651057192849
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:005",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.7378376544922542
+        }
+      ],
+      "latency_ms": {
+        "embed": 16.99099998222664,
+        "search": 4.371899995021522,
+        "total": 21.38380001997575
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-08",
+      "question": "and for the full desktop version?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-software:rpicam-apps-install-libcamera-and-rpicam-apps:001",
+        "camera-software:rpicam-apps-options-reference-common-options-qt-preview:001",
+        "configuration:boot-behaviour-configure-splash-screens-customise-the-early-boot-splash-screen:001",
+        "config-txt:conditional-filters-the-edid-filter:002",
+        "camera-software:rpicam-apps-options-reference-common-options-fullscreen:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-software:rpicam-apps-install-libcamera-and-rpicam-apps:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "Install libcamera and rpicam-apps"
+          ],
+          "score": 0.6117042880276599
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-qt-preview:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "qt-preview"
+          ],
+          "score": 0.6072982675333296
+        },
+        {
+          "chunk_id": "configuration:boot-behaviour-configure-splash-screens-customise-the-early-boot-splash-screen:001",
+          "heading_path": [
+            "Configuration",
+            "Boot behaviour",
+            "Configure splash screens",
+            "Customise the early boot splash screen"
+          ],
+          "score": 0.606435346124041
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-edid-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [EDID=*] filter"
+          ],
+          "score": 0.6056688681285762
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-fullscreen:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "fullscreen"
+          ],
+          "score": 0.6053909943370755
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.374000001931563,
+        "search": 2.907499991124496,
+        "total": 16.313500003889203
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-A-09",
+      "question": "which way should its label face when I put it in?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "getting-started:hardware-prerequisites-boot-media-inserting-a-microsd-card:001",
+        "camera-software:rpicam-apps-options-reference-common-options-mode:001",
+        "camera-software:rpicam-apps-options-reference-common-options-preview:001",
+        "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+        "config-txt:conditional-filters-the-edid-filter:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-boot-media-inserting-a-microsd-card:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Boot media",
+            "Inserting a microSD card"
+          ],
+          "score": 0.6557510237819926
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-mode:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "mode"
+          ],
+          "score": 0.6485136674267842
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-preview:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "preview"
+          ],
+          "score": 0.625387219657195
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Pin layout",
+            "GPIO pin labels and positions"
+          ],
+          "score": 0.6209076151153434
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-edid-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [EDID=*] filter"
+          ],
+          "score": 0.6191133274586479
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.994999986607581,
+        "search": 2.821100002620369,
+        "total": 16.830300010042265
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-10",
+      "question": "how does the Pi choose between saved wifi networks with positive priorities?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "conceptual"
+      ],
+      "retrieved_chunk_ids": [
+        "configuration:networking-set-network-priority:002",
+        "configuration:networking-set-network-priority:001",
+        "configuration:wireless-connection-find-networks:001",
+        "configuration:wireless-connection-enable-wireless-networking-set-wlan-country:001",
+        "configuration:wireless-connection-enable-or-disable-wlan-power-saving:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "configuration:networking-set-network-priority:002",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Set network priority"
+          ],
+          "score": 0.8131915326519473
+        },
+        {
+          "chunk_id": "configuration:networking-set-network-priority:001",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Set network priority"
+          ],
+          "score": 0.8047118959538004
+        },
+        {
+          "chunk_id": "configuration:wireless-connection-find-networks:001",
+          "heading_path": [
+            "Configuration",
+            "Wireless connection",
+            "Find networks"
+          ],
+          "score": 0.7462762151024523
+        },
+        {
+          "chunk_id": "configuration:wireless-connection-enable-wireless-networking-set-wlan-country:001",
+          "heading_path": [
+            "Configuration",
+            "Wireless connection",
+            "Enable wireless networking (set WLAN country)"
+          ],
+          "score": 0.736010915774637
+        },
+        {
+          "chunk_id": "configuration:wireless-connection-enable-or-disable-wlan-power-saving:001",
+          "heading_path": [
+            "Configuration",
+            "Wireless connection",
+            "Enable or disable WLAN power saving"
+          ],
+          "score": 0.730901931760514
+        }
+      ],
+      "latency_ms": {
+        "embed": 14.391700009582564,
+        "search": 3.2162999850697815,
+        "total": 17.62840000446886
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-A-11",
+      "question": "what if I give one a negative number?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "conceptual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-software:rpicam-apps-options-reference-libav-options-audio-samplerate:001",
+        "raspberry-pi:power-supply-power-supply-warnings:001",
+        "config-txt:conditional-filters-the-serial-number-filter:001",
+        "config-txt:conditional-filters-the-edid-filter:002",
+        "config-txt:conditional-filters-the-serial-number-filter:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-libav-options-audio-samplerate:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "libav options",
+            "audio-samplerate"
+          ],
+          "score": 0.6067628077957821
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-power-supply-warnings:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Power supply warnings"
+          ],
+          "score": 0.5922883928518562
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-serial-number-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The serial number filter"
+          ],
+          "score": 0.5893127070728604
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-edid-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [EDID=*] filter"
+          ],
+          "score": 0.5875812996199717
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-serial-number-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The serial number filter"
+          ],
+          "score": 0.5857301690588033
+        }
+      ],
+      "latency_ms": {
+        "embed": 11.535199999343604,
+        "search": 3.5757000150624663,
+        "total": 15.127499995287508
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-A-12",
+      "question": "how do I list those priorities in terminal?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "configuration:networking-set-network-priority:002",
+        "config-txt:autoboot-txt-example-update-flow-for-a-b-booting-committing-or-cancelling-the-update:002",
+        "configuration:boot-behaviour-configure-the-kernel-command-line-view-current-settings:001",
+        "config-txt:conditional-filters-the-none-filter:002",
+        "config-txt:conditional-filters-the-expression-filter-boot-arg1:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "configuration:networking-set-network-priority:002",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Set network priority"
+          ],
+          "score": 0.6564354081509667
+        },
+        {
+          "chunk_id": "config-txt:autoboot-txt-example-update-flow-for-a-b-booting-committing-or-cancelling-the-update:002",
+          "heading_path": [
+            "config.txt",
+            "autoboot.txt",
+            "Example update flow for A/B booting",
+            "Committing or cancelling the update"
+          ],
+          "score": 0.6333763604234186
+        },
+        {
+          "chunk_id": "configuration:boot-behaviour-configure-the-kernel-command-line-view-current-settings:001",
+          "heading_path": [
+            "Configuration",
+            "Boot behaviour",
+            "Configure the kernel command line",
+            "View current settings"
+          ],
+          "score": 0.6263757544260946
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-none-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [none] filter"
+          ],
+          "score": 0.6236425394535714
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-expression-filter-boot-arg1:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The expression filter",
+            "boot_arg1"
+          ],
+          "score": 0.6194613152188886
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.649699987377971,
+        "search": 3.0993999971542507,
+        "total": 15.768399985972792
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-13",
+      "question": "where does Raspberry Pi OS look for config.txt?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:what-is-config-txt:001",
+        "config-txt:boot-options-configuration-properties:001",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-config-txt-section:001",
+        "config-txt:what-is-config-txt-file-format:001",
+        "config-txt:boot-options-configuration-properties-os-check:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:what-is-config-txt:001",
+          "heading_path": [
+            "config.txt",
+            "What is config.txt?"
+          ],
+          "score": 0.8709768406769816
+        },
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties"
+          ],
+          "score": 0.8369763404775408
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-config-txt-section:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "[config.txt] section"
+          ],
+          "score": 0.8269183634332004
+        },
+        {
+          "chunk_id": "config-txt:what-is-config-txt-file-format:001",
+          "heading_path": [
+            "config.txt",
+            "What is config.txt?",
+            "File format"
+          ],
+          "score": 0.8095305924151248
+        },
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties-os-check:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties",
+            "os_check"
+          ],
+          "score": 0.7686440890156063
+        }
+      ],
+      "latency_ms": {
+        "embed": 14.843000011751428,
+        "search": 3.839000011794269,
+        "total": 18.70070002041757
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-14",
+      "question": "What does Lite mean on a Compute Module?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "conceptual",
+        "topic-switch"
+      ],
+      "retrieved_chunk_ids": [
+        "compute-module:compute-modules-compute-module-3:002",
+        "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+        "compute-module:compute-modules-compute-module-3:001",
+        "compute-module:compute-modules-compute-module-1:001",
+        "compute-module:compute-modules-compute-module-5:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-3:002",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 3"
+          ],
+          "score": 0.7333984978734192
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Memory, storage, and wireless variants"
+          ],
+          "score": 0.7250750849552953
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-3:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 3+"
+          ],
+          "score": 0.7132912918383381
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-1:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 1"
+          ],
+          "score": 0.7010973905565907
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 5"
+          ],
+          "score": 0.6845257829690884
+        }
+      ],
+      "latency_ms": {
+        "embed": 11.699499998940155,
+        "search": 3.3091999939642847,
+        "total": 15.024699998321012
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-A-15",
+      "question": "which suffix does the CM5 use for that?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:boot-options-cmdline:001",
+        "camera-software:rpicam-apps-options-reference-common-options-config:001",
+        "camera-software:rpicam-apps-options-reference-common-options:001",
+        "camera-software:rpicam-apps-options-reference-image-options:001",
+        "compute-module:compute-modules-compute-module-5:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:boot-options-cmdline:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "cmdline"
+          ],
+          "score": 0.6772327136593046
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-config:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "config"
+          ],
+          "score": 0.6752735516660973
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options"
+          ],
+          "score": 0.6689642351226066
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-image-options:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Image options"
+          ],
+          "score": 0.66776109021536
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 5"
+          ],
+          "score": 0.665845284500596
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.379000021610409,
+        "search": 3.1823999888729304,
+        "total": 15.580300008878112
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.2
+      }
+    },
+    {
+      "question_id": "Q-A-16",
+      "question": "which config.txt setting stops automatic overlays for CSI cameras?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:common-options-common-hardware-configuration-options-camera-auto-detect:001",
+        "camera-software:rpicam-apps-configuration:003",
+        "config-txt:common-options-common-hardware-configuration-options-display-auto-detect:001",
+        "camera-software:rpicam-apps-configuration:001",
+        "config-txt:conditional-filters:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:common-options-common-hardware-configuration-options-camera-auto-detect:001",
+          "heading_path": [
+            "config.txt",
+            "Common options",
+            "Common hardware configuration options",
+            "camera_auto_detect"
+          ],
+          "score": 0.8013886769027528
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-configuration:003",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "Configuration"
+          ],
+          "score": 0.7654828338973689
+        },
+        {
+          "chunk_id": "config-txt:common-options-common-hardware-configuration-options-display-auto-detect:001",
+          "heading_path": [
+            "config.txt",
+            "Common options",
+            "Common hardware configuration options",
+            "display_auto_detect"
+          ],
+          "score": 0.7306170141215753
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-configuration:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "Configuration"
+          ],
+          "score": 0.7100087521464337
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters"
+          ],
+          "score": 0.7098705472827492
+        }
+      ],
+      "latency_ms": {
+        "embed": 16.274800000246614,
+        "search": 2.9177000105846673,
+        "total": 19.207100005587563
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-17",
+      "question": "what physical pin is GP17 on, and what command shows the pin map?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "cross-section",
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pinout-map:001",
+        "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+        "compute-module:wire-peripherals-arm-linux-device-tree:001",
+        "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:003",
+        "compute-module:wire-peripherals-bcm283x-gpios:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pinout-map:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Pin layout",
+            "GPIO pinout map"
+          ],
+          "score": 0.7754376826380087
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Pin layout",
+            "GPIO pin labels and positions"
+          ],
+          "score": 0.7694298991785882
+        },
+        {
+          "chunk_id": "compute-module:wire-peripherals-arm-linux-device-tree:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Wire peripherals",
+            "Arm Linux Device Tree"
+          ],
+          "score": 0.7529903282473365
+        },
+        {
+          "chunk_id": "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:003",
+          "heading_path": [
+            "Compute Module hardware",
+            "Attach a Camera Module",
+            "I2C mapping of GPIO pins"
+          ],
+          "score": 0.74564678408247
+        },
+        {
+          "chunk_id": "compute-module:wire-peripherals-bcm283x-gpios:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Wire peripherals",
+            "BCM283x GPIOs"
+          ],
+          "score": 0.7396210688497521
+        }
+      ],
+      "latency_ms": {
+        "embed": 14.785200008191168,
+        "search": 4.50110001838766,
+        "total": 19.31589999003336
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-A-18",
+      "question": "what's the recommended way to keep a Pi on the same IP without setting it manually?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "conceptual"
+      ],
+      "retrieved_chunk_ids": [
+        "configuration:networking-manage-dhcp-and-static-ip:002",
+        "configuration:networking-configure-your-raspberry-pi-to-use-a-proxy-server:002",
+        "configuration:networking-manage-dhcp-and-static-ip:001",
+        "configuration:networking:001",
+        "raspberry-pi:network-booting-known-problems-dhcp-request-reply-ack-sequence-not-correctly-implemented:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "configuration:networking-manage-dhcp-and-static-ip:002",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Manage DHCP and static IP"
+          ],
+          "score": 0.7648138942929501
+        },
+        {
+          "chunk_id": "configuration:networking-configure-your-raspberry-pi-to-use-a-proxy-server:002",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Configure your Raspberry Pi to use a proxy server"
+          ],
+          "score": 0.7512654745214038
+        },
+        {
+          "chunk_id": "configuration:networking-manage-dhcp-and-static-ip:001",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Manage DHCP and static IP"
+          ],
+          "score": 0.7490650563166197
+        },
+        {
+          "chunk_id": "configuration:networking:001",
+          "heading_path": [
+            "Configuration",
+            "Networking"
+          ],
+          "score": 0.7339023550358938
+        },
+        {
+          "chunk_id": "raspberry-pi:network-booting-known-problems-dhcp-request-reply-ack-sequence-not-correctly-implemented:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Known problems",
+            "DHCP request/reply/ack sequence not correctly implemented"
+          ],
+          "score": 0.720627734868704
+        }
+      ],
+      "latency_ms": {
+        "embed": 18.32160001504235,
+        "search": 4.054199991514906,
+        "total": 22.395500011043623
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.3333333333333333
+      }
+    },
+    {
+      "question_id": "Q-A-19",
+      "question": "what boot order value do I use on a Compute Module to try USB then eMMC?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "compute-module:compute-module-eeprom-bootloader-modify-the-bootloader-configuration:001",
+        "compute-module:compute-module-eeprom-bootloader-flash-compute-module-bootloader-eeprom:001",
+        "compute-module:compute-module-eeprom-bootloader-update-the-compute-module-bootloader:001",
+        "compute-module:compute-module-eeprom-bootloader:001",
+        "compute-module:compute-module-eeprom-bootloader-flash-storage-devices-other-than-sd-cards:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "compute-module:compute-module-eeprom-bootloader-modify-the-bootloader-configuration:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Module EEPROM bootloader",
+            "Modify the bootloader configuration"
+          ],
+          "score": 0.7978253129069985
+        },
+        {
+          "chunk_id": "compute-module:compute-module-eeprom-bootloader-flash-compute-module-bootloader-eeprom:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Module EEPROM bootloader",
+            "Flash Compute Module bootloader EEPROM"
+          ],
+          "score": 0.7840174282058703
+        },
+        {
+          "chunk_id": "compute-module:compute-module-eeprom-bootloader-update-the-compute-module-bootloader:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Module EEPROM bootloader",
+            "Update the Compute Module bootloader"
+          ],
+          "score": 0.780947652440135
+        },
+        {
+          "chunk_id": "compute-module:compute-module-eeprom-bootloader:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Module EEPROM bootloader"
+          ],
+          "score": 0.7658946513871301
+        },
+        {
+          "chunk_id": "compute-module:compute-module-eeprom-bootloader-flash-storage-devices-other-than-sd-cards:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Module EEPROM bootloader",
+            "Flash storage devices other than SD cards"
+          ],
+          "score": 0.7552632031249489
+        }
+      ],
+      "latency_ms": {
+        "embed": 17.479500005720183,
+        "search": 3.134500002488494,
+        "total": 20.631899998988956
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-B-01",
+      "question": "which sensor do the newer Camera Module 2 boards use?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "camera:hardware-specifications:007",
+        "camera-module-2:sensor-change:001",
+        "camera-module-2:sensor-change-updating-your-linux-driver:001",
+        "camera-module-2:sensor-change-identifying-the-sensor:001",
+        "camera:hardware-specifications:003"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera:hardware-specifications:007",
+          "heading_path": [
+            "Camera Module hardware",
+            "Hardware specifications"
+          ],
+          "score": 0.8347418066935892
+        },
+        {
+          "chunk_id": "camera-module-2:sensor-change:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change"
+          ],
+          "score": 0.8250859217485232
+        },
+        {
+          "chunk_id": "camera-module-2:sensor-change-updating-your-linux-driver:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change",
+            "Updating your Linux driver"
+          ],
+          "score": 0.7985076962955199
+        },
+        {
+          "chunk_id": "camera-module-2:sensor-change-identifying-the-sensor:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change",
+            "Identifying the sensor"
+          ],
+          "score": 0.7947642912693119
+        },
+        {
+          "chunk_id": "camera:hardware-specifications:003",
+          "heading_path": [
+            "Camera Module hardware",
+            "Hardware specifications"
+          ],
+          "score": 0.7564199980797817
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.388799998210743,
+        "search": 2.9135000077076256,
+        "total": 16.317300003720447
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-B-02",
+      "question": "what sensor did the older ones use before the change?",
+      "turn": 2,
+      "split": "dev",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-module-2:sensor-change-identifying-the-sensor:001",
+        "camera-module-2:sensor-change:001",
+        "camera-module-2:sensor-change-updating-your-linux-driver:001",
+        "camera:hardware-specifications:007",
+        "camera-software:rpicam-apps-options-reference-common-options-list-cameras:003"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-module-2:sensor-change-identifying-the-sensor:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change",
+            "Identifying the sensor"
+          ],
+          "score": 0.7274249299295423
+        },
+        {
+          "chunk_id": "camera-module-2:sensor-change:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change"
+          ],
+          "score": 0.7182034651565811
+        },
+        {
+          "chunk_id": "camera-module-2:sensor-change-updating-your-linux-driver:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change",
+            "Updating your Linux driver"
+          ],
+          "score": 0.702311108121316
+        },
+        {
+          "chunk_id": "camera:hardware-specifications:007",
+          "heading_path": [
+            "Camera Module hardware",
+            "Hardware specifications"
+          ],
+          "score": 0.6918639508703437
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-list-cameras:003",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "list-cameras"
+          ],
+          "score": 0.6395551137978854
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.086600025417283,
+        "search": 3.2359999895561486,
+        "total": 16.337000008206815
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-B-03",
+      "question": "how can I check which one I have from terminal?",
+      "turn": 3,
+      "split": "dev",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:conditional-filters-the-edid-filter:002",
+        "config-txt:conditional-filters-the-expression-filter-boot-arg1:002",
+        "config-txt:autoboot-txt-example-update-flow-for-a-b-booting-committing-or-cancelling-the-update:002",
+        "config-txt:autoboot-txt-connection-to-cmdline-txt-and-root-filesystem-selection:001",
+        "configuration:boot-behaviour-configure-the-kernel-command-line-view-current-settings:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:conditional-filters-the-edid-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [EDID=*] filter"
+          ],
+          "score": 0.6927044317560827
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-expression-filter-boot-arg1:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The expression filter",
+            "boot_arg1"
+          ],
+          "score": 0.683598411378705
+        },
+        {
+          "chunk_id": "config-txt:autoboot-txt-example-update-flow-for-a-b-booting-committing-or-cancelling-the-update:002",
+          "heading_path": [
+            "config.txt",
+            "autoboot.txt",
+            "Example update flow for A/B booting",
+            "Committing or cancelling the update"
+          ],
+          "score": 0.6785128560934319
+        },
+        {
+          "chunk_id": "config-txt:autoboot-txt-connection-to-cmdline-txt-and-root-filesystem-selection:001",
+          "heading_path": [
+            "config.txt",
+            "autoboot.txt",
+            "Connection to cmdline.txt and root filesystem selection"
+          ],
+          "score": 0.652391450575488
+        },
+        {
+          "chunk_id": "configuration:boot-behaviour-configure-the-kernel-command-line-view-current-settings:001",
+          "heading_path": [
+            "Configuration",
+            "Boot behaviour",
+            "Configure the kernel command line",
+            "View current settings"
+          ],
+          "score": 0.64935767438872
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.309000001754612,
+        "search": 2.887100010411814,
+        "total": 16.210800007684156
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-04",
+      "question": "which cable do I need to hook an official camera up to a Pi 5?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-software:install-a-raspberry-pi-camera-step-2-connect-the-cable-to-your-raspberry-pi:003",
+        "camera-software:install-a-raspberry-pi-camera-step-3-connect-the-cable-to-the-camera:001",
+        "camera-software:install-a-raspberry-pi-camera-step-2-connect-the-cable-to-your-raspberry-pi:001",
+        "camera-software:install-a-raspberry-pi-camera-step-1-prepare:001",
+        "camera-software:install-a-raspberry-pi-camera-step-2-connect-the-cable-to-your-raspberry-pi:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-software:install-a-raspberry-pi-camera-step-2-connect-the-cable-to-your-raspberry-pi:003",
+          "heading_path": [
+            "Camera Module software and installation",
+            "Install a Raspberry Pi camera",
+            "Step 2. Connect the cable to your Raspberry Pi"
+          ],
+          "score": 0.8303687289959009
+        },
+        {
+          "chunk_id": "camera-software:install-a-raspberry-pi-camera-step-3-connect-the-cable-to-the-camera:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "Install a Raspberry Pi camera",
+            "Step 3. Connect the cable to the camera"
+          ],
+          "score": 0.8083782002725847
+        },
+        {
+          "chunk_id": "camera-software:install-a-raspberry-pi-camera-step-2-connect-the-cable-to-your-raspberry-pi:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "Install a Raspberry Pi camera",
+            "Step 2. Connect the cable to your Raspberry Pi"
+          ],
+          "score": 0.8042104663618553
+        },
+        {
+          "chunk_id": "camera-software:install-a-raspberry-pi-camera-step-1-prepare:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "Install a Raspberry Pi camera",
+            "Step 1. Prepare"
+          ],
+          "score": 0.8036693112755674
+        },
+        {
+          "chunk_id": "camera-software:install-a-raspberry-pi-camera-step-2-connect-the-cable-to-your-raspberry-pi:002",
+          "heading_path": [
+            "Camera Module software and installation",
+            "Install a Raspberry Pi camera",
+            "Step 2. Connect the cable to your Raspberry Pi"
+          ],
+          "score": 0.7981833156343436
+        }
+      ],
+      "latency_ms": {
+        "embed": 15.206600015517324,
+        "search": 3.6819999804720283,
+        "total": 18.911599996499717
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.25
+      }
+    },
+    {
+      "question_id": "Q-B-05",
+      "question": "what about on a 4?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "compute-module:compute-modules-compute-module-4s:001",
+        "camera-software:rpicam-apps-options-reference-video-options-circular:001",
+        "compute-module:compute-modules-compute-module-4:001",
+        "camera-software:rpicam-apps-rpicam-vid:002",
+        "config-txt:common-options-common-display-options-hdmi-enable-4kp60:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4S"
+          ],
+          "score": 0.584558523121994
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-video-options-circular:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Video options",
+            "circular"
+          ],
+          "score": 0.5719559962131178
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4"
+          ],
+          "score": 0.5632754774358906
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-vid:002",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-vid"
+          ],
+          "score": 0.5522973249446984
+        },
+        {
+          "chunk_id": "config-txt:common-options-common-display-options-hdmi-enable-4kp60:001",
+          "heading_path": [
+            "config.txt",
+            "Common options",
+            "Common display options",
+            "hdmi_enable_4kp60"
+          ],
+          "score": 0.5488497392156656
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.19059998402372,
+        "search": 4.517900000791997,
+        "total": 16.74359999014996
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-06",
+      "question": "how many pins does the connector on that board have?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:40-pin-gpio-header:001",
+        "raspberry-pi:40-pin-gpio-header-voltage-specifications:001",
+        "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+        "compute-module:wire-peripherals-bcm283x-gpios:001",
+        "camera:pinout-information-locating-pin-1:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header"
+          ],
+          "score": 0.730638126382643
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Voltage specifications"
+          ],
+          "score": 0.7304694207569014
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Pin layout",
+            "GPIO pin labels and positions"
+          ],
+          "score": 0.7194564452999461
+        },
+        {
+          "chunk_id": "compute-module:wire-peripherals-bcm283x-gpios:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Wire peripherals",
+            "BCM283x GPIOs"
+          ],
+          "score": 0.7159973466432548
+        },
+        {
+          "chunk_id": "camera:pinout-information-locating-pin-1:001",
+          "heading_path": [
+            "Camera Module hardware",
+            "Pinout information",
+            "Locating pin 1"
+          ],
+          "score": 0.7157582648181955
+        }
+      ],
+      "latency_ms": {
+        "embed": 17.19270000467077,
+        "search": 4.593099991325289,
+        "total": 21.805900003528222
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-07",
+      "question": "why does the HQ camera have an infrared filter?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "conceptual"
+      ],
+      "retrieved_chunk_ids": [
+        "camera:ir-filter-filter-removal:001",
+        "camera:ir-filter:001",
+        "high-quality-camera:transmission-characteristics:001",
+        "high-quality-camera:recommended-lenses:001",
+        "high-quality-camera:synchronous-captures:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera:ir-filter-filter-removal:001",
+          "heading_path": [
+            "Camera Module hardware",
+            "IR filter",
+            "Filter removal"
+          ],
+          "score": 0.7782290628034193
+        },
+        {
+          "chunk_id": "camera:ir-filter:001",
+          "heading_path": [
+            "Camera Module hardware",
+            "IR filter"
+          ],
+          "score": 0.749292608911067
+        },
+        {
+          "chunk_id": "high-quality-camera:transmission-characteristics:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Transmission characteristics"
+          ],
+          "score": 0.7457934675599568
+        },
+        {
+          "chunk_id": "high-quality-camera:recommended-lenses:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Recommended lenses"
+          ],
+          "score": 0.7414705171002377
+        },
+        {
+          "chunk_id": "high-quality-camera:synchronous-captures:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Synchronous captures"
+          ],
+          "score": 0.6888921557712796
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.176499993074685,
+        "search": 3.9229999820236117,
+        "total": 16.126099973917007
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-B-08",
+      "question": "which exact filter is it?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:conditional-filters-the-all-filter:001",
+        "config-txt:conditional-filters-the-gpio-filter:001",
+        "config-txt:conditional-filters-the-edid-filter:002",
+        "config-txt:conditional-filters-the-serial-number-filter:002",
+        "config-txt:conditional-filters-model-filters:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:conditional-filters-the-all-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [all] filter"
+          ],
+          "score": 0.7098299122471474
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-gpio-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The GPIO filter"
+          ],
+          "score": 0.6813362160155192
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-edid-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [EDID=*] filter"
+          ],
+          "score": 0.6770627618830021
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-serial-number-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The serial number filter"
+          ],
+          "score": 0.6645398244322565
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-model-filters:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "Model filters"
+          ],
+          "score": 0.6644478393621795
+        }
+      ],
+      "latency_ms": {
+        "embed": 9.456600004341453,
+        "search": 3.3888999896589667,
+        "total": 12.863100011600181
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-09",
+      "question": "will taking it out affect my warranty?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "conceptual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "camera:ir-filter-filter-removal:001",
+        "camera:ir-filter-filter-removal:002",
+        "config-txt:conditional-filters-the-edid-filter:002",
+        "config-txt:conditional-filters-the-none-filter:001",
+        "config-txt:conditional-filters:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera:ir-filter-filter-removal:001",
+          "heading_path": [
+            "Camera Module hardware",
+            "IR filter",
+            "Filter removal"
+          ],
+          "score": 0.6419126066239642
+        },
+        {
+          "chunk_id": "camera:ir-filter-filter-removal:002",
+          "heading_path": [
+            "Camera Module hardware",
+            "IR filter",
+            "Filter removal"
+          ],
+          "score": 0.5866046334738504
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-edid-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [EDID=*] filter"
+          ],
+          "score": 0.573705107890748
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-none-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [none] filter"
+          ],
+          "score": 0.554235069356313
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters"
+          ],
+          "score": 0.551984839682795
+        }
+      ],
+      "latency_ms": {
+        "embed": 10.354199999710545,
+        "search": 2.6556999946478754,
+        "total": 13.023699983023107
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-10",
+      "question": "what command keeps the rpicam-hello preview running forever?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-software:rpicam-apps-rpicam-hello:001",
+        "camera-software:rpicam-apps-options-reference-common-options-nopreview:001",
+        "camera-software:rpicam-apps-rpicam-hello-display-an-image-sensor-preview:001",
+        "camera-software:rpicam-apps-options-reference-common-options-config:001",
+        "camera-software:rpicam-apps-options-reference-image-options-immediate:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-hello:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-hello"
+          ],
+          "score": 0.8308428050199241
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-nopreview:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "nopreview"
+          ],
+          "score": 0.783054894692996
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-hello-display-an-image-sensor-preview:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-hello",
+            "Display an image sensor preview"
+          ],
+          "score": 0.7385930712701817
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-config:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "config"
+          ],
+          "score": 0.7132175651429249
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-image-options-immediate:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Image options",
+            "immediate"
+          ],
+          "score": 0.7099952615877806
+        }
+      ],
+      "latency_ms": {
+        "embed": 14.962200017180294,
+        "search": 2.96169999637641,
+        "total": 17.93910001288168
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-B-11",
+      "question": "and if I want no window at all?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-software:rpicam-apps-options-reference-common-options-nopreview:001",
+        "config-txt:boot-options-disable-splash:001",
+        "config-txt:conditional-filters-the-none-filter:001",
+        "camera-software:rpicam-apps-options-reference-common-options-fullscreen:001",
+        "getting-started:shutdown-options-desktop-shutdown-options:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-nopreview:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "nopreview"
+          ],
+          "score": 0.6127697173786918
+        },
+        {
+          "chunk_id": "config-txt:boot-options-disable-splash:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "disable_splash"
+          ],
+          "score": 0.6031268547314118
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-none-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [none] filter"
+          ],
+          "score": 0.6020989133681007
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-fullscreen:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "fullscreen"
+          ],
+          "score": 0.6004058622303434
+        },
+        {
+          "chunk_id": "getting-started:shutdown-options-desktop-shutdown-options:001",
+          "heading_path": [
+            "Getting started",
+            "Shutdown options",
+            "Desktop shutdown options"
+          ],
+          "score": 0.5904421840763533
+        }
+      ],
+      "latency_ms": {
+        "embed": 11.258099984843284,
+        "search": 2.9249000072013587,
+        "total": 14.197699987562373
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-12",
+      "question": "what unit is that timeout measured in?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:boot-options-configuration-properties-kernel-watchdog-timeout:001",
+        "camera-software:rpicam-apps-options-reference-common-options-timeout:001",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-dhcp-timeout:001",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-dhcp-req-timeout:001",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-tftp-file-timeout:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties-kernel-watchdog-timeout:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties",
+            "kernel_watchdog_timeout"
+          ],
+          "score": 0.7025473132082107
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-timeout:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "timeout"
+          ],
+          "score": 0.7017465177580182
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-dhcp-timeout:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "DHCP_TIMEOUT"
+          ],
+          "score": 0.6884586106107977
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-dhcp-req-timeout:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "DHCP_REQ_TIMEOUT"
+          ],
+          "score": 0.6856523594378852
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-tftp-file-timeout:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "TFTP_FILE_TIMEOUT"
+          ],
+          "score": 0.6843502568891429
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.336200005142018,
+        "search": 2.749000006588176,
+        "total": 16.099500004202127
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-13",
+      "question": "how long can the Camera Module 2 expose a photo for at most?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-module-2:camera-module-2:001",
+        "camera:hardware-specifications:006",
+        "high-quality-camera:introduction:001",
+        "camera:hardware-specifications:007",
+        "camera-module-2:sensor-change:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-module-2:camera-module-2:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Camera Module 2"
+          ],
+          "score": 0.7733745441814863
+        },
+        {
+          "chunk_id": "camera:hardware-specifications:006",
+          "heading_path": [
+            "Camera Module hardware",
+            "Hardware specifications"
+          ],
+          "score": 0.7520153034660818
+        },
+        {
+          "chunk_id": "high-quality-camera:introduction:001",
+          "heading_path": [
+            "High Quality Camera"
+          ],
+          "score": 0.7135882077646585
+        },
+        {
+          "chunk_id": "camera:hardware-specifications:007",
+          "heading_path": [
+            "Camera Module hardware",
+            "Hardware specifications"
+          ],
+          "score": 0.7096499781643267
+        },
+        {
+          "chunk_id": "camera-module-2:sensor-change:001",
+          "heading_path": [
+            "Camera Module 2",
+            "Sensor change"
+          ],
+          "score": 0.7026770390356365
+        }
+      ],
+      "latency_ms": {
+        "embed": 14.4338000100106,
+        "search": 3.032499982509762,
+        "total": 17.482299997936934
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-B-14",
+      "question": "Which Pi models support the experimental IPv6 netboot feature?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "factual",
+        "topic-switch"
+      ],
+      "retrieved_chunk_ids": [
+        "remote-access:network-boot-using-ipv6-how-it-works:001",
+        "remote-access:network-boot-using-ipv6:001",
+        "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:002",
+        "remote-access:network-boot-using-ipv6-how-it-works-kernel-boot:001",
+        "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "remote-access:network-boot-using-ipv6-how-it-works:001",
+          "heading_path": [
+            "Remote access",
+            "Network boot using IPv6",
+            "How it works"
+          ],
+          "score": 0.7959118997363679
+        },
+        {
+          "chunk_id": "remote-access:network-boot-using-ipv6:001",
+          "heading_path": [
+            "Remote access",
+            "Network boot using IPv6"
+          ],
+          "score": 0.7761018705785636
+        },
+        {
+          "chunk_id": "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:002",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Debugging network boot mode",
+            "DHCP request / reply"
+          ],
+          "score": 0.7412046248489171
+        },
+        {
+          "chunk_id": "remote-access:network-boot-using-ipv6-how-it-works-kernel-boot:001",
+          "heading_path": [
+            "Remote access",
+            "Network boot using IPv6",
+            "How it works",
+            "Kernel Boot"
+          ],
+          "score": 0.7374201376372717
+        },
+        {
+          "chunk_id": "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Debugging network boot mode",
+            "DHCP request / reply"
+          ],
+          "score": 0.7133169098791563
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.47080001141876,
+        "search": 3.542799997376278,
+        "total": 17.03129999805242
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-B-15",
+      "question": "which DHCP server is suggested for that instead of dnsmasq?",
+      "turn": 3,
+      "split": "test",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:network-booting-known-problems-dhcp-request-reply-ack-sequence-not-correctly-implemented:001",
+        "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:002",
+        "configuration:networking-manage-dhcp-and-static-ip:002",
+        "configuration:networking-manage-dhcp-and-static-ip:001",
+        "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:network-booting-known-problems-dhcp-request-reply-ack-sequence-not-correctly-implemented:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Known problems",
+            "DHCP request/reply/ack sequence not correctly implemented"
+          ],
+          "score": 0.7450311231165305
+        },
+        {
+          "chunk_id": "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:002",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Debugging network boot mode",
+            "DHCP request / reply"
+          ],
+          "score": 0.7292215790306976
+        },
+        {
+          "chunk_id": "configuration:networking-manage-dhcp-and-static-ip:002",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Manage DHCP and static IP"
+          ],
+          "score": 0.7268005000843422
+        },
+        {
+          "chunk_id": "configuration:networking-manage-dhcp-and-static-ip:001",
+          "heading_path": [
+            "Configuration",
+            "Networking",
+            "Manage DHCP and static IP"
+          ],
+          "score": 0.7228009069121035
+        },
+        {
+          "chunk_id": "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Debugging network boot mode",
+            "DHCP request / reply"
+          ],
+          "score": 0.7076386383134341
+        }
+      ],
+      "latency_ms": {
+        "embed": 20.442200009711087,
+        "search": 3.624600009061396,
+        "total": 24.08360000117682
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-B-16",
+      "question": "what is the HQ camera’s longest exposure and which overlay sets it as a wired sync sink?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "cross-section",
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "high-quality-camera:synchronous-captures:001",
+        "high-quality-camera:introduction:001",
+        "high-quality-camera:synchronous-captures-driver-configuration:001",
+        "camera:hardware-specifications:006",
+        "camera-software:rpicam-apps-rpicam-still-capture-long-exposures:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "high-quality-camera:synchronous-captures:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Synchronous captures"
+          ],
+          "score": 0.7585692906477848
+        },
+        {
+          "chunk_id": "high-quality-camera:introduction:001",
+          "heading_path": [
+            "High Quality Camera"
+          ],
+          "score": 0.7256939755195413
+        },
+        {
+          "chunk_id": "high-quality-camera:synchronous-captures-driver-configuration:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Synchronous captures",
+            "Driver configuration"
+          ],
+          "score": 0.6725189563194196
+        },
+        {
+          "chunk_id": "camera:hardware-specifications:006",
+          "heading_path": [
+            "Camera Module hardware",
+            "Hardware specifications"
+          ],
+          "score": 0.6662554896624054
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-still-capture-long-exposures:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-still",
+            "Capture long exposures"
+          ],
+          "score": 0.6629355544317862
+        }
+      ],
+      "latency_ms": {
+        "embed": 17.397600022377446,
+        "search": 2.983499987749383,
+        "total": 20.39590000640601
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-B-17",
+      "question": "what overlay line sets an HQ camera as the wired sync source?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "high-quality-camera:synchronous-captures:001",
+        "high-quality-camera:synchronous-captures-driver-configuration:001",
+        "camera-software:rpicam-apps-use-multiple-cameras-wired-synchronisation:001",
+        "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:002",
+        "compute-module:attach-a-camera-module-connect-two-cameras:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "high-quality-camera:synchronous-captures:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Synchronous captures"
+          ],
+          "score": 0.771342880275121
+        },
+        {
+          "chunk_id": "high-quality-camera:synchronous-captures-driver-configuration:001",
+          "heading_path": [
+            "High Quality Camera",
+            "Synchronous captures",
+            "Driver configuration"
+          ],
+          "score": 0.751253334447268
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-use-multiple-cameras-wired-synchronisation:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "Use multiple cameras",
+            "Wired synchronisation"
+          ],
+          "score": 0.7450045219085561
+        },
+        {
+          "chunk_id": "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:002",
+          "heading_path": [
+            "Compute Module hardware",
+            "Attach a Camera Module",
+            "I2C mapping of GPIO pins"
+          ],
+          "score": 0.7086669818675658
+        },
+        {
+          "chunk_id": "compute-module:attach-a-camera-module-connect-two-cameras:002",
+          "heading_path": [
+            "Compute Module hardware",
+            "Attach a Camera Module",
+            "Connect two cameras"
+          ],
+          "score": 0.6963002061809398
+        }
+      ],
+      "latency_ms": {
+        "embed": 13.302200008183718,
+        "search": 3.289399988716468,
+        "total": 16.606899996986613
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-B-18",
+      "question": "does changing the filename extension in rpicam-still change the image format?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "conceptual"
+      ],
+      "retrieved_chunk_ids": [
+        "camera-software:rpicam-apps-rpicam-still-capture-raw-images:003",
+        "camera-software:rpicam-apps-options-reference-image-options-latest:001",
+        "camera-software:rpicam-apps-options-reference-common-options-version:001",
+        "camera-software:rpicam-apps-rpicam-still-encoders:001",
+        "camera-software:rpicam-apps-rpicam-vid-encoders:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-still-capture-raw-images:003",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-still",
+            "Capture raw images"
+          ],
+          "score": 0.7903967352558325
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-image-options-latest:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Image options",
+            "latest"
+          ],
+          "score": 0.7685849743825874
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-options-reference-common-options-version:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps options reference",
+            "Common options",
+            "version"
+          ],
+          "score": 0.7614926960120532
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-still-encoders:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-still",
+            "Encoders"
+          ],
+          "score": 0.7474734845707581
+        },
+        {
+          "chunk_id": "camera-software:rpicam-apps-rpicam-vid-encoders:001",
+          "heading_path": [
+            "Camera Module software and installation",
+            "rpicam-apps",
+            "rpicam-vid",
+            "Encoders"
+          ],
+          "score": 0.7454827186075093
+        }
+      ],
+      "latency_ms": {
+        "embed": 16.212099988479167,
+        "search": 2.7589000237639993,
+        "total": 18.985799979418516
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.25
+      }
+    },
+    {
+      "question_id": "Q-B-19",
+      "question": "what is the I2C clock pin number on the 22-pin camera connector?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "camera:pinout-information-camera-connector-pinout-15-pin:003",
+        "camera:pinout-information-camera-connector-pinout-22-pin:003",
+        "camera:pinout-information-camera-connector-pinout-22-pin:002",
+        "camera:pinout-information-camera-connector-pinout-22-pin:001",
+        "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "camera:pinout-information-camera-connector-pinout-15-pin:003",
+          "heading_path": [
+            "Camera Module hardware",
+            "Pinout information",
+            "Camera connector pinout (15-pin)"
+          ],
+          "score": 0.7823496859072926
+        },
+        {
+          "chunk_id": "camera:pinout-information-camera-connector-pinout-22-pin:003",
+          "heading_path": [
+            "Camera Module hardware",
+            "Pinout information",
+            "Camera connector pinout (22-pin)"
+          ],
+          "score": 0.769214744320881
+        },
+        {
+          "chunk_id": "camera:pinout-information-camera-connector-pinout-22-pin:002",
+          "heading_path": [
+            "Camera Module hardware",
+            "Pinout information",
+            "Camera connector pinout (22-pin)"
+          ],
+          "score": 0.7681560677824714
+        },
+        {
+          "chunk_id": "camera:pinout-information-camera-connector-pinout-22-pin:001",
+          "heading_path": [
+            "Camera Module hardware",
+            "Pinout information",
+            "Camera connector pinout (22-pin)"
+          ],
+          "score": 0.7665984618682149
+        },
+        {
+          "chunk_id": "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Attach a Camera Module",
+            "I2C mapping of GPIO pins"
+          ],
+          "score": 0.7436614418003705
+        }
+      ],
+      "latency_ms": {
+        "embed": 16.89940001233481,
+        "search": 3.056999994441867,
+        "total": 19.977199990535155
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 0.0,
+        "mrr": 0.5
+      }
+    },
+    {
+      "question_id": "Q-C-01",
+      "question": "Which official power supply should I get for a Pi 5?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:power-supply-recommended-power-supplies:001",
+        "raspberry-pi:power-supply-typical-power-requirements:004",
+        "raspberry-pi:power-supply:001",
+        "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+        "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:power-supply-recommended-power-supplies:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Recommended power supplies"
+          ],
+          "score": 0.8517196033130069
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:004",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.8416802989182027
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply"
+          ],
+          "score": 0.8374216565811115
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Power supply",
+            "Recommended power supply"
+          ],
+          "score": 0.8306640344543093
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Power supply",
+            "Recommended power supply"
+          ],
+          "score": 0.8078555296320739
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.845999997807667,
+        "search": 2.8744000010192394,
+        "total": 15.740400005597621
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-C-02",
+      "question": "What about the Pi 4 Model B?",
+      "turn": 2,
+      "split": "dev",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "compute-module:compute-modules-models:001",
+        "compute-module:compute-modules-compute-module-4:001",
+        "compute-module:compute-modules-compute-module-4s:001",
+        "getting-started:hardware-prerequisites-equipment-output-peripherals-display-and-audio-displays:003",
+        "raspberry-pi:power-supply-typical-power-requirements-extra-pmic-features-on-raspberry-pi-4-raspberry-pi-5-and-compute-module-4:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "compute-module:compute-modules-models:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Models"
+          ],
+          "score": 0.7561140695037254
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4"
+          ],
+          "score": 0.7496916537841377
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4S"
+          ],
+          "score": 0.7316831896613505
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-equipment-output-peripherals-display-and-audio-displays:003",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Equipment",
+            "Output peripherals (display and audio)",
+            "Displays"
+          ],
+          "score": 0.7204681473324591
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements-extra-pmic-features-on-raspberry-pi-4-raspberry-pi-5-and-compute-module-4:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements",
+            "Extra PMIC features on Raspberry Pi 4, Raspberry Pi 5 and Compute Module 4"
+          ],
+          "score": 0.7164605574007687
+        }
+      ],
+      "latency_ms": {
+        "embed": 11.987999983830377,
+        "search": 3.2133999920915812,
+        "total": 15.21760001196526
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-C-03",
+      "question": "Which UART does the Pi 5 use by default for bootloader debug output?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001",
+        "configuration:hardware-communication-configure-uarts-change-the-primary-uart:003",
+        "configuration:hardware-communication-configure-uarts-change-the-primary-uart:002",
+        "config-txt:boot-options-configuration-properties-enable-rp1-uart:001",
+        "configuration:hardware-communication-configure-uarts-prerequisite-information-primary-and-secondary-uarts:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "BOOT_UART"
+          ],
+          "score": 0.8754956579464477
+        },
+        {
+          "chunk_id": "configuration:hardware-communication-configure-uarts-change-the-primary-uart:003",
+          "heading_path": [
+            "Configuration",
+            "Hardware communication",
+            "Configure UARTs",
+            "Change the primary UART"
+          ],
+          "score": 0.8198299881825528
+        },
+        {
+          "chunk_id": "configuration:hardware-communication-configure-uarts-change-the-primary-uart:002",
+          "heading_path": [
+            "Configuration",
+            "Hardware communication",
+            "Configure UARTs",
+            "Change the primary UART"
+          ],
+          "score": 0.8140400101836783
+        },
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties-enable-rp1-uart:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties",
+            "enable_rp1_uart"
+          ],
+          "score": 0.797446005012606
+        },
+        {
+          "chunk_id": "configuration:hardware-communication-configure-uarts-prerequisite-information-primary-and-secondary-uarts:001",
+          "heading_path": [
+            "Configuration",
+            "Hardware communication",
+            "Configure UARTs",
+            "Prerequisite information",
+            "Primary and secondary UARTs"
+          ],
+          "score": 0.7974180097699562
+        }
+      ],
+      "latency_ms": {
+        "embed": 15.756500011775643,
+        "search": 2.887899987399578,
+        "total": 18.66080000763759
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-C-04",
+      "question": "Where is that output exposed on the Pi 4?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "factual",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pinout-map:001",
+        "raspberry-pi:40-pin-gpio-header-pin-functions:007",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-netconsole-advanced-logging-format:001",
+        "compute-module:compute-modules-compute-module-4:001",
+        "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pinout-map:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Pin layout",
+            "GPIO pinout map"
+          ],
+          "score": 0.7401158351336155
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-functions:007",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Pin functions"
+          ],
+          "score": 0.7194827471320713
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-netconsole-advanced-logging-format:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "NETCONSOLE – advanced logging",
+            "Format"
+          ],
+          "score": 0.7176304507968951
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 4"
+          ],
+          "score": 0.715997381364746
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Voltage specifications",
+            "RP1 products"
+          ],
+          "score": 0.7108678688729875
+        }
+      ],
+      "latency_ms": {
+        "embed": 12.409499991917983,
+        "search": 2.9032000165898353,
+        "total": 15.334299998357892
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-C-05",
+      "question": "Which config.txt model filter covers the Pi 4B and Pi 400?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:conditional-filters-the-serial-number-filter:002",
+        "config-txt:conditional-filters-model-filters:003",
+        "config-txt:conditional-filters-the-none-filter:001",
+        "config-txt:conditional-filters-model-filters:002",
+        "config-txt:conditional-filters:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:conditional-filters-the-serial-number-filter:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The serial number filter"
+          ],
+          "score": 0.7936704852780128
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-model-filters:003",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "Model filters"
+          ],
+          "score": 0.7895168246047268
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-none-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [none] filter"
+          ],
+          "score": 0.7816064162931815
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-model-filters:002",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "Model filters"
+          ],
+          "score": 0.7730459453058226
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters"
+          ],
+          "score": 0.7683694094830014
+        }
+      ],
+      "latency_ms": {
+        "embed": 18.452999996952713,
+        "search": 5.028799991123378,
+        "total": 23.517800000263378
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-C-06",
+      "question": "And for the Pi 5 and Pi 500?",
+      "turn": 2,
+      "split": "test",
+      "tags": [
+        "exact-term",
+        "follow-up"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:boot-options-arm-64bit:002",
+        "compute-module:compute-modules-compute-module-5:001",
+        "raspberry-pi:power-supply-typical-power-requirements:004",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-vl805:002",
+        "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:boot-options-arm-64bit:002",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "arm_64bit"
+          ],
+          "score": 0.7317388106977962
+        },
+        {
+          "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+          "heading_path": [
+            "Compute Module hardware",
+            "Compute Modules",
+            "Compute Module 5"
+          ],
+          "score": 0.7289045102293923
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:004",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.690665067188486
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-vl805:002",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "VL805"
+          ],
+          "score": 0.6817543989921984
+        },
+        {
+          "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications-rp1-products:002",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "40-pin GPIO header",
+            "Voltage specifications",
+            "RP1 products"
+          ],
+          "score": 0.6731605946643204
+        }
+      ],
+      "latency_ms": {
+        "embed": 15.169799997238442,
+        "search": 4.512099985731766,
+        "total": 19.703400001162663
+      },
+      "metrics": {
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "hit@1": 0.0,
+        "mrr": 0.0
+      }
+    },
+    {
+      "question_id": "Q-C-07",
+      "question": "What config.txt setting hides the rainbow screen at startup?",
+      "turn": 1,
+      "split": "dev",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:boot-options-disable-splash:001",
+        "config-txt:conditional-filters-the-none-filter:001",
+        "config-txt:boot-options-os-prefix:003",
+        "configuration:boot-behaviour-configure-splash-screens-customise-the-early-boot-splash-screen-edit-the-cmdline-txt-system-file:001",
+        "config-txt:boot-options-configuration-properties-boot-load-flags:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:boot-options-disable-splash:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "disable_splash"
+          ],
+          "score": 0.7826296325586802
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-none-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [none] filter"
+          ],
+          "score": 0.7285064226548816
+        },
+        {
+          "chunk_id": "config-txt:boot-options-os-prefix:003",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "os_prefix"
+          ],
+          "score": 0.7284895255970645
+        },
+        {
+          "chunk_id": "configuration:boot-behaviour-configure-splash-screens-customise-the-early-boot-splash-screen-edit-the-cmdline-txt-system-file:001",
+          "heading_path": [
+            "Configuration",
+            "Boot behaviour",
+            "Configure splash screens",
+            "Customise the early boot splash screen",
+            "Edit the cmdline.txt system file"
+          ],
+          "score": 0.6920053876708112
+        },
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties-boot-load-flags:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties",
+            "boot_load_flags"
+          ],
+          "score": 0.6877188855689054
+        }
+      ],
+      "latency_ms": {
+        "embed": 19.323999993503094,
+        "search": 3.6174000124447048,
+        "total": 22.95770001364872
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-C-08",
+      "question": "Which config.txt setting stops firmware reading the HAT EEPROM at power-up, and what value?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "config-txt:boot-options-force-eeprom-read:001",
+        "config-txt:boot-options-configuration-properties-bootloader-update:001",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-config-txt-section:001",
+        "config-txt:conditional-filters-the-none-filter:001",
+        "config-txt:boot-options-start-file-fixup-file:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "config-txt:boot-options-force-eeprom-read:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "force_eeprom_read"
+          ],
+          "score": 0.8412461267830242
+        },
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties-bootloader-update:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties",
+            "bootloader_update"
+          ],
+          "score": 0.7355247474727065
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-config-txt-section:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "[config.txt] section"
+          ],
+          "score": 0.7151723517847709
+        },
+        {
+          "chunk_id": "config-txt:conditional-filters-the-none-filter:001",
+          "heading_path": [
+            "config.txt",
+            "Conditional filters",
+            "The [none] filter"
+          ],
+          "score": 0.7142724549067583
+        },
+        {
+          "chunk_id": "config-txt:boot-options-start-file-fixup-file:002",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "start_file, fixup_file"
+          ],
+          "score": 0.7138376319358836
+        }
+      ],
+      "latency_ms": {
+        "embed": 23.252000013599172,
+        "search": 4.574699996737763,
+        "total": 27.850100013893098
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-C-09",
+      "question": "For bootloader UART debugging on a Pi 5, which default UART is used and what config.txt option also enables start.elf UART logging?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "cross-section",
+        "exact-term"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001",
+        "config-txt:boot-options-configuration-properties-uart-2ndstage:001",
+        "configuration:hardware-communication-configure-uarts-change-the-primary-uart:003",
+        "configuration:hardware-communication-configure-uarts-change-the-primary-uart:002",
+        "configuration:hardware-communication-configure-uarts-prerequisite-information-primary-and-secondary-uarts:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-boot-uart:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "BOOT_UART"
+          ],
+          "score": 0.8359402830651751
+        },
+        {
+          "chunk_id": "config-txt:boot-options-configuration-properties-uart-2ndstage:001",
+          "heading_path": [
+            "config.txt",
+            "Boot Options",
+            "Configuration Properties",
+            "uart_2ndstage"
+          ],
+          "score": 0.8183553153355916
+        },
+        {
+          "chunk_id": "configuration:hardware-communication-configure-uarts-change-the-primary-uart:003",
+          "heading_path": [
+            "Configuration",
+            "Hardware communication",
+            "Configure UARTs",
+            "Change the primary UART"
+          ],
+          "score": 0.7933993282055455
+        },
+        {
+          "chunk_id": "configuration:hardware-communication-configure-uarts-change-the-primary-uart:002",
+          "heading_path": [
+            "Configuration",
+            "Hardware communication",
+            "Configure UARTs",
+            "Change the primary UART"
+          ],
+          "score": 0.7781635253409664
+        },
+        {
+          "chunk_id": "configuration:hardware-communication-configure-uarts-prerequisite-information-primary-and-secondary-uarts:001",
+          "heading_path": [
+            "Configuration",
+            "Hardware communication",
+            "Configure UARTs",
+            "Prerequisite information",
+            "Primary and secondary UARTs"
+          ],
+          "score": 0.7698500783454023
+        }
+      ],
+      "latency_ms": {
+        "embed": 31.102800014195964,
+        "search": 3.8206999888643622,
+        "total": 34.9419999984093
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-C-10",
+      "question": "For a Pi 4B, what official supply wattage is recommended and which PoE standard does its Ethernet jack support?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "cross-section",
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:power-supply-power-over-ethernet-poe-connector:001",
+        "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+        "raspberry-pi:power-supply-typical-power-requirements:007",
+        "raspberry-pi:power-supply-typical-power-requirements:006",
+        "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:power-supply-power-over-ethernet-poe-connector:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Power over Ethernet (PoE) connector"
+          ],
+          "score": 0.8305600436084897
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Power supply",
+            "Recommended power supply"
+          ],
+          "score": 0.7601975277435217
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:007",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.7565267568825276
+        },
+        {
+          "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:006",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Power supply",
+            "Typical power requirements"
+          ],
+          "score": 0.741325277159285
+        },
+        {
+          "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+          "heading_path": [
+            "Getting started",
+            "Hardware prerequisites",
+            "Power supply",
+            "Recommended power supply"
+          ],
+          "score": 0.7402913885932298
+        }
+      ],
+      "latency_ms": {
+        "embed": 21.98860002681613,
+        "search": 4.208699974697083,
+        "total": 26.218900020467117
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    },
+    {
+      "question_id": "Q-C-13",
+      "question": "Where is network boot implemented on the Pi 4 and Pi 5?",
+      "turn": 1,
+      "split": "test",
+      "tags": [
+        "factual"
+      ],
+      "retrieved_chunk_ids": [
+        "raspberry-pi:network-booting:001",
+        "remote-access:network-boot-your-raspberry-pi-configure-a-network-boot-client-raspberry-pi-4-model-b:001",
+        "remote-access:network-boot-using-ipv6:001",
+        "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:001",
+        "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-net-install-enabled:001"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "raspberry-pi:network-booting:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting"
+          ],
+          "score": 0.8350297169055041
+        },
+        {
+          "chunk_id": "remote-access:network-boot-your-raspberry-pi-configure-a-network-boot-client-raspberry-pi-4-model-b:001",
+          "heading_path": [
+            "Remote access",
+            "Network boot your Raspberry Pi",
+            "Configure a network boot client",
+            "Raspberry Pi 4 Model B"
+          ],
+          "score": 0.8216380121808413
+        },
+        {
+          "chunk_id": "remote-access:network-boot-using-ipv6:001",
+          "heading_path": [
+            "Remote access",
+            "Network boot using IPv6"
+          ],
+          "score": 0.7980057194437497
+        },
+        {
+          "chunk_id": "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Network booting",
+            "Debugging network boot mode",
+            "DHCP request / reply"
+          ],
+          "score": 0.7760841451533811
+        },
+        {
+          "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-net-install-enabled:001",
+          "heading_path": [
+            "Raspberry Pi computer hardware",
+            "Raspberry Pi bootloader configuration",
+            "Configuration properties",
+            "NET_INSTALL_ENABLED"
+          ],
+          "score": 0.7646392295975238
+        }
+      ],
+      "latency_ms": {
+        "embed": 15.481899987207726,
+        "search": 3.565499995602295,
+        "total": 19.065000000409782
+      },
+      "metrics": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "hit@1": 1.0,
+        "mrr": 1.0
+      }
+    }
+  ]
+}

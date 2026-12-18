@@ -40,3 +40,9 @@ class RetrievalMetricTests(unittest.TestCase):
         self.assertEqual(summary['overall']['n'],1)
         self.assertEqual(summary['slices']['tag:factual']['n'],1)
         self.assertNotIn('tag:unanswerable',summary['slices'])
+
+    def test_topic_switch_is_standalone_not_followup(self):
+        rows=[({'answerable':True,'evidence_snippets':['fact'],'tags':['topic-switch'],'turn':2,'split':'test'},['fact'])]
+        slices=summarize(rows,bootstrap_samples=20)['slices']
+        self.assertIn('turn:standalone',slices)
+        self.assertNotIn('turn:follow-up',slices)
