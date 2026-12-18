@@ -87,3 +87,14 @@
 - Next (max 3, ordered): 1. Human review and authorize validation of gold batches. 2. Run and commit baseline Row A after gold is ready. 3. Set a dev-only regression threshold after baseline.
 - Gotchas: Baseline opens cached model locally only; no rewrite or LLM. Human gold and evaluation results remain separate from test fixtures.
 - Needs human input: Review gold and choose the regression threshold after the baseline exists.
+
+### [9] 2026-12-18 22:41 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: 2b57966
+- Goal: Validate and commit human-reviewed gold, then record the offline dense baseline before rewriting.
+- Done: Gold validation: 57 questions, zero errors or warnings; committed gold provenance and Row A results, slices, latencies, and seven raw misses.
+- Files touched: AGENT_WORKFLOW.md, eval/gold/, eval/results/, eval/metrics.py, eval/run_eval.py, tests/test_metrics.py, tests/test_eval_runner.py, README.md, docs/EVAL.md, docs/HANDOFF.md.
+- Tests/eval status: 30 tests passed. Row A answerable n=49: Recall@5 0.673, MRR 0.505; no abstention measurement. Follow-up n=21: Recall@5 0.286, MRR 0.186.
+- Broken / in progress: `make eval` gate threshold remains unset as requested; no improvement or answer-quality evaluation exists yet.
+- Decisions (D-NNN): D-004 chunker remains frozen; topic switches are standalone in the follow-up slice, based on human tags.
+- Next (max 3, ordered): 1. Human review of baseline and raw misses. 2. Human selects a dev-only regression threshold. 3. Design the rewrite and replay improvement.
+- Gotchas: Only one standalone Recall@5 miss exists; second standalone example is a top-1 miss. Model/index were warm; no cold-start timing.
+- Needs human input: Regression threshold and human-owned rewrite prompt; no gold edits by agents.
