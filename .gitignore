@@ -8,3 +8,4 @@ __pycache__/
 
 .gsd/
 .gsd-backups/
+.model-cache/

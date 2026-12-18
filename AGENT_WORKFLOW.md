@@ -20,6 +20,8 @@
 - Task 2: `setup-matt-pocock-skills`, loaded manually from its installed `SKILL.md` because it was absent from the exposed catalog. It guided repository inspection, user questions and draft review, and the local tracker and domain documentation setup. Triage labels were omitted at the human's direction.
 - Task 3: `grill-with-docs` and its `grilling` and `domain-modeling` instructions were loaded manually from installed files to guide the corpus boundary discussion and decision record.
 
+- Ingestion slice: `mattpocock-skills:tdd` guided behavior-focused chunking and vector-store tests; the public parsing and store interfaces cover the human-requested evidence and idempotence behaviors.
+
 ## Skills
 
 | Phase | Skill | When | Expected output |

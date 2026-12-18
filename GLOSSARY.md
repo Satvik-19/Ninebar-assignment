@@ -4,7 +4,7 @@
 - **Row B:** Dense retrieval using a cached LLM-rewritten standalone query.
 - **Standalone query:** A rewritten follow-up query that can be understood without its earlier turns.
 - **Teacher-forced history:** Gold earlier questions and short answers supplied for follow-up evaluation.
-- **Evidence snippet:** Verbatim document text used to identify relevant chunks.
+- **Evidence snippet:** Document text copied from inside a parsed chunk block (not its Markdown ID delimiter) to identify relevant chunks. For matching, lowercase and collapse whitespace only; preserve all other characters.
 - **Gold:** Human-owned evaluation questions, answers, and evidence labels.
 - **Replay / cache:** Reuse of recorded LLM responses keyed by model, parameters, and prompt; a replay miss fails loudly.
 - **Abstain:** Decline to answer when the evidence does not support an answer.

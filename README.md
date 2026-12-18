@@ -1,15 +1,15 @@
 # Conversational Raspberry Pi documentation RAG
 
-A planned conversational retrieval-augmented generation app over Raspberry Pi documentation, with a baseline-versus-improvement evaluation of retrieval and answer quality. The current repository contains contracts, documentation, and a scaffold test; the app, corpus ingestion, and evaluation are not yet implemented.
+A planned conversational retrieval-augmented generation app over Raspberry Pi documentation, with a baseline-versus-improvement evaluation of retrieval and answer quality. The repository contains frozen documentation snapshots and an ingestion pipeline; conversational retrieval, generation, and evaluation are not yet implemented.
 
 **Status: in progress.**
 
 ## Repository map
 
-- `app/` — contract-only modules for the planned application.
-- `eval/` and `tests/` — evaluation contracts, an empty gold directory, and a scaffold test.
+- `app/` — ingestion and vector-store implementation alongside contracts for the remaining application.
+- `eval/` and `tests/` — evaluation contracts, an empty gold directory, and ingestion and snapshot tests.
 - `docs/` — project brief, decisions, handoff, and corpus sizing.
-- `data/` and `cache/` — frozen HTML snapshots and a placeholder for replay records.
+- `data/` and `cache/` — frozen HTML snapshots, readable parsed chunks, and a placeholder for replay records.
 
 ## Planned experiment
 
@@ -19,7 +19,7 @@ A planned conversational retrieval-augmented generation app over Raspberry Pi do
 
 ## Setup and run
 
-Not yet implemented. The only working Make target is `make test`, which runs the scaffold test with Python.
+Install the pinned requirements with `python -m pip install -r requirements.txt`, then run `make test` or `make ingest`. The first ingestion downloads the embedding model; later runs use `.model-cache/`. The local Qdrant index lives in `.qdrant/`.
 
 ## Reviewer instructions
 
@@ -39,7 +39,7 @@ See the indexed decision records in `docs/DECISIONS.md`.
 
 ## Limitations and risks
 
-The corpus snapshots and boundaries are approved and frozen; ingestion has not been implemented. Retrieval, generation, and evaluation are not implemented.
+The corpus snapshots and boundaries are approved and frozen. The current heading-aware ingestion produces 638 chunks, above the approximate 250–600 target; retrieval, generation, and evaluation are not implemented.
 
 ## Production measurement
 

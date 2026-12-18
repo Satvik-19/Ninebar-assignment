@@ -13,6 +13,10 @@
 - Gold guidance: Remote access names Pi 3/Pi 4 but does not explicitly name Pi 5; use Hardware for Pi 4 versus Pi 5 evidence. Where both pages independently support a gold answer, the human can list both snippets, including for `BOOT_ORDER=0xf21`. Excluded NFS root and server setup may inform human-written near-miss unanswerable questions; no questions have been written.
 - Sizing: `docs/CORPUS_SIZING.md` contains estimates, not actual chunks. Check eLinux-derived attribution before submission without assuming which pages contain it.
 
+## 2026-12-18 | Ingestion count and estimate
+
+The human accepted the measured 638 chunks versus the earlier estimate of 211–369; the estimator undercounted. Frozen page boundaries and raw hashes are unchanged. The actual median is 150.5 model tokens, and repeated headings and table headers plus shorter heading-isolated chunks contribute to the difference. No gold questions exist, so this note invalidates none. The chunker is not yet frozen; any proposed change requires human approval before gold is written.
+
 ## Frozen selections
 
 Each kept range is inclusive, including descendant headings up to the next indicated boundary. Exact heading sequences, stopping points, source URLs, dates, and hashes are in the manifest. Excluded lists describe nonselected top-level headings, plus explicitly excluded Remote access descendants.

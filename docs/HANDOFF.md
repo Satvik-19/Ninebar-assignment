@@ -54,3 +54,25 @@
 - Next (max 3, ordered): 1. Await human answers to the bundled ingestion/chunking design questions. 2. Build approved ingestion and chunking with tests. 3. Verify page-specific eLinux attribution before submission.
 - Gotchas: The prior remote has the old history; never force-push or push the local backup branch.
 - Needs human input: Ingestion/chunking design choices and a later push instruction.
+
+### [6] 2026-12-18 18:44 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: a846653 (parent)
+- Goal: Implement the approved frozen-corpus ingestion and heading-aware chunker.
+- Done: Parsed ten pages, preserved tables and code, cached BGE model, added cosine Qdrant store and deterministic IDs/content hashes, and wrote parsed Markdown.
+- Files touched: app/ingestion/, app/retrieval/vector_store.py, app/evaluation/normalization.py, tests/, data/parsed/, Makefile, .gitignore, README.md, GLOSSARY.md, AGENT_WORKFLOW.md, docs/DECISIONS.md, docs/adr/0004-embedding-chunking.md.
+- Tests/eval status: 15 tests passed with pinned dependencies; snapshot verifier 10/10; repeated ingestion: 638 chunks and points, unchanged parsed hashes; no eval rows run.
+- Broken / in progress: 638 exceeds the approximate 250–600 target; boundaries remain frozen; 34 chunks are under 50 tokens. No fallback applied.
+- Decisions (D-NNN): D-004 records model and chunk rules; D-001 frozen boundaries and hashes unchanged.
+- Next (max 3, ordered): 1. Review parsed chunks and have the human write gold. 2. Design and build the evaluation harness. 3. Check page-specific eLinux attribution before submission.
+- Gotchas: Four size exceptions are recorded in D-004. Docker must bake the embedding model into its image for offline review.
+- Needs human input: Review the 638-chunk count and author all gold questions and evidence snippets.
+
+### [7] 2026-12-18 18:49 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: a846653 (parent before amend)
+- Goal: Check chunk-size distribution and record the accepted corpus count before evaluation work.
+- Done: Measured 638 chunks; median 150.5 model tokens, 186 below 100, 406 below 200, three above 350. D-001 records the underestimated count and unchanged boundaries.
+- Files touched: docs/adr/0001-corpus.md, docs/DECISIONS.md, docs/HANDOFF.md; folded into the local ingestion commit.
+- Tests/eval status: No gold or evaluation rows run; ingestion tests to be rerun before amend.
+- Broken / in progress: Chunker freeze awaits human decision on merging related short sections; no gold has been written.
+- Decisions (D-NNN): D-001 human accepts 638; frozen source boundaries and hashes unchanged.
+- Next (max 3, ordered): 1. Obtain human decision on chunker change and freeze. 2. Build gold validator, metrics, and runner using fake fixtures. 3. Build and test dense row A without real gold.
+- Gotchas: Future parser/chunker changes after freeze require prior human notice and a gold-validator rerun; bake the embedding model into Docker later.
+- Needs human input: Approve or reject the short-section merge, then explicitly freeze the chunker.
