@@ -1,0 +1,56 @@
+# Handoff
+
+### [1] 2026-12-18 17:09 | Agent: codex (GPT-6) | Tool: Codex | Commit: dfc8ec7
+- Goal: Complete Task 1 scaffold and propose a corpus for human approval.
+- Done: Contract-only modules, pinned named dependencies, stub targets, one test, documentation templates, and ten verified HTML candidates; no ingestion or gold edits.
+- Files touched: PROJECT_BRIEF.md, app/, eval/ modules, tests/, Makefile, requirements.txt, .gitignore, .env.example, AGENTS.md, README.md, AGENT_WORKFLOW.md, docs/, data/ATTRIBUTION.md.
+- Tests/eval status: MinGW Make test: 1 passed; eval: not implemented (expected); no evaluation rows run.
+- Broken / in progress: Eval and other non-test targets are stubs; empty directories are not tracked by Git.
+- Decisions (D-NNN): D-001 proposed pending approval; D-002 embedded Qdrant boundary.
+- Next (max 3, ordered): 1. Obtain corpus approval and boundaries. 2. Snapshot and attribute approved HTML. 3. Implement ingestion and chunking with tests.
+- Gotchas: Brief is at repository root; GNU MSYS Make could not start in sandbox; MinGW Make required `SHELL=cmd.exe` for eval stub. Large pages may exceed chunk target.
+- Needs human input: Approve or revise the proposed page list and any page boundaries.
+
+### [2] 2026-12-18 17:20 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: bc53a7d
+- Goal: Set up Pocock skills and fix the Task 1 scaffold without touching the corpus.
+- Done: Manually loaded setup skill; local tracker/domain configuration, glossary, skills plan, ignored scratch, tracked empty directories, portable Make stubs, and ADR index.
+- Files touched: AGENTS.md, AGENT_WORKFLOW.md, GLOSSARY.md, .gitignore, Makefile, directory placeholders, docs/agents/, docs/SKILLS_PLAN.md, docs/adr/, docs/DECISIONS.md, docs/PROJECT_BRIEF.md.
+- Tests/eval status: POSIX `make test`: 1 passed; `make eval`: not implemented, expected; no evaluation rows run.
+- Broken / in progress: Non-test Make targets remain stubs; setup skill was manually loaded; Python needed to be added to POSIX PATH.
+- Decisions (D-NNN): D-001 remains PROPOSED; D-002 converted; D-003 skills policy DECIDED by human.
+- Next (max 3, ordered): 1. Obtain human approval of corpus and boundaries. 2. Snapshot and attribute approved HTML. 3. Implement ingestion and chunking with tests.
+- Gotchas: Entry [1] recorded the brief at the root and a single-file decision log; this entry supersedes those details. The brief moved to docs/ and sections 10 and 13 now specify indexed ADRs. `eval/gold/` contains only the human-authorized .gitkeep.
+- Needs human input: Approve or revise the proposed corpus page list and boundaries before ingestion.
+
+### [3] 2026-12-18 17:35 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: c2c4945
+- Goal: Apply approved publish audit and complete local hygiene before first push.
+- Done: Folded skills plan into workflow; retained placeholders; renamed branch main; added LF rules, MIT code license, truthful README, and ignores.
+- Files touched: AGENTS.md, AGENT_WORKFLOW.md, docs/SKILLS_PLAN.md (removed), docs/PROJECT_BRIEF.md, docs/DECISIONS.md, docs/adr/0001-corpus.md, .gitattributes, .editorconfig, .gitignore, LICENSE, README.md.
+- Tests/eval status: POSIX `make test`: 1 passed; `make eval`: not implemented, expected; no rows run.
+- Broken / in progress: App and evaluation remain unimplemented; repository-level Git name and email are unset; no remote configured.
+- Decisions (D-NNN): D-001 remains PROPOSED; brief sections 4 and 10 now set 250–600 chunks and retain sizing evidence with the final list in D-001.
+- Next (max 3, ordered): 1. Obtain OK to push and push main. 2. Size proposed corpus in scratch and document findings. 3. Discuss boundaries and obtain a corpus decision.
+- Gotchas: Renormalization changed no existing tracked content; POSIX shell needs Python on PATH. Proposal is temporary until D-001 is decided.
+- Needs human input: OK to push; corpus boundaries and final approval remain pending.
+
+### [4] 2026-12-18 18:12 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: e9617cc
+- Goal: Verify and freeze the human-approved corpus before gold or retrieval.
+- Done: Ten browser-saved HTML files, byte-stable Git attributes, SHA-256 manifest, offline verifier and tests; human approved boundaries and preregistered fallback.
+- Files touched: data/raw/, data/manifest.json, .gitattributes, scripts/verify_snapshot.py, tests/test_snapshot.py, docs/adr/0001-corpus.md, docs/DECISIONS.md, docs/CORPUS_SIZING.md, README.md, AGENT_WORKFLOW.md; proposal removed.
+- Tests/eval status: 7 tests passed; all 10 snapshots verified; no retrieval or evaluation rows run.
+- Broken / in progress: Ingestion and chunking not implemented; 211–369 estimated chunks, midpoint 268, not a measured count.
+- Decisions (D-NNN): D-001 DECIDED; hashes and heading boundaries frozen. Changes require dated rationale and gold-impact note; under-250 fallback order is recorded.
+- Next (max 3, ordered): 1. Send all ingestion/chunking design questions in one numbered message with defaults. 2. Implement approved ingestion and tests. 3. Check page-specific eLinux attribution before submission.
+- Gotchas: Remote access omits generic setup and has no explicit Pi 5 reference; USB boot modes fallback has no explicit Pi 4/5 mention. Saved HTML is browser-serialized; direct script requests returned 403.
+- Needs human input: Ingestion/chunking design decisions; human owns all gold questions and labels.
+
+### [5] 2026-12-18 18:17 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: 50d5f04 (pre-squash)
+- Goal: Rebuild the planning history as three local commits and preserve the original history.
+- Done: History squashed on 2026-12-18; local `backup/pre-squash` preserves the previous history. Earlier handoff commit hashes refer to that pre-squash history.
+- Files touched: This handoff entry; all other tracked content is preserved by the history rewrite.
+- Tests/eval status: First commit's isolated scaffold test passed; full suite and snapshot hashes to be checked after the rewrite; no evaluation rows run.
+- Broken / in progress: Ingestion and evaluation remain unimplemented; do not push until the human recreates the remote and authorizes it.
+- Decisions (D-NNN): D-001 remains DECIDED; corpus boundaries and raw hashes stay frozen.
+- Next (max 3, ordered): 1. Await human answers to the bundled ingestion/chunking design questions. 2. Build approved ingestion and chunking with tests. 3. Verify page-specific eLinux attribution before submission.
+- Gotchas: The prior remote has the old history; never force-push or push the local backup branch.
+- Needs human input: Ingestion/chunking design choices and a later push instruction.

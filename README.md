@@ -1,0 +1,50 @@
+# Conversational Raspberry Pi documentation RAG
+
+A planned conversational retrieval-augmented generation app over Raspberry Pi documentation, with a baseline-versus-improvement evaluation of retrieval and answer quality. The current repository contains contracts, documentation, and a scaffold test; the app, corpus ingestion, and evaluation are not yet implemented.
+
+**Status: in progress.**
+
+## Repository map
+
+- `app/` — contract-only modules for the planned application.
+- `eval/` and `tests/` — evaluation contracts, an empty gold directory, and a scaffold test.
+- `docs/` — project brief, decisions, handoff, and corpus sizing.
+- `data/` and `cache/` — frozen HTML snapshots and a placeholder for replay records.
+
+## Planned experiment
+
+- Row A: dense retrieval on the original user query, without an LLM.
+- Row B: dense retrieval on an LLM-rewritten standalone query for follow-ups, using replayed calls.
+- Compare both on the same human-owned questions; report retrieval relevance, citation validity, and human-reviewed citation support separately.
+
+## Setup and run
+
+Not yet implemented. The only working Make target is `make test`, which runs the scaffold test with Python.
+
+## Reviewer instructions
+
+Review `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md`, and the append-only `docs/HANDOFF.md` for the plan and current state.
+
+## Architecture and workflow
+
+Planned; see the project brief.
+
+## Evaluation
+
+Not yet implemented; no results or gold labels exist.
+
+## Assumptions and tradeoffs
+
+See the indexed decision records in `docs/DECISIONS.md`.
+
+## Limitations and risks
+
+The corpus snapshots and boundaries are approved and frozen; ingestion has not been implemented. Retrieval, generation, and evaluation are not implemented.
+
+## Production measurement
+
+Planned; see the project brief.
+
+## License
+
+Code is licensed under the MIT License in `LICENSE`. Data under `data/` is separately licensed; the planned documentation snapshot is CC BY-SA 4.0, with applicable exceptions described in `data/ATTRIBUTION.md`.
