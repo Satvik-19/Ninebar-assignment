@@ -98,3 +98,14 @@
 - Next (max 3, ordered): 1. Human review of baseline and raw misses. 2. Human selects a dev-only regression threshold. 3. Design the rewrite and replay improvement.
 - Gotchas: Only one standalone Recall@5 miss exists; second standalone example is a top-1 miss. Model/index were warm; no cold-start timing.
 - Needs human input: Regression threshold and human-owned rewrite prompt; no gold edits by agents.
+
+### [10] 2026-12-18 23:10 | Agent: codex, GPT-6.1 Terra (Medium), as reported by human | Tool: Codex | Commit: 764140f (parent)
+- Goal: Add generation, citations, abstention safeguards, and replay independently of rewriting and session state.
+- Done: Evidence-only Gemini, citation checks, conservative extractive fallback, configurable score safeguard, dev-only calibration, and 57 answer caches for gemini-3.5-flash-lite.
+- Files touched: app/generation/, eval/generation_eval.py, eval/calibrate_abstention.py, eval/results/abstention_dev.md, cache/*.json, tests/, Makefile, .env.example, README.md, AGENT_WORKFLOW.md, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0005-generation-replay.md.
+- Tests/eval status: 52 tests passed; all 57 answers replayed without a key with network blocked; extractive dev run covered 17. `make eval` failed because regression threshold is unset; Row A results unchanged.
+- Broken / in progress: Human citation-support review not done. Of 57 cached responses, 12 had malformed grouped markers and 9 then lacked valid citations; flags are not support judgments.
+- Decisions (D-NNN): D-005 generation and record/replay; retrieval-score threshold remains unset pending human decision.
+- Next (max 3, ordered): 1. Human chooses a score threshold using the dev report. 2. Human reviews citation support. 3. Design rewriting and session state separately.
+- Gotchas: Dev calibration has 17 questions, four unanswerable; cosine similarity is not a probability. Extractive fallback is conservative and explicitly labeled.
+- Needs human input: Select the abstention threshold and later provide the human-owned rewrite prompt; regression threshold also remains unset.

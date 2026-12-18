@@ -1,6 +1,6 @@
 # Conversational Raspberry Pi documentation RAG
 
-A planned conversational retrieval-augmented generation app over Raspberry Pi documentation, with a baseline-versus-improvement evaluation of retrieval and answer quality. The repository contains frozen documentation snapshots and an ingestion pipeline; the dense retrieval baseline and evaluation scaffold are implemented; generation and the conversational app are not yet implemented.
+A planned conversational retrieval-augmented generation app over Raspberry Pi documentation, with a baseline-versus-improvement evaluation of retrieval and answer quality. The repository contains frozen documentation snapshots and an ingestion pipeline; the dense retrieval baseline, evidence-only generation, citation checks, and record/replay are implemented; rewriting and the conversational app are not yet implemented.
 
 **Status: in progress.**
 
@@ -19,7 +19,7 @@ A planned conversational retrieval-augmented generation app over Raspberry Pi do
 
 ## Setup and run
 
-Install the pinned requirements with `python -m pip install -r requirements.txt`, then run `make test` or `make ingest`. The first ingestion downloads the embedding model; later runs use `.model-cache/`. The local Qdrant index lives in `.qdrant/`.
+Install the pinned requirements with `python -m pip install -r requirements.txt`, then run `make test` or `make ingest`. The first ingestion downloads the embedding model; later runs use `.model-cache/`. `python -m eval.generation_eval --mode extractive --split dev` runs a no-key generation evaluation; Gemini calls default to cache-only replay. The local Qdrant index lives in `.qdrant/`.
 
 ## Reviewer instructions
 
@@ -39,7 +39,7 @@ See the indexed decision records in `docs/DECISIONS.md`.
 
 ## Limitations and risks
 
-The corpus snapshots and boundaries are approved and frozen. The current heading-aware ingestion produces 638 chunks, above the approximate 250–600 target; answer generation and the conversational app are not implemented; the recorded evaluation covers retrieval relevance only.
+The corpus snapshots and boundaries are approved and frozen. The current heading-aware ingestion produces 638 chunks, above the approximate 250–600 target; the conversational app and query rewriting are not implemented; the committed Row A results cover retrieval relevance only.
 
 ## Production measurement
 

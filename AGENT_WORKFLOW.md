@@ -24,6 +24,8 @@ Gold drafted by Claude in separate chat sessions from the parsed corpus; every i
 
 - Ingestion slice: `mattpocock-skills:tdd` guided behavior-focused chunking and vector-store tests; the public parsing and store interfaces cover the human-requested evidence and idempotence behaviors.
 
+- Generation slice: `mattpocock-skills:tdd` guided public-seam tests for replay, citations, abstention, generation, and transport; no rewrite or session-state skills were run.
+
 ## Skills
 
 | Phase | Skill | When | Expected output |
