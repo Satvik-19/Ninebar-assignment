@@ -2,7 +2,7 @@
 
 ## Executive summary
 
-On the frozen held-out set, Row B improved Recall@5 from 61.11% to 83.33% (22.22 percentage points, n=36). On 16 answerable follow-ups it rose from 18.75% to 68.75% (50 points). The observed improvement is concentrated in contextual questions. The sample is small and intervals are wide. No significance claim is made.
+On the frozen held-out set, Row B improved Recall@5 from 61.11% to 83.33% (22.22 percentage points, n=36). On 16 answerable follow-ups it rose from 18.75% to 68.75% (50 points). Expected-fact coverage rose from 57.41% to 79.63%. The retrieval gain is concentrated in contextual questions. The sample is small and intervals are wide.
 
 ## Problem and hypothesis
 
@@ -12,13 +12,11 @@ An isolated follow-up can omit the device or attribute needed for retrieval. We 
 
 The ten frozen pages yield 638 chunks. Dev contains 17 questions (13 answerable); test contains 40 (36 answerable). Gold snippets define relevance by normalized containment. Recall averages the fraction of snippets covered per question, MRR uses the first relevant rank, and Hit@1 checks the first result. Evaluation supplies up to four preceding gold question/short-answer pairs to the rewriter. Generation sees the original question, prior questions and current retrieved evidence. Application sessions use generated turns.
 
-A uses the original query, B the frozen V2 LLM rewrite, and B-offline deterministic rules with labelled augmentation. All official answer comparisons use V3 Gemini recordings. Extractive fallback is evaluated separately.
-
-Official rows share V3 generation. A uses the original query, B uses V2 rewriting, and B-offline uses deterministic rewriting. Dev was used during development and may be optimistic. Test results were recorded after freezing. The recovered test replay matches the live report on substantive outputs.
+A uses the original query, B the frozen V2 LLM rewrite, and B-offline deterministic rules with labelled augmentation. All official answer comparisons use V3 Gemini recordings. Extractive fallback is evaluated separately. Dev was used during development and may be optimistic. Test results were recorded after freezing. The recovered test replay matches the live report on substantive outputs.
 
 ## Results: retrieval and answer quality
 
-Values in brackets are 95% question-level percentile bootstrap intervals (1,000 resamples, seed 0). Retrieval excludes unanswerable questions. Expected-fact coverage uses string matching and cannot establish semantic correctness. Structural citation validity checks source membership and syntax only. Human support judgments remain pending.
+Values in brackets are 95% question-level percentile bootstrap intervals (1,000 resamples, seed 0). Retrieval excludes unanswerable questions. Expected-fact coverage uses string matching and cannot establish semantic correctness. Structural citation validity checks source membership and syntax only. The owner-approved citation sample is reported separately in the [support review](../eval/results/citation_review_sheet.md).
 
 | Split / row / slice | Retrieval n | R@3 | R@5 | MRR | Hit@1 | Fact coverage (n) | Answer coverage (n) | Abstain P / R | Valid citations / non-abstaining |
 |---|---:|---|---|---|---|---|---|---|---|
@@ -63,7 +61,7 @@ Earlier manual review identified Q-A-21 treating an example DHCP lease duration 
 
 The original test report used freeze `fc48490` and implementation `56fe290`. Repair `172cd29` and amendment `e99c98e` add failure recording and retrospective recovery. Four fallback causes were not recorded. The manifest proves the observed original-query fallback behavior, and cannot establish original HTTP statuses. No prompt or threshold changed.
 
-The [citation support review](../eval/results/citation_review_sheet.md) records preliminary AI-assisted assessments. Owner confirmation remains pending. The seeded sample contains individual answer/row pairs and all unanswerable answers. Extractive fallback is a separate keyless mode and is excluded from official answer-quality comparisons.
+The owner approved the [citation support review](../eval/results/citation_review_sheet.md). Of 15 sampled answerable answers, 13 support their stated claims, one has partial support and one abstains unnecessarily. All 24 sampled unanswerable answers abstain appropriately. B / Q-B-16 omits the conditional CAM0 qualification despite support for its stated claims. B / Q-C-02 conflates supply voltage with the recommendation measured at the plug. The review records its AI-assisted provenance. Extractive fallback is excluded from official answer-quality comparisons.
 
 Source reports are `official_dev_replay.json`, `official_test_live.json` and `official_test_recovered_replay.json` under `eval/results/`.
 
@@ -75,7 +73,7 @@ Question: and the onboard storage choices?
 
 Top retrieved chunk: `compute-module:compute-modules-compute-module-5:001`.
 
-Earlier answers added storage claims beyond the requested capacities. The current response lists CM5 capacities; verify each qualification against the cited Compute Module passage.
+Earlier answers added storage claims beyond the requested capacities. The recorded response lists 0 GB (CM5Lite), 16 GB, 32 GB and 64 GB, matching the cited CM5 storage options.
 
 ### Q-A-21
 
@@ -91,7 +89,7 @@ Question: what overlay line sets an HQ camera as the wired sync source?
 
 Top retrieved chunk: `high-quality-camera:synchronous-captures:001`.
 
-Earlier output omitted a hardware-specific qualification for the overlay. The current response gives the overlay string. Check the cited synchronous-captures passage for the device qualification.
+Earlier output omitted a hardware-specific qualification for the overlay. The recorded response gives the overlay string. The source also specifies the conditional CAM0 suffix for the applicable devices.
 
 ### Q-C-02
 
@@ -99,23 +97,24 @@ Question: What about the Pi 4 Model B?
 
 Top retrieved chunk: `raspberry-pi:power-supply:001`.
 
-Earlier output answered a different attribute. The current response discusses the Pi 4 power supply. The answer includes extra connector and supply details that still need human support review.
+Earlier output answered a different attribute. The current response discusses the Pi 4 power supply. The answer includes connector and supply details. The recommendation table measures voltage at the plug, which should remain distinct from the supply specification.
+
+For B-offline / Q-B-18, the encoding passage was retrieved at rank 4 with Recall@5 of 1.0. It states that the encoding option determines the format, independent of the filename. The answer abstained despite the available evidence, an evidence-utilization failure.
 
 The three recorded real-session examples are in `eval/results/demo_replay.json` with rewritten queries and citations. They use generated history. The camera transcript and verbatim cited passages are in [BEST_INTERACTION.md](BEST_INTERACTION.md).
 
-## Abstention intervals and machine
+## Abstention intervals
 
 | Split / row | Precision CI | Recall CI |
 |---|---|---|
-| dev A | [0.3333333333333333, 1.0] | [1.0, 1.0] |
-| dev B | [1.0, 1.0] | [1.0, 1.0] |
-| dev B-offline | [1.0, 1.0] | [1.0, 1.0] |
-| test A | [0.07130952380952381, 0.5454545454545454] | [1.0, 1.0] |
-| test B | [0.1111111111111111, 0.7142857142857143] | [1.0, 1.0] |
-| test B-offline | [0.07678571428571429, 0.5833333333333334] | [1.0, 1.0] |
+| dev A | [0.333, 1.000] | [1.000, 1.000] |
+| dev B | [1.000, 1.000] | [1.000, 1.000] |
+| dev B-offline | [1.000, 1.000] | [1.000, 1.000] |
+| test A | [0.071, 0.545] | [1.000, 1.000] |
+| test B | [0.111, 0.714] | [1.000, 1.000] |
+| test B-offline | [0.077, 0.583] | [1.000, 1.000] |
 
-dev machine: `{"os": "Windows-10-10.0.26300-SP0", "architecture": "AMD64", "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD", "logical_cpus": 12, "python": "3.10.11", "ram_bytes": 7852855296}`. Warm index and model; one warmup query.
-test machine: `{"os": "Windows-10-10.0.26300-SP0", "architecture": "AMD64", "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD", "logical_cpus": 12, "python": "3.10.11", "ram_bytes": 7852855296}`. Warm index and model; one warmup query.
+Windows 10 (build 26300), AMD64, AMD Family 25 Model 80, 12 logical CPUs, 7.31 GiB RAM, Python 3.10.11. Index and model were warm after one warmup query.
 
 ## Recorded multi-turn examples
 
@@ -182,7 +181,7 @@ The conversational improvement depends on preserving entity identity and user in
 
 ## Conclusion
 
-The frozen comparison supports using conversational rewriting for this corpus, especially for follow-ups. The result is domain-specific and does not establish general answer correctness. Human citation-support review remains outstanding.
+The frozen comparison supports using conversational rewriting for this corpus, especially for follow-ups. The result is domain-specific and does not establish general answer correctness. The sampled support review identifies qualifications that structural checks do not capture.
 
 ## Submission audit
 
@@ -191,13 +190,13 @@ The frozen comparison supports using conversational rewriting for this corpus, e
 | Local app, CLI and API | Implemented in app/, static/ and Docker Compose. Browser and HTTP checks passed in the previous milestone. |
 | Frozen corpus and ingestion | Manifest, raw and parsed snapshots, D-001/D-004 and snapshot and vector-store tests. 638 chunks accepted above the approximate target. |
 | Baseline and improvement | Row A committed before Row B; official reports and separate B-offline results preserve the comparison. |
-| Quality measures | Results include retrieval, expected-fact coverage, abstention, structural citations, intervals and latency. Owner confirmation of the preliminary support review remains pending. |
+| Quality measures | Results include retrieval, expected-fact coverage, abstention, structural citations, intervals and latency. Owner-approved support review is recorded separately. |
 | Demonstrations | Three recorded multi-turn sessions in eval/results/demo_replay.json and the [camera transcript](BEST_INTERACTION.md). Unanswerable cases are included in official reports. |
 | Reproducibility | Committed model recordings, original freeze, amendment and retrospective manifest; keyless replay verified. |
 | Documentation | README, evaluation guide, decisions, agent workflow, handoff, attribution and steering excerpt are present. |
-| Release | Human citation judgments and remaining provenance verification are pending. The requested submission tag is pending release approval. |
+| Release | Submission tagged `v1.0-submission`; source credits and license terms are recorded in [attribution](../data/ATTRIBUTION.md). |
 
-The brief suggests 25–40 commits. The current history has 16 before the final documentation commit. Early planning history was consolidated with human approval. Preserve the existing history and record the deviation. No extra commits are needed to demonstrate work already documented.
+The brief suggests 25–40 commits. Early planning history was consolidated with human approval. The Git history records the resulting sequence of implementation and evaluation milestones.
 
 ## Dev evidence excerpts
 
@@ -299,6 +298,4 @@ Retrieved source `getting-started:hardware-prerequisites-power-supply-recommende
 > Note | The recommended voltage requirements shown here are measured at the plug, not the supply. Allow for voltage loss in the cable, especially if your power supply cable is removable.
 >
 > Model | Recommended voltage at current | Recommended Raspberry Pi power supply
-> Raspberry Pi 500+ | 5 V at 5 A | 27 W USB-C power supply
->
-> Model | Recommen
+> Raspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply

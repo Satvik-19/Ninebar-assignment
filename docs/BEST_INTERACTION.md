@@ -1,11 +1,22 @@
 # Best interaction
 
-Human steering excerpt from the conversational retrieval milestone
+## Human steering
+
+The dev follow-up in Q-B-02 asked about older Camera Module 2 boards. V1 changed the product identity to Camera Module v1. The user meant a manufacturing revision within the same product.
+
+The human directed a general correction
+
+> Preserve the exact identity of the entity established in the conversation, including its product family, model and generation. References to older, newer, previous or updated versions of an entity do not imply a different product model or generation unless the conversation explicitly establishes that change. Distinguish changes within the same product from changes between different products.
+
+Codex added that instruction to V2 while preserving V1 and its recordings. The recorded V2 rewrite was “Raspberry Pi Camera Module 2 sensor model before change”; Recall@5 for Q-B-02 was 1.0. Across the five dev follow-ups, Recall@5 rose from 0.800 for V1 to 1.000 for V2. The bounded experiment also exposed topic-switch and ambiguous-reference limitations.
+
+The human then set the boundary for further work
 
 > V2 is permanently frozen as the official LLM Row B prompt. Do not tune it further.
 
-The preceding dev comparison exposed an entity-preservation failure on an older Camera Module 2 question. After a bounded V2 experiment, the agent recorded V2 and its diagnostic limitations. The human then froze V2 and directed work toward the deterministic path. This preserved the experimental boundary and avoided repeated tuning on a small dev set. The agent subsequently documented the frozen prompt and offline results in the workflow and evaluation records. The recorded camera conversation below demonstrates the frozen LLM path. It uses the actual preceding generated turn. Source identifiers and passages come from the saved replay and frozen parsed corpus.
+This decision kept a small dev sample from becoming a repeated tuning target. Work moved to the deterministic path. The recorded camera interaction below shows the resulting behavior in a real session.
 
+## Recorded camera conversation
 ## Turn 1
 
 Question: which sensor do the newer Camera Module 2 boards use?
@@ -64,6 +75,6 @@ Camera Module 2s manufactured before November 2026 use the Sony IMX219 sensor. C
 The IMX355 sensor offers the same 8-megapixel resolution as the IMX219, but benefits from improved tuning algorithms that provide better colour reproduction.
 ```
 
-The first turn establishes Camera Module 2. The follow-up asks about the older boards without naming the product. The recorded rewrite preserves that identity and the manufacturing-change qualification. The cited passage explicitly distinguishes IMX219 and IMX355. This example demonstrates one successful replay and does not establish general rewrite reliability.
+The first turn establishes Camera Module 2. The follow-up asks about the older boards without naming the product. The recorded rewrite preserves that identity and the manufacturing-change qualification. The cited passage explicitly distinguishes IMX219 and IMX355.
 
 ![Recorded camera conversation and evidence drawer](assets/camera-evidence.jpg)

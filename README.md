@@ -25,7 +25,7 @@ Install Docker with Compose. The first build needs internet access for Python de
 docker compose up --build -d
 ```
 
-Open http://localhost:8000 or check http://localhost:8000/health. Select **Camera sensors** under Example conversations and click **Run example** to replay the recorded interaction. Open a citation to inspect its source. Select extractive answers for arbitrary keyless questions. Reset the session to start a fresh conversation.
+Open http://localhost:8000 or check http://localhost:8000/health. Under Example conversations, select **which sensor do the newer Camera Module 2 boards use?** to replay the recorded interaction. Open a citation to inspect its source. Select extractive answers for arbitrary keyless questions. Reset the session to start a fresh conversation.
 
 ```sh
 docker compose down
@@ -33,7 +33,11 @@ docker compose down
 
 Manual replay uses the development recording set. Built-in examples select the separate demo recordings. An unrecorded request returns an explicit replay miss. Extractive answers are labelled and may abstain.
 
-The dark workspace opens citations in an evidence panel. [Camera evidence screenshot](docs/assets/camera-evidence.jpg). Expand **How this was answered** for the effective query, source IDs, provenance and timings. Settings control manual requests. Press Enter to send or Shift+Enter for a new line. The presentation change is recorded in the [presentation amendment](eval/results/FREEZE_PRESENTATION_AMENDMENT.md).
+The workspace opens citations in an evidence panel.
+
+![Camera conversation and evidence panel](docs/assets/camera-evidence.jpg)
+
+Expand **How this was answered** for the effective query, source IDs, provenance and timings. Settings control manual requests. Press Enter to send or Shift+Enter for a new line. The presentation change is recorded in the [presentation amendment](eval/results/FREEZE_PRESENTATION_AMENDMENT.md).
 
 ## Recommended reviewer walkthrough
 
@@ -161,7 +165,7 @@ Responses include `answer`, `citations`, `outcome`, `abstained`, `rewritten_quer
 
 ## Evaluation and reproducibility
 
-Gold questions are human-owned and split into dev and test. Retrieval measures snippet containment using Recall@3, Recall@5, MRR and Hit@1. Answer evaluation reports expected-fact coverage, answer coverage, abstention precision/recall and structural citation validity. The [citation support review](eval/results/citation_review_sheet.md) contains preliminary AI-assisted assessments awaiting owner confirmation. Reports include question-level bootstrap intervals and stage latency.
+Gold questions are human-owned and split into dev and test. Retrieval measures snippet containment using Recall@3, Recall@5, MRR and Hit@1. Answer evaluation reports expected-fact coverage, answer coverage, abstention precision/recall and structural citation validity. The [citation support review](eval/results/citation_review_sheet.md) records the owner-approved, AI-assisted assessments and their qualifications. Reports include question-level bootstrap intervals and stage latency.
 
 Use fresh output paths:
 
@@ -211,4 +215,4 @@ The small Raspberry Pi dataset limits generalization. Rule-based rewriting can m
 
 ## License
 
-Code is MIT licensed under [LICENSE](LICENSE). Raspberry Pi documentation has separate CC BY-SA 4.0 terms and possible CC BY-SA 3.0 eLinux material. See [corpus attribution](data/ATTRIBUTION.md) for credits and outstanding provenance checks.
+Code is MIT licensed under [LICENSE](LICENSE). Raspberry Pi documentation has separate CC BY-SA 4.0 terms and possible CC BY-SA 3.0 eLinux material. See [corpus attribution](data/ATTRIBUTION.md) for source credits and license details.

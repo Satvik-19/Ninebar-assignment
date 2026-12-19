@@ -281,3 +281,10 @@
 - Next: Human review, release commits and tag.
 - Gotchas: Browser IME, slow-request races and screen-reader checks remain manual.
 - Needs human input: Citation judgments, attribution sign-off and release approval.
+
+### [26] 2026-12-19 | Agent: codex | Tool: Codex | Commit: uncommitted
+- Goal: Refine reviewer-facing documentation.
+- Done: Recast the brief as an engineering specification and aligned the README, report, evaluation guide, workflow and interaction narrative with the released evidence.
+- Files touched: docs/PROJECT_BRIEF.md, README.md, docs/FINAL_REPORT.md, docs/EVAL.md, AGENT_WORKFLOW.md, docs/BEST_INTERACTION.md, docs/HANDOFF.md.
+- Verification: Documentation links, recorded metrics and diff integrity checked; no evaluation or implementation changes.
+- Next: Owner review of the editorial diff.
