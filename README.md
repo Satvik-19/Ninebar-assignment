@@ -1,60 +1,214 @@
-# Conversational Raspberry Pi documentation RAG
+# Ninebar · Conversational Raspberry Pi RAG
 
-A conversational retrieval-augmented generation app over Raspberry Pi documentation, with a baseline-versus-improvement evaluation of retrieval and answer quality. The repository contains frozen documentation snapshots, ingestion, dense retrieval, conversational query rewriting, evidence-only generation, citation checks, replay and a minimal chat application.
+A local-first documentation assistant and reproducible evaluation of conversational query rewriting. Makers and support engineers often ask follow-ups such as “What about the Pi 4 Model B?” A dense search on that sentence alone loses the requested attribute. This project compares the original query with a standalone rewrite while keeping the corpus, index, retrieval settings and answer generator fixed.
 
-**Status: in progress.**
+The system includes 10 frozen documentation pages, 638 indexed chunks, a browser and CLI, source citations, keyless replay and a separate deterministic rewriting path.
 
-## Repository map
+## Results at a glance
 
-- `app/` — ingestion, retrieval, generation, conversational state, CLI and API.
-- `eval/` and `tests/` — human-owned gold, recorded results, evaluation code and tests.
-- `docs/` — project brief, decisions, handoff, and corpus sizing.
-- `data/` and `cache/` — frozen HTML snapshots, readable parsed chunks and replay recordings.
+Held-out results, 40 questions including 36 answerable questions and 16 answerable follow-ups:
 
-## Planned experiment
+| Metric | A · original | B · LLM rewrite | B-offline · rules |
+|---|---:|---:|---:|
+| Recall@5, answerable n=36 | 61.11% | 83.33% | 63.89% |
+| Recall@5, follow-up n=16 | 18.75% | 68.75% | 25.00% |
+| Expected-fact coverage, n=36 | 57.41% | 79.63% | 60.19% |
+| Expected-fact coverage, follow-up n=16 | 25.00% | 75.00% | 31.25% |
 
-- Row A: dense retrieval on the original user query, without an LLM.
-- Row B: dense retrieval on an LLM-rewritten standalone query for follow-ups, using replayed calls.
-- Compare both on the same human-owned questions; report retrieval relevance, citation validity, and human-reviewed citation support separately.
+Row B gained 22.22 percentage points in overall Recall@5 and 50 points on follow-ups. Expected-fact coverage is automated matching against acceptable phrases, not independent semantic correctness. Citation validity and human citation support are separate measures. See the [final report](docs/FINAL_REPORT.md) for intervals, dev results, latency and limitations.
 
-## Setup and run
+## Quick start
 
-Install the pinned requirements with `python -m pip install -r requirements.txt`, then run `make ingest` to create the local index and `make run` to serve the chat at `http://127.0.0.1:8000`. The first ingestion downloads the embedding model; later runs use `.model-cache/`. `python -m app.cli` runs a terminal chat. The app defaults to the conservative extractive answerer and rule-based rewriting without a key; cached LLM modes require matching recordings and fail explicitly on a miss. The local Qdrant index lives in `.qdrant/`.
+Install Docker with Compose. The first build needs internet access for Python dependencies and embedding weights. The built image contains the index and model for keyless offline replay.
 
-Run `docker compose up --build`, then visit `http://localhost:8000`. Building downloads dependencies and the embedding model, and creates the index inside the image; runtime replay requires no network. The image was built and its API, CLI, source lookup, session isolation and dev replay gate were verified in separate containers using `--network none`. A uniquely named Compose service also passed localhost-published HTTP checks for health, HTML, chat, source access, isolation, replay and fallback. To reproduce the isolated gate after Compose starts, run `docker run --rm --network none $(docker compose images -q app) python -m eval.dev_gate`. Browser interaction still needs a manual check.
+```sh
+docker compose up --build -d
+```
 
-The API exposes `GET /health`, `POST /chat` with JSON `session_id`, `message`, optional `mode` (`offline`, `baseline`, `rewrite`) and `answer_mode` (`extractive`, `replay`), and `GET /sources/{chunk_id}`. `make test` runs unit/integration checks; `make eval` runs the dev-only offline A/B/B-offline comparison and the 0.80 Row A Recall@5 regression gate. It does not run the held-out final evaluation.
+Open http://localhost:8000 or check http://localhost:8000/health. Select **Camera sensors** under Example conversations and click **Run example** to replay the recorded interaction. Open a citation to inspect its source. Select extractive answers for arbitrary keyless questions. Reset the session to start a fresh conversation.
 
-The official answer-quality comparison uses `python -m eval.official --split dev --rows A B B-offline --output <new-file>`: all three rows use recorded Gemini v3 answers, while only retrieval rewriting varies. It defaults to replay and fails explicitly on missing calls. B-offline v3 dev answer recordings are not yet complete. `make eval` is a separate regression check and currently uses extractive answers for its B-offline path; its answer-quality figures must not be mixed with the official comparison.
+```sh
+docker compose down
+```
 
-After the implementation and freeze commits are reviewed, `make eval-live` records only missing official B-offline dev calls without refreshing historical caches; it requires a locally configured Gemini key and refuses to overwrite its output. Test-split recording is a separate explicit command and is not part of `make eval-live`.
+Manual replay uses the development recording set. Built-in examples select the separate demo recordings. An unrecorded request returns an explicit replay miss. Extractive answers are labelled and may abstain.
 
-The Example conversations selector can replay the three recorded Gemini conversations after their recordings are supplied, or use the keyless extractive fallback. Live generation requires explicit `REPLAY=0`, a local `.env` key, and a committed freeze verified using Git; use the local Git checkout for live recording because the runtime image intentionally excludes `.git`. The API labels the actual source and rejects a missing replay. Arbitrary unseen questions cannot be replayed unless their exact calls were recorded.
+The dark workspace opens citations in an evidence panel. [Camera evidence screenshot](docs/assets/camera-evidence.jpg). Expand **How this was answered** for the effective query, source IDs, provenance and timings. Settings control manual requests. Press Enter to send or Shift+Enter for a new line. The presentation change is recorded in the [presentation amendment](eval/results/FREEZE_PRESENTATION_AMENDMENT.md).
 
-## Reviewer instructions
+## Recommended reviewer walkthrough
 
-Review `docs/PROJECT_BRIEF.md`, `docs/DECISIONS.md`, and the append-only `docs/HANDOFF.md` for the plan and current state.
+1. Start Compose and open the chat page.
+2. Run the Camera example. The questions are “which sensor do the newer Camera Module 2 boards use?” and “what sensor did the older ones use before the change?”
+3. Inspect the standalone rewrite and open the sensor-change citation.
+4. Compare Rows A and B in the [report](docs/FINAL_REPORT.md). Try a new session with extractive mode and a question outside the corpus to observe abstention.
+5. Run the dev gate and the official replay commands below.
 
-## Architecture and workflow
+## Architecture
 
-HTML snapshots are parsed into heading-aware chunks, embedded locally, and indexed in embedded Qdrant. A session-scoped four-turn history supports query rewriting. The original question and retrieved evidence go to the answerer; citations are validated against that turn's chunks. The default extractive answerer labels partial excerpts explicitly.
+### Corpus and index
 
-## Evaluation
+```mermaid
+flowchart LR
+  H[Frozen HTML] --> P[Heading-aware parser]
+  P --> C[Chunks with heading paths and table headers]
+  C --> M[Readable parsed Markdown]
+  C --> E[Local BGE embeddings]
+  E --> Q[Embedded Qdrant · cosine]
+```
 
-The validator, retrieval metrics and dev answer evaluations are implemented. Frozen Row A results are in `eval/results/row_a.md`; the v3 answer dev comparison and threshold trade-offs are described in `docs/EVAL.md`. The human-selected score safeguard is 0.60; the dev-only regression gate is 0.80. Final held-out results and human citation-support review remain outstanding.
+### Conversation
 
-## Assumptions and tradeoffs
+```mermaid
+flowchart LR
+  U[User message] --> S[Session history · last 4 turns]
+  U --> R[Query strategy]
+  S --> R
+  R --> D[Dense retrieval]
+  D --> G[Answer generation]
+  U --> G
+  G --> V[Citation validation]
+  V --> O[Answer · partial · abstain]
+  O --> S
+```
 
-See the indexed decision records in `docs/DECISIONS.md`.
+### Retrieval and grounding
 
-## Limitations and risks
+```mermaid
+flowchart TD
+  Q[Original question] --> A[Original query]
+  Q --> B[LLM rewrite]
+  Q --> C[Rule-based rewrite]
+  A --> D[Same dense retriever]
+  B --> D
+  C --> D
+  D --> T[Retrieved chunks]
+  T --> G[Evidence-only answerer]
+  Q --> G
+  G --> V[Validate citations and abstain on failure]
+```
 
-The corpus snapshots and boundaries are approved and frozen. The current heading-aware ingestion produces 638 chunks, above the approximate 250–600 target. The extractive answerer quotes matching evidence blocks and may abstain despite available evidence; lexical selection cannot guarantee semantic support. A valid citation does not prove semantic support. V2 rewrite diagnostics include an unsupported topic-switch constraint and a guessed ambiguous reference; the rule-based path can use labelled context augmentation rather than a standalone rewrite. The dev set is small, and final held-out evaluation remains pending.
+### Recording and replay
+
+```mermaid
+flowchart LR
+  P[Model + parameters + prompt] --> K[Canonical hash]
+  K --> C[Recorded response]
+  K --> L[Live transport when enabled]
+  L --> C
+  K --> F[Explicit recorded rewrite failure]
+  K --> M[Missing replay fails]
+```
+
+### Evaluation
+
+```mermaid
+flowchart TD
+  G[Same gold split] --> A[A · original]
+  G --> B[B · V2 LLM rewrite]
+  G --> C[B-offline · rules]
+  A --> R[Same retrieval and V3 generator]
+  B --> R
+  C --> R
+  R --> E[Retrieval, answer and citation metrics]
+  E --> H[Separate human support review]
+```
+
+## Technical stack and decisions
+
+Python 3.10, FastAPI 0.115.12 and Uvicorn 0.27.0 serve the API and static HTML page. FastEmbed 0.6.1 runs BGE small English embeddings locally; Qdrant Client 1.14.2 provides embedded cosine search. Gemini provides recorded rewrite and answer generation. Docker packages the runtime. Tests use the standard library `unittest`.
+
+Plain Python keeps the evidence flow, cache identity and baseline inspectable. The [ADRs](docs/DECISIONS.md) record the trade-offs. Frozen HTML and snippet labels make retrieval judgments reproducible. Teacher-forced evaluation uses preceding gold questions and short answers; the application uses actual session turns. The original question reaches generation. Structural citation validation checks current-turn source membership; the score safeguard and generation instructions support abstention. Rules provide keyless query rewriting, and extractive fallback is a separate answer mode.
+
+## Local development
+
+Use Python 3.10. From PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -m app.ingestion.run
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m eval.dev_gate
+.\.venv\Scripts\python.exe -m app.cli --serve
+```
+
+The initial ingestion downloads embedding weights if absent. Keep `REPLAY=1` for keyless operation. A local key is only needed for explicitly enabled live generation. On Unix use `.venv/bin/python` and the same module commands. With Make installed, `make ingest`, `make test`, `make eval` and `make run` provide shortcuts.
+
+## API and CLI
+
+- `GET /health` returns `{"status":"ok"}`.
+- `POST /chat` accepts `session_id`, `message`, `mode` (baseline, rewrite, offline), `answer_mode` (extractive, replay, live), and `recording` (default or demo). Live requires explicit local configuration and a valid freeze.
+- `GET /sources/{chunk_id}` returns the frozen source text and metadata.
+
+```json
+{"session_id":"reviewer1","message":"which sensor do the newer Camera Module 2 boards use?","mode":"rewrite","answer_mode":"replay","recording":"demo"}
+```
+
+A follow-up response excerpt from the recorded camera demo is
+
+```json
+{
+  "outcome": "answer",
+  "answer": "Camera Module 2s manufactured before November 2026 used the Sony IMX219 sensor [1].",
+  "source": "gemini_replay",
+  "rewritten_query": "What sensor did older Camera Module 2 boards use before the November 2026 manufacturing change",
+  "rewrite_source": "rewrite_replay"
+}
+```
+
+Responses include `answer`, `citations`, `outcome`, `abstained`, `rewritten_query`, `rewrite_source`, `retrieved_chunk_ids` and `latency_ms`. Sessions are isolated by ID. Replay misses return HTTP 409; invalid inputs return 400. For terminal chat run `python -m app.cli`; use `quit` to exit.
+
+## Evaluation and reproducibility
+
+Gold questions are human-owned and split into dev and test. Retrieval measures snippet containment using Recall@3, Recall@5, MRR and Hit@1. Answer evaluation reports expected-fact coverage, answer coverage, abstention precision/recall and structural citation validity. The [citation support review](eval/results/citation_review_sheet.md) contains preliminary AI-assisted assessments awaiting owner confirmation. Reports include question-level bootstrap intervals and stage latency.
+
+Use fresh output paths:
+
+```sh
+python -m eval.official --split dev --rows A B B-offline --output /tmp/ninebar-dev-review.json
+python -m eval.official --split test --rows A B B-offline --rewrite-recovery eval/results/official_test_rewrite_recovery.json --output /tmp/ninebar-test-review.json
+python -m eval.record_demos --output /tmp/ninebar-demo-review.json
+python -m eval.dev_gate
+```
+
+On Windows substitute a fresh local path for each `/tmp` file. The test recovery manifest reconstructs four observed original-query fallbacks from the live report and cache identities. Original exception details are unknown. See the [reproduction guide](docs/EVAL.md). `make eval` runs the dev regression gate. `make eval-live` records B-offline dev answers and requires live authorization and a local key; the existing output is protected from overwrite.
+
+## Repository guide
+
+```text
+app/                 ingestion, retrieval, conversation, generation, API, CLI
+static/              single-page chat
+data/raw/            frozen HTML
+data/parsed/         readable chunks
+data/manifest.json   boundaries and hashes
+cache/               recorded model calls, separated by experiment
+eval/gold/           human-owned questions and labels
+eval/results/        official reports, demos and freeze evidence
+eval/                evaluation, replay and review tools
+tests/               behavioral and integration tests
+docs/adr/            decision records
+docs/                brief, reports, handoff and reviewer guides
+```
+
+## Testing and quality assurance
+
+Run `python -m unittest discover -s tests -v` and `python -m scripts.verify_snapshot`. Tests cover idempotent ingestion, cosine distance, stable chunks, citation parsing, malformed output, session isolation, rewriting, replay misses and API behavior. The dev gate checks Row A Recall@5 against 0.80. The official replay commands exercise the recorded three-row comparison without a key.
 
 ## Production measurement
 
-Monitor re-asks and reformulations, feedback, abstention rate, citation clicks, p95 latency, cost per query and LLM failures. Review a weekly sample of citations with humans; any optional LLM judge must be calibrated against labelled examples. Use the golden set as a CI gate and add real failures to future evaluations. A higher abstention rate alone does not establish greater reliability.
+Embedded Qdrant suits a single local process. A larger deployment would use a managed or server-hosted index, persistent session storage and explicit concurrency controls. Authentication and rate limiting would be needed at a public boundary. Version corpus snapshots and indexes together and gate changes on frozen evaluations.
+
+Track p95 stage latency, model cost, failures, re-asks, reformulations, feedback, abstentions and citation clicks. Review a weekly sample of citation support with humans; calibrate any supplementary judge against those labels. Turn verified failures into new evaluation cases. More abstentions alone do not establish better reliability.
+
+## Limitations
+
+The small Raspberry Pi dataset limits generalization. Rule-based rewriting can miss references, and the LLM can alter intent. Conservative abstention can omit answerable material. Replay covers recorded inputs only. Citation membership cannot establish claim support. The local service has no public deployment controls.
+
+## Documentation
+
+[Project brief](docs/PROJECT_BRIEF.md) · [Final report](docs/FINAL_REPORT.md) · [Evaluation guide](docs/EVAL.md) · [Best interaction](docs/BEST_INTERACTION.md) · [Decisions](docs/DECISIONS.md) · [Agent workflow](AGENT_WORKFLOW.md) · [Handoff](docs/HANDOFF.md) · [Attribution](data/ATTRIBUTION.md)
 
 ## License
 
-Code is licensed under the MIT License in `LICENSE`. Data under `data/` is separately licensed; the documentation snapshot is CC BY-SA 4.0, with applicable exceptions described in `data/ATTRIBUTION.md`.
+Code is MIT licensed under [LICENSE](LICENSE). Raspberry Pi documentation has separate CC BY-SA 4.0 terms and possible CC BY-SA 3.0 eLinux material. See [corpus attribution](data/ATTRIBUTION.md) for credits and outstanding provenance checks.

@@ -4,7 +4,7 @@ The browser-saved HTML snapshots are from Raspberry Pi Ltd documentation, copyri
 
 The raw files are human-saved browser HTML serializations. Parsed files are modified extracts: excluded sections were removed and the selected text was normalized and chunked. The manifest records hashes, source URLs, dates and boundaries. No endorsement is implied.
 
-The saved Raspberry Pi computer hardware page explicitly credits content copied from [eLinux RPi_SPI](https://elinux.org/RPi_SPI), after its “Loopback test” heading. That heading does not occur in the frozen parsed chunks or manifest's approved heading list. A scan of links in all ten snapshots found no other page-specific eLinux links; every page has the same site-wide eLinux notice. Absence of a link does not prove absence of derived material, so the provenance of other retained sections still needs verification before submission.
+The saved Raspberry Pi computer hardware page credits [eLinux RPi_SPI](https://elinux.org/RPi_SPI) for content above its notice following “Loopback test”. The raw snapshot retains that material and its notice. The parsed corpus excludes the SPI section. The site-wide notice on all ten pages identifies eLinux-derived content as CC BY-SA 3.0. This attribution covers the credited SPI material and preserves the general eLinux credit for the snapshots; the notice does not identify individual authors or exact copied passages.
 
 | Page | Original resource | Saved |
 | --- | --- | --- |

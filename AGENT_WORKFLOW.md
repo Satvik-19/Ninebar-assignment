@@ -51,3 +51,29 @@ Not used: handoff, claude-handoff, implement, implement-spec, software-factory, 
 ## Audit
 
 - Review commits and their agent trailers, decisions, handoff entries, tests, and future evaluation artifacts; verify human ownership of gold and interpret metrics separately.
+
+## Engineering decisions and review trail
+
+ChatGPT assisted planning, prompt development, debugging and review in separate conversations. Claude drafted gold candidates in separate chats. The human verified the gold items and selected thresholds. Citation support assessments were prepared with AI assistance and await owner confirmation. Codex implemented and tested the code, recorded decisions and maintained the documentation. The human supplied the rewrite prompt and selected V2 after reviewing dev behavior. The exact model provenance is recorded per session in HANDOFF. The human reported GPT-6.1 Terra (Medium) for earlier Codex work; this documentation session uses gpt-6-luna.
+
+The [decision index](docs/DECISIONS.md) and [handoff](docs/HANDOFF.md) provide the review trail. The planning history was consolidated locally into three commits with a local backup branch before the first push. The independent dense baseline was committed before conversational improvement. Later commits preserve the experiments and corrections.
+
+## Engineering episodes
+
+| Decision or issue | Evidence and outcome |
+|---|---|
+| Corpus and chunker freeze | The human accepted 638 chunks and preserved boundaries before gold writing. Short sections remain a trade-off. |
+| Independent baseline | Row A searches the raw question without a model. Its results precede Row B in Git. |
+| Citation parsing | Grouped markers caused failures. Validation now expands valid groups and fails closed on invalid or missing citations. Support was assessed provisionally with AI assistance; owner confirmation remains pending. |
+| Camera identity | V1 confused older Camera Module 2 boards with a different product. The human approved the V2 identity instruction after a bounded dev comparison. Topic switches and ambiguous references remain imperfect. |
+| Offline rewriting | A strong retrieval score from the earlier helper did not prove intent preservation. The combined rules retain labelled augmentation and conservative resolution. |
+| Extractive experiments | An early selector regressed. The later evidence-block selector retained qualifications but still abstained on many answerable dev questions. It remains a separate fallback. |
+| Grounding | V3 requires citations for answers. The human selected the 0.60 score safeguard and 0.80 dev gate. Neither establishes semantic support. |
+| Replay recovery | Four original-query fallbacks lacked failure records. The separate amendment preserves observed behavior and documents unknown exception details. |
+| Docker and browser | Network-disabled runs verified the baked index, replay and gate. Browser review distinguished manual development recordings from built-in demo recordings. |
+
+## Audit procedure
+
+Inspect the brief, ADRs, Git diffs and agent trailers. Verify snapshot hashes, run the tests and dev gate, then replay the official reports using the [evaluation guide](docs/EVAL.md). Compare cited passages with claims in the human review sheet. The citation support review contains AI-assisted preliminary judgments and a separate owner confirmation section.
+
+Skills actually applied are recorded above. The skills table describes intended usage as well as completed work. GSD Pi was not used for the core pipeline.

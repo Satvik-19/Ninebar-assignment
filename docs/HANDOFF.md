@@ -237,3 +237,47 @@
 - Next (max 3, ordered): 1. Human reviews the retrospective recovery and proposed amendment. 2. Establish a reviewed committed amendment before any further official live recording. 3. Complete the human citation-support review.
 - Gotchas: Missing response records establish replay fallback behavior in conjunction with the preserved live report, not the original HTTP status or precise failure cause. Existing official recordings remain untracked and must be preserved deliberately.
 - Needs human input: Review this recovery, freeze amendment and recording retention.
+
+### [22] 2026-12-19 | Agent: codex, model gpt-6-luna | Tool: Codex | Commit: uncommitted
+- Goal: Prepare final documentation and release review.
+- Done: Added recorded metric tables, failure analysis, camera transcript and attribution checks. Preserved demo recordings and blank human review sheet.
+- Files touched: README.md, docs/FINAL_REPORT.md, docs/EVAL.md, docs/BEST_INTERACTION.md, data/ATTRIBUTION.md, demo recordings and this entry.
+- Tests/eval status: Previously verified 113 tests and ten snapshots. Final Docker image built with 638 points; network-disabled official dev and recovered test rows, three demo replays, dev gate and HTTP health, UI and source checks passed.
+- Broken / in progress: Human citation-support judgments and verification of possible additional eLinux-derived passages remain pending.
+- Decisions (D-NNN): Original freeze fc48490 and amendment e99c98e retained. No experimental settings changed.
+- Next (max 3, ordered): 1. Complete human citation and attribution review. 2. Review and commit release documentation and recordings. 3. Tag the approved release.
+- Gotchas: Manual replay uses development caches; built-in examples select demo caches. Retrospective fallback causes remain unknown.
+- Needs human input: Final review and release approval.
+
+### [23] 2026-12-19 | Agent: codex, model gpt-6-luna | Tool: Codex | Commit: uncommitted
+- Goal: Prepare professional reviewer documentation and audit submission evidence.
+- Done: Reworked README, evaluation guide and final report; documented actual camera replay, workflow, attribution and outstanding human review.
+- Files touched: README.md, docs/FINAL_REPORT.md, docs/EVAL.md, docs/BEST_INTERACTION.md, docs/HANDOFF.md, AGENT_WORKFLOW.md, data/ATTRIBUTION.md.
+- Tests/eval status: 113 tests passed, ten snapshots verified, dev gate 0.846 >= 0.80. Relative links in reviewed documents resolve.
+- Broken / in progress: Human citation-support review, remaining attribution verification and release tag pending. History contains 16 commits before documentation release.
+- Decisions (D-NNN): Frozen experimental configuration unchanged.
+- Next (max 3, ordered): 1. Complete human review. 2. Approve and commit release documentation. 3. Review the next frontend milestone separately.
+- Gotchas: Docker verification from the previous milestone remains applicable. No image rebuild was needed for Markdown changes.
+- Needs human input: Citation judgments, attribution sign-off and release approval.
+
+### [24] 2026-12-19 | Agent: codex, model gpt-6-luna | Tool: Codex | Commit: uncommitted
+- Goal: Verify the dark frontend and package it for review.
+- Done: Added presentation-only freeze amendment with hashes, captured a genuine camera evidence screenshot and updated reviewer instructions.
+- Files touched: README.md, docs/HANDOFF.md, docs/assets/camera-evidence.jpg, eval/results/FREEZE_PRESENTATION_AMENDMENT.md.
+- Tests: 113 passed, ten snapshots passed. Browser checked 360, 768 and 1440 widths, three recorded demos, evidence dismissal and focus, keyless manual request and replay miss.
+- Docker: Dedicated image built with 638 points. Network-disabled runtime replayed three demos and returned HTTP 200 for UI, health and source. Dedicated browser container stopped.
+- Decisions: Experimental freeze and recovery amendment remain intact.
+- Next: Review presentation, complete remaining keyboard and accessibility checks, then approve release separately.
+- Gotchas: Browser automation could not inspect resource timing entries. Duplicate and stale-request safeguards were inspected in code.
+- Needs human input: Presentation and release approval.
+
+### [25] 2026-12-19 | Agent: codex, model gpt-6.1-terra | Tool: Codex | Commit: uncommitted
+- Goal: Prepare consolidated submission documentation.
+- Done: Consolidated preliminary citation review with the original evidence and blank human judgments; documented Q-B-18 and genuine human steering.
+- Files touched: docs/EVAL.md, docs/BEST_INTERACTION.md, docs/HANDOFF.md, eval/results/citation_review_sheet.md; removed redundant untracked summary.
+- Tests/eval status: 113 tests passed; dev Row A Recall@5 0.846 exceeds the 0.80 gate; official reports unchanged.
+- Broken / in progress: Human citation support and eLinux provenance review remain pending.
+- Decisions: Historical freezes and experimental settings remain unchanged.
+- Next: Human review, release commits and tag.
+- Gotchas: Browser IME, slow-request races and screen-reader checks remain manual.
+- Needs human input: Citation judgments, attribution sign-off and release approval.
