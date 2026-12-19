@@ -2,3 +2,4 @@
 Makefile text eol=lf
 *.sh text eol=lf
 data/raw/** -text
+eval/results/official_test_live.json -text

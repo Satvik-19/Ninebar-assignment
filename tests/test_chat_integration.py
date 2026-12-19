@@ -77,7 +77,9 @@ class ChatTest(unittest.TestCase):
                 status,response=await request('POST','/chat',{'session_id':'one','message':'What is device A width?'})
                 self.assertEqual(status,200);self.assertIn('rewritten_query',response)
                 self.assertEqual((await request('POST','/chat',{'session_id':'../bad','message':'Hi'}))[0],400)
-                self.assertEqual((await request('POST','/chat',{'session_id':'one','message':'Hi','answer_mode':'live'}))[0],409)
+                from unittest.mock import patch
+                with patch('eval.official.check_freeze',side_effect=RuntimeError('Freeze required')):
+                    self.assertEqual((await request('POST','/chat',{'session_id':'one','message':'Hi','answer_mode':'live'}))[0],409)
                 self.assertEqual((await request('GET','/sources/does-not-exist'))[0],404)
         asyncio.run(run())
 
