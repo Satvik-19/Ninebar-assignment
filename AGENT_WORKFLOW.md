@@ -26,6 +26,7 @@ Gold drafted by Claude in separate chat sessions from the parsed corpus; every i
 
 - Generation slice: `mattpocock-skills:tdd` guided public-seam tests for replay, citations, abstention, generation, and transport; no rewrite or session-state skills were run.
 - Row B slice: `mattpocock-skills:tdd` guided behavior tests at the human-approved session, rewrite and retrieval seams. The human supplied the rewrite prompt and chose teacher-forced preceding questions and short answers; Codex implemented the interfaces and reviewed dev retrieval.
+- Extractive correction: Codex used behavior-first synthetic tests and compared verbatim excerpts with cited dev evidence. The resulting support checks are preliminary; the human still owns the formal citation-support review. Docker verification used a uniquely named network-disabled test container, which was stopped after the checks.
 
 ## Skills
 

@@ -1,6 +1,8 @@
 """Score safeguard; cosine similarity is a similarity score, not a probability."""
 import math
 
+DEFAULT_RETRIEVAL_THRESHOLD = 0.60
+
 
 def should_abstain(chunks,threshold=None):
     """Use a human-selected threshold, or abstain if no evidence was retrieved."""

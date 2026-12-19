@@ -168,3 +168,62 @@
 - Next (max 3, ordered): 1. Integrate conversation, generation and evaluation with dev calibration. 2. Package offline app/Docker and complete human-reviewed final evaluation. 3. Finish attribution, docs, checks and release.
 - Gotchas: The combined offline result matches the old helper aggregate, not proof of semantic correctness. Existing recordings and results were not overwritten.
 - Needs human input: Choose score and regression thresholds from dev, review citation support and failure analysis, and authorize final held-out evaluation when ready.
+
+### [16] 2026-12-19 11:47 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Connect conversational chat, improve grounding prompts and prepare dev evaluation and threshold decisions.
+- Done: Prior conversational milestone committed as 670655c; added API, CLI, static UI, session pipeline, separate answer prompt v2, dev comparison, decision table, and source attribution.
+- Files touched: app/api/server.py, app/cli.py, app/conversation/chat.py, app/generation/answer.py, static/, tests/test_chat_integration.py, eval/integrated_dev.py, eval/dev_decisions.py, eval/results/, cache/answer_grounding_dev/, README.md, Makefile, requirements.txt, data/ATTRIBUTION.md, docs/DECISIONS.md, docs/EVAL.md, docs/adr/0005-generation-replay.md, docs/adr/0006-asgi-server.md, this entry.
+- Tests/eval status: 89 tests passed; ten snapshots verified; dev A/B answers replayed without a key with network blocked; B-offline used extractive answers; `make eval` fails while gate unset.
+- Dev answer facts: old A 0.769; new A/B 0.692/0.692 (n=13); new A/B abstention precision 0.667/0.571, recall 1.000/1.000 (n=17). Citation failures 1/3; support requires human review.
+- Broken / in progress: Offline extractive demo abstained in five of six turns; V2 A still misses Q-C-02 intent; missing citations cause safe abstentions. No held-out evaluation or Docker packaging.
+- Decisions (D-NNN): Human approved pinned Uvicorn (D-006); abstention and regression thresholds remain unset. Page-specific eLinux attribution needs further verification.
+- Next (max 3, ordered): 1. Human reviews dev grounding and selects thresholds. 2. Complete packaging and official offline evaluation after held-out approval. 3. Finish citation-support review, attribution, docs and release.
+- Gotchas: Structural citation validity does not establish support; current LLM recordings cover dev only. Auto-review rejected a live-answer request for B-offline; the separate offline row uses extractive answers instead.
+- Needs human input: Threshold selections, review of grounding regressions, page-specific attribution and later final evaluation authorization.
+
+### [17] 2026-12-19 12:23 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Review answer failures, configure human-selected thresholds and prepare offline Docker packaging.
+- Done: Four citation failures were uncited model outputs; one v3 prompt experiment fixed those observed failures. Human selected 0.60 score safeguard and 0.80 Row A dev gate; added dev-only replay gate and Docker configuration.
+- Files touched: app/generation/, app/conversation/chat.py, app/api/server.py, app/cli.py, eval/, cache/answer_grounding_v3_dev/, Dockerfile, docker-compose.yml, .dockerignore, Makefile, tests/, README.md, data/ATTRIBUTION.md, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0005-generation-replay.md, this entry.
+- Tests/eval status: 94 tests passed; all ten snapshots verified; offline dev A/B replay matched v3 recordings; `make eval` passed Row A dev Recall@5 0.846 >= 0.80. No held-out evaluation.
+- Dev answer facts n=13: v2 A/B 0.692/0.692; v3 A/B 0.769/0.923; v3 A/B citation failures 0/0. Human semantic support review remains outstanding.
+- Broken / in progress: Extractive candidate regressed from 0.077 to 0.000 expected-fact coverage; previous conservative fallback remains active and abstains on five of six demo turns. Docker daemon unavailable and build hit a buildx lock permission error; image/runtime not verified.
+- Decisions (D-NNN): D-005 records provisional thresholds and v3; none of the 17 dev cases in A, B or B-offline had top similarity below 0.60, so this threshold alone detects no dev unanswerables.
+- Next (max 3, ordered): 1. Resolve extractive quality with human review without tuning on held-out data. 2. Verify Docker build and offline runtime on a working daemon. 3. Complete attribution, human support review and authorized final evaluation.
+- Gotchas: V3 A still answers Q-C-02 off-topic; citation validity is not claim support. E-Linux page-specific attribution outside the explicit hardware SPI credit remains unverified.
+- Needs human input: Review semantic support, extractive regression, remaining attribution and held-out evaluation readiness.
+
+### [18] 2026-12-19 13:11 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Fix extractive regression conservatively and verify Docker without touching unrelated resources.
+- Done: Added entity-anchored verbatim evidence-block selection, retained qualifying paragraphs and table headers, and separately recorded dev comparison and the same three multi-turn examples.
+- Files touched: app/generation/extractive.py, app/generation/answer.py, app/conversation/chat.py, eval/integrated_dev.py, tests/test_extractive_quality.py, eval/results/extractive_supported_final_dev.json, eval/results/chat_evidence_final_examples.json, data/ATTRIBUTION.md, README.md, AGENT_WORKFLOW.md, docs/EVAL.md, docs/adr/0005-generation-replay.md, this entry.
+- Tests/eval status: 102 tests passed; ten snapshots verified; `make eval` passed at 0.846 >= 0.80; keyless network-blocked v3 replay passed.
+- Dev: supported cited excerpts 1/13 to 4/13; provisional unsupported 0/1 to 0/4; answerable abstentions 12/13 to 9/13; all four unanswerables abstained. Human citation-support review remains outstanding.
+- Docker: final source image built with cached dependency layers and fresh ingestion (638 points); isolated `--network none` API, static HTML, chat, citation source, session isolation, CLI and dev replay gate passed. Baked ONNX present and all ten parsed hashes matched host.
+- Broken / in progress: Lexical extraction still abstains on nine answerable dev questions; final held-out results and human support review are not done. Compose host-published browser interaction was not tested.
+- Decisions (D-NNN): Frozen v2 rewrite, v3 answer prompt, 0.60 safeguard and 0.80 gate unchanged. D-005 notes the separately evaluated evidence-block selector.
+- Next (max 3, ordered): 1. Human reviews dev support and outstanding attribution. 2. Authorize and run frozen held-out evaluation. 3. Complete release documentation, final checks and tag.
+- Gotchas: Preliminary support checks are not the required human review. Generic eLinux notices do not identify every derived section; the saved hardware page explicitly credits RPi_SPI.
+- Needs human input: Semantic support and attribution review; authorization for held-out evaluation and final release.
+
+### [19] 2026-12-19 16:17 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Prepare the frozen common-generator final evaluation without live calls or held-out evaluation.
+- Done: Added dev/test official runner using v3 for all rows, guarded recording and real-session demo replay, example UI, freeze-manifest preparation and blank seeded human review-sheet generator.
+- Files touched: eval/official.py, eval/freeze_manifest.py, eval/record_demos.py, eval/review_sheet.py, eval/integrated_dev.py, eval/results/FREEZE.md, app/api/server.py, app/conversation/chat.py, static/index.html, tests/, Makefile, README.md, docs/EVAL.md, this entry.
+- Tests/eval status: 106 tests passed; ten snapshots verified; `make eval` passed Row A dev Recall@5 0.846 >= 0.80. Official dev A/B v3 replay passed offline; B-offline replay correctly reports missing calls.
+- Broken / in progress: Implementation and freeze are uncommitted; manifest implementation hash is PENDING. Four distinct B-offline dev answer recordings and all official test recordings are missing; no live calls or held-out evaluation were performed.
+- Decisions (D-NNN): Row B-offline denotes rule-based retrieval; official answer-quality comparisons use the same v3 Gemini generator. Frozen prompts, rules, thresholds and historical artifacts remain unchanged.
+- Next (max 3, ordered): 1. Human reviews and commits implementation, regenerates and separately commits freeze. 2. Human records missing dev/test calls and three real-session demonstrations. 3. Human conducts citation-support review and completes release checks.
+- Gotchas: Row A held-out aggregate was already committed in 2b57966. Published-port Compose HTTP checks passed; the image must be rebuilt after the final freeze/recordings and includes an older version of the final official recording guard.
+- Needs human input: Review and commit implementation/freeze, run authorized recording commands without sharing the key, manually review citations and approve final release.
+
+### [20] 2026-12-19 16:27 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: implementation commit following this entry
+- Goal: Audit and commit the finalization implementation, then commit a separate freeze manifest.
+- Done: Confirmed common v3 generator and split isolation; fixed review sampling to select 15 individual answerable row/question answers plus every unanswerable answer; clarified citation denominators and recording guards.
+- Files touched: eval/review_sheet.py, eval/official.py, tests/test_official_eval.py, docs/EVAL.md, this entry, and previously uncommitted finalization files; FREEZE.md committed separately.
+- Tests/eval status: 107 tests passed; ten snapshots verified; `make eval` passed Row A dev Recall@5 0.846 >= 0.80; keyless network-blocked official dev A/B replay passed.
+- Broken / in progress: Four B-offline dev answer recordings, official test recordings and three real-session demo recordings remain unrecorded; no live or held-out calls were made.
+- Decisions (D-NNN): Frozen query/answer prompts, corpus, retrieval, 0.60 safeguard and 0.80 gate unchanged; human citation-support judgments remain pending.
+- Next (max 3, ordered): 1. Human runs authorized recording commands. 2. Human completes seeded citation-support review. 3. Rebuild release image after recordings and finish release review.
+- Gotchas: Docker host-published HTTP was verified; the image requires rebuilding after final commits and recordings. Prior Row A held-out aggregate already exists in 2b57966.
+- Needs human input: Run recording and replay, review citations and attribution, and approve the final release.

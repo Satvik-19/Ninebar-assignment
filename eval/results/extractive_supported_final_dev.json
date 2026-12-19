@@ -1,0 +1,2291 @@
+{
+  "B-offline": {
+    "answer_mode": "extractive",
+    "machine": {
+      "os": "Windows-10-10.0.26300-SP0",
+      "architecture": "AMD64",
+      "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "logical_cpus": 12,
+      "python": "3.10.11",
+      "ram_bytes": 7852855296
+    },
+    "run_conditions": "Model and index warm; one warmup query; replay and live timings are not interchangeable.",
+    "retrieval": {
+      "overall": {
+        "n": 13,
+        "recall@3": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "recall@5": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "mrr": {
+          "mean": 0.7948717948717948,
+          "ci95": [
+            0.641025641025641,
+            0.9230769230769231
+          ]
+        },
+        "hit@1": {
+          "mean": 0.6153846153846154,
+          "ci95": [
+            0.38461538461538464,
+            0.8461538461538461
+          ]
+        }
+      },
+      "slices": {
+        "split:dev": {
+          "n": 13,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.7948717948717948,
+            "ci95": [
+              0.641025641025641,
+              0.9230769230769231
+            ]
+          },
+          "hit@1": {
+            "mean": 0.6153846153846154,
+            "ci95": [
+              0.38461538461538464,
+              0.8461538461538461
+            ]
+          }
+        },
+        "tag:cross-section": {
+          "n": 2,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.75,
+            "ci95": [
+              0.5,
+              1.0
+            ]
+          },
+          "hit@1": {
+            "mean": 0.5,
+            "ci95": [
+              0.0,
+              1.0
+            ]
+          }
+        },
+        "tag:exact-term": {
+          "n": 5,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.9,
+            "ci95": [
+              0.7,
+              1.0
+            ]
+          },
+          "hit@1": {
+            "mean": 0.8,
+            "ci95": [
+              0.4,
+              1.0
+            ]
+          }
+        },
+        "tag:factual": {
+          "n": 8,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.7291666666666666,
+            "ci95": [
+              0.5416666666666666,
+              0.9375
+            ]
+          },
+          "hit@1": {
+            "mean": 0.5,
+            "ci95": [
+              0.125,
+              0.875
+            ]
+          }
+        },
+        "tag:follow-up": {
+          "n": 5,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.7666666666666666,
+            "ci95": [
+              0.5,
+              1.0
+            ]
+          },
+          "hit@1": {
+            "mean": 0.6,
+            "ci95": [
+              0.2,
+              1.0
+            ]
+          }
+        },
+        "turn:follow-up": {
+          "n": 5,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.7666666666666666,
+            "ci95": [
+              0.5,
+              1.0
+            ]
+          },
+          "hit@1": {
+            "mean": 0.6,
+            "ci95": [
+              0.2,
+              1.0
+            ]
+          }
+        },
+        "turn:standalone": {
+          "n": 8,
+          "recall@3": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "recall@5": {
+            "mean": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "mrr": {
+            "mean": 0.8125,
+            "ci95": [
+              0.625,
+              0.9375
+            ]
+          },
+          "hit@1": {
+            "mean": 0.625,
+            "ci95": [
+              0.25,
+              0.875
+            ]
+          }
+        }
+      }
+    },
+    "answer_fact_coverage": {
+      "n": 13,
+      "mean": 0.3076923076923077,
+      "ci95": [
+        0.07692307692307693,
+        0.5384615384615384
+      ],
+      "slices": {
+        "follow-up": {
+          "n": 5,
+          "mean": 0.4,
+          "ci95": [
+            0.0,
+            0.8
+          ]
+        },
+        "standalone": {
+          "n": 8,
+          "mean": 0.25,
+          "ci95": [
+            0.0,
+            0.625
+          ]
+        }
+      }
+    },
+    "answer_coverage": 0.23529411764705882,
+    "abstention": {
+      "predicted": 13,
+      "precision": 0.3076923076923077,
+      "recall": 1.0
+    },
+    "citation_validity": {
+      "valid": 4,
+      "failures": 0
+    },
+    "statuses": {
+      "partial": 4,
+      "abstain": 13
+    },
+    "latency_ms": {
+      "rewrite": {
+        "p50": 0.014299992471933365,
+        "p95": 0.789999985136091
+      },
+      "embed": {
+        "p50": 21.625900000799447,
+        "p95": 39.059280016226694
+      },
+      "search": {
+        "p50": 5.448099982459098,
+        "p95": 9.515500010456888
+      },
+      "generate": {
+        "p50": 0.9186000097543001,
+        "p95": 3.632600017590444
+      },
+      "total": {
+        "p50": 28.371799999149516,
+        "p95": 47.75424000108614
+      }
+    },
+    "questions": [
+      {
+        "question_id": "Q-A-01",
+        "question": "what RAM sizes can I buy the CM5 in?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "factual"
+        ],
+        "query": "what RAM sizes can I buy the CM5 in?",
+        "retrieved": [
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 5\n\nCompute Module 5 (CM5) combines the core components of Raspberry Pi 5 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2712.\n\nMemory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM.\n\nStorage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nCM5 uses the same form factor as CM4 and provides input/output (I/O) interfaces beyond those available on standard Raspberry Pi boards, offering expanded options for more complex systems and designs.",
+            "content_hash": "ad3ef3c1d125d3b0e0f9ac8fe510609722a24f366a587ca0ab62de6e3a697e01",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 5"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 153,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.755366822236756
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+            "text": "Compute Module hardware > Compute Modules > Memory, storage, and wireless variants\n\nRaspberry Pi Compute Modules are available in several variants, differing in memory, embedded Multi-Media Card (eMMC) flash storage capacity (soldered onto the board), and wireless connectivity (Wi-Fi and Bluetooth).\n\nMemory. Compute Modules 1, 3, and 3+ offer a fixed amount of RAM. Compute Modules 4, 4S, and 5 offer different amounts of RAM; for details about the available options, see the dedicated sections for each Compute Module model on this page.\n\nStorage. Compute Modules 3, 3+, 4, 4S, and 5 offer different storage options, with later models offering more options and larger sizes than earlier models. Compute Module 1 offers a fixed 4 GB of storage. Storage is provided by eMMC flash memory, which provides persistent storage with low power consumption and built-in features that improve reliability. Variants with no on-board storage are referred to with the suffix Lite or L, for example, \"CM5Lite\" or \"CM3L\".\n\nWireless. Compute Modules 4 and 5 offer optional Wi-Fi and Bluetooth.",
+            "content_hash": "d370ca4131efff7fe034d64aa7c8d83b2e5798d95e0656984b08a41807def1fc",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Memory, storage, and wireless variants"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 237,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6766258508776617
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4S\n\nCompute Module 4S (CM4S) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4SLite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Standard DDR2 SODIMM module.\n\nUnlike CM4, CM4S retains the DDR2 SODIMM form factor used in CM1, CM3, and CM3+.",
+            "content_hash": "01aa19b52cd07587c57075c7350345a738ae199521affa57e34439d18304de66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4S"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 179,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6765707506875154
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-3:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 3+\n\nCompute Module 3+ (CM3+) combines the core components of Raspberry Pi 3 Model B+ with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2837B0.\n\nMemory. 1 GB of RAM.\n\nStorage options. 0 GB (CM3+Lite) or 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Standard DDR2 SODIMM module.",
+            "content_hash": "9da8c40530a349d52810d9b41dc674c26c6f5f42e39728f1dfea0055adc2ed66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 3+"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 105,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6626555734845723
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4\n\nCompute Module 4 (CM4) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4Lite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nTemperature range options. Operating temperature of -20°C to +85°C for standard variants or -40°C to +85°C for wider applications.\n\nUnlike earlier modules (CM1, CM3, CM3+), CM4 moved away from the DDR2 SODIMM form factor to a dual 100-pin high-density connector layout, which results in a smaller physical footprint. This redesign supports the following additional features:\n\nDual HDMI connectors\n\nPCIe support\n\nEthernet connector",
+            "content_hash": "446f064b9fcd7eeae7cb70bd3264344003068eb5335c8ae7edc0c9d659527334",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 253,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6580357485595363
+          }
+        ],
+        "response": {
+          "outcome": "partial",
+          "answer": "Excerpt: Compute Module hardware > Compute Modules > Compute Module 5\n\nCompute Module 5 (CM5) combines the core components of Raspberry Pi 5 with optional flash storage. Key features include:\n\nMemory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM. [1]\nMissing: The extractive fallback cannot verify whether this fully answers the question.",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+              "doc": "Compute Module hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+              "heading_path": [
+                "Compute Module hardware",
+                "Compute Modules",
+                "Compute Module 5"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": false,
+          "error": null
+        },
+        "fact_coverage": 1.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 21.613000018987805,
+          "search": 8.900799992261454,
+          "rewrite": 0.023500004317611456,
+          "generate": 8.81100000697188,
+          "total": 39.42360001383349
+        }
+      },
+      {
+        "question_id": "Q-A-02",
+        "question": "and the onboard storage choices?",
+        "history_questions": [
+          "what RAM sizes can I buy the CM5 in?"
+        ],
+        "answerable": true,
+        "tags": [
+          "factual",
+          "follow-up"
+        ],
+        "query": "and the onboard storage choices of CM5?",
+        "retrieved": [
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 5\n\nCompute Module 5 (CM5) combines the core components of Raspberry Pi 5 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2712.\n\nMemory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM.\n\nStorage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nCM5 uses the same form factor as CM4 and provides input/output (I/O) interfaces beyond those available on standard Raspberry Pi boards, offering expanded options for more complex systems and designs.",
+            "content_hash": "ad3ef3c1d125d3b0e0f9ac8fe510609722a24f366a587ca0ab62de6e3a697e01",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 5"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 153,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7859234097848662
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+            "text": "Compute Module hardware > Compute Modules > Memory, storage, and wireless variants\n\nRaspberry Pi Compute Modules are available in several variants, differing in memory, embedded Multi-Media Card (eMMC) flash storage capacity (soldered onto the board), and wireless connectivity (Wi-Fi and Bluetooth).\n\nMemory. Compute Modules 1, 3, and 3+ offer a fixed amount of RAM. Compute Modules 4, 4S, and 5 offer different amounts of RAM; for details about the available options, see the dedicated sections for each Compute Module model on this page.\n\nStorage. Compute Modules 3, 3+, 4, 4S, and 5 offer different storage options, with later models offering more options and larger sizes than earlier models. Compute Module 1 offers a fixed 4 GB of storage. Storage is provided by eMMC flash memory, which provides persistent storage with low power consumption and built-in features that improve reliability. Variants with no on-board storage are referred to with the suffix Lite or L, for example, \"CM5Lite\" or \"CM3L\".\n\nWireless. Compute Modules 4 and 5 offer optional Wi-Fi and Bluetooth.",
+            "content_hash": "d370ca4131efff7fe034d64aa7c8d83b2e5798d95e0656984b08a41807def1fc",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Memory, storage, and wireless variants"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 237,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7076476521424586
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4S\n\nCompute Module 4S (CM4S) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4SLite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Standard DDR2 SODIMM module.\n\nUnlike CM4, CM4S retains the DDR2 SODIMM form factor used in CM1, CM3, and CM3+.",
+            "content_hash": "01aa19b52cd07587c57075c7350345a738ae199521affa57e34439d18304de66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4S"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 179,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7047715469374812
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4\n\nCompute Module 4 (CM4) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4Lite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nTemperature range options. Operating temperature of -20°C to +85°C for standard variants or -40°C to +85°C for wider applications.\n\nUnlike earlier modules (CM1, CM3, CM3+), CM4 moved away from the DDR2 SODIMM form factor to a dual 100-pin high-density connector layout, which results in a smaller physical footprint. This redesign supports the following additional features:\n\nDual HDMI connectors\n\nPCIe support\n\nEthernet connector",
+            "content_hash": "446f064b9fcd7eeae7cb70bd3264344003068eb5335c8ae7edc0c9d659527334",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 253,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6986438728976736
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-3:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 3+\n\nCompute Module 3+ (CM3+) combines the core components of Raspberry Pi 3 Model B+ with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2837B0.\n\nMemory. 1 GB of RAM.\n\nStorage options. 0 GB (CM3+Lite) or 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Standard DDR2 SODIMM module.",
+            "content_hash": "9da8c40530a349d52810d9b41dc674c26c6f5f42e39728f1dfea0055adc2ed66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 3+"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 105,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6883329582573438
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 23.38569998391904,
+          "search": 4.705300001660362,
+          "rewrite": 1.5460000140592456,
+          "generate": 0.7076000038068742,
+          "total": 30.403199983993545
+        }
+      },
+      {
+        "question_id": "Q-A-03",
+        "question": "what about the CM4, for RAM?",
+        "history_questions": [
+          "what RAM sizes can I buy the CM5 in?",
+          "and the onboard storage choices?"
+        ],
+        "answerable": true,
+        "tags": [
+          "factual",
+          "follow-up"
+        ],
+        "query": "what about the CM4, for RAM?",
+        "retrieved": [
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4S\n\nCompute Module 4S (CM4S) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4SLite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Standard DDR2 SODIMM module.\n\nUnlike CM4, CM4S retains the DDR2 SODIMM form factor used in CM1, CM3, and CM3+.",
+            "content_hash": "01aa19b52cd07587c57075c7350345a738ae199521affa57e34439d18304de66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4S"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 179,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7520231545953906
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4\n\nCompute Module 4 (CM4) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4Lite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nTemperature range options. Operating temperature of -20°C to +85°C for standard variants or -40°C to +85°C for wider applications.\n\nUnlike earlier modules (CM1, CM3, CM3+), CM4 moved away from the DDR2 SODIMM form factor to a dual 100-pin high-density connector layout, which results in a smaller physical footprint. This redesign supports the following additional features:\n\nDual HDMI connectors\n\nPCIe support\n\nEthernet connector",
+            "content_hash": "446f064b9fcd7eeae7cb70bd3264344003068eb5335c8ae7edc0c9d659527334",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 253,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7415933181411276
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 5\n\nCompute Module 5 (CM5) combines the core components of Raspberry Pi 5 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2712.\n\nMemory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM.\n\nStorage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nCM5 uses the same form factor as CM4 and provides input/output (I/O) interfaces beyond those available on standard Raspberry Pi boards, offering expanded options for more complex systems and designs.",
+            "content_hash": "ad3ef3c1d125d3b0e0f9ac8fe510609722a24f366a587ca0ab62de6e3a697e01",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 5"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 153,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6950634069993864
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+            "text": "Compute Module hardware > Compute Modules > Memory, storage, and wireless variants\n\nRaspberry Pi Compute Modules are available in several variants, differing in memory, embedded Multi-Media Card (eMMC) flash storage capacity (soldered onto the board), and wireless connectivity (Wi-Fi and Bluetooth).\n\nMemory. Compute Modules 1, 3, and 3+ offer a fixed amount of RAM. Compute Modules 4, 4S, and 5 offer different amounts of RAM; for details about the available options, see the dedicated sections for each Compute Module model on this page.\n\nStorage. Compute Modules 3, 3+, 4, 4S, and 5 offer different storage options, with later models offering more options and larger sizes than earlier models. Compute Module 1 offers a fixed 4 GB of storage. Storage is provided by eMMC flash memory, which provides persistent storage with low power consumption and built-in features that improve reliability. Variants with no on-board storage are referred to with the suffix Lite or L, for example, \"CM5Lite\" or \"CM3L\".\n\nWireless. Compute Modules 4 and 5 offer optional Wi-Fi and Bluetooth.",
+            "content_hash": "d370ca4131efff7fe034d64aa7c8d83b2e5798d95e0656984b08a41807def1fc",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Memory, storage, and wireless variants"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 237,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6805592574893774
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-3:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 3+\n\nCompute Module 3+ (CM3+) combines the core components of Raspberry Pi 3 Model B+ with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2837B0.\n\nMemory. 1 GB of RAM.\n\nStorage options. 0 GB (CM3+Lite) or 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Standard DDR2 SODIMM module.",
+            "content_hash": "9da8c40530a349d52810d9b41dc674c26c6f5f42e39728f1dfea0055adc2ed66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 3+"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 105,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6792845491206685
+          }
+        ],
+        "response": {
+          "outcome": "partial",
+          "answer": "Excerpt: Compute Module hardware > Compute Modules > Compute Module 4\n\nCompute Module 4 (CM4) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM. [2]\nMissing: The extractive fallback cannot verify whether this fully answers the question.",
+          "citations": [
+            {
+              "marker": "[2]",
+              "chunk_id": "compute-module:compute-modules-compute-module-4:001",
+              "doc": "Compute Module hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+              "heading_path": [
+                "Compute Module hardware",
+                "Compute Modules",
+                "Compute Module 4"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": false,
+          "error": null
+        },
+        "fact_coverage": 1.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 13.59219997539185,
+          "search": 4.208600003039464,
+          "rewrite": 0.4588000010699034,
+          "generate": 1.1974000080954283,
+          "total": 19.477599998936057
+        }
+      },
+      {
+        "question_id": "Q-A-16",
+        "question": "which config.txt setting stops automatic overlays for CSI cameras?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "exact-term"
+        ],
+        "query": "which config.txt setting stops automatic overlays for CSI cameras?",
+        "retrieved": [
+          {
+            "chunk_id": "config-txt:common-options-common-hardware-configuration-options-camera-auto-detect:001",
+            "text": "config.txt > Common options > Common hardware configuration options > camera_auto_detect\n\nBy default, Raspberry Pi OS includes a line in `/boot/firmware/config.txt` that enables this setting.\n\nWhen enabled, the firmware will automatically load overlays for recognised CSI cameras.\n\nTo disable, set `camera_auto_detect=0` (or remove `camera_auto_detect=1`).",
+            "content_hash": "913921eff5b6ff344b457bb8a8264ed001c92b1a545190e201b96b883dc036ac",
+            "heading_path": [
+              "config.txt",
+              "Common options",
+              "Common hardware configuration options",
+              "camera_auto_detect"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 98,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8013886769027528
+          },
+          {
+            "chunk_id": "camera-software:rpicam-apps-configuration:003",
+            "text": "Camera Module software and installation > rpicam-apps > Configuration\n\nTo use one of these overlays, you must disable automatic camera detection. To disable automatic detection, set `camera_auto_detect=0` in `/boot/firmware/config.txt`. If `config.txt` already contains a line assigning an `camera_auto_detect` value, change the value to `0`. Reboot your Raspberry Pi with `sudo reboot` to load your changes.\n\nIf your Raspberry Pi has two camera connectors (Raspberry Pi 5 or one of the Compute Modules, for example), then you can specify the use of camera connector 0 by adding `,cam0` to the `dtoverlay` that you used from the table above. If you do not add this, it will default to checking camera connector 1. Note that for official Raspberry Pi camera modules connected to SBCs (not Compute Modules), auto-detection will correctly identify all the cameras connected to your device.",
+            "content_hash": "b9167bc206abdf5d417c62723260cb807c298e94e49f2f2cb1b0937da6d1ed3e",
+            "heading_path": [
+              "Camera Module software and installation",
+              "rpicam-apps",
+              "Configuration"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+            "doc": "Camera Module software and installation",
+            "token_count": 226,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7654828338973689
+          },
+          {
+            "chunk_id": "config-txt:common-options-common-hardware-configuration-options-display-auto-detect:001",
+            "text": "config.txt > Common options > Common hardware configuration options > display_auto_detect\n\nBy default, Raspberry Pi OS includes a line in `/boot/firmware/config.txt` that enables this setting.\n\nWhen enabled, the firmware will automatically load overlays for recognised DSI displays.\n\nTo disable, set `display_auto_detect=0` (or remove `display_auto_detect=1`).",
+            "content_hash": "a3f64911ba02b65ecf2748fec65773c2b579d2ebd67c9a5943a0c90c8a2f4519",
+            "heading_path": [
+              "config.txt",
+              "Common options",
+              "Common hardware configuration options",
+              "display_auto_detect"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 99,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7306170141215753
+          },
+          {
+            "chunk_id": "camera-software:rpicam-apps-configuration:001",
+            "text": "Camera Module software and installation > rpicam-apps > Configuration\n\nMost use cases work automatically with no need to alter the camera configuration. However, some common use cases do require configuration tweaks, including:\n\nThird-party cameras (For any necessary configuration changes, see the manufacturer’s instructions.)\n\nUsing a non-standard driver or overlay with an official Raspberry Pi camera\n\nRaspberry Pi OS recognises the following overlays in `/boot/firmware/config.txt`.\n\nCamera Module | In `/boot/firmware/config.txt`\nV1 camera (OV5647) | `dtoverlay=ov5647`\n\nCamera Module | In `/boot/firmware/config.txt`\nV2 camera (IMX219 or IMX355) | `dtoverlay=imx219`\n\nCamera Module | In `/boot/firmware/config.txt`\nHQ camera (IMX477) | `dtoverlay=imx477`\n\nCamera Module | In `/boot/firmware/config.txt`\nGS camera (IMX296) | `dtoverlay=imx296`",
+            "content_hash": "4cbf1fa47209537c6914e13acce76062cde3ed3dfa3535605799f658700468bf",
+            "heading_path": [
+              "Camera Module software and installation",
+              "rpicam-apps",
+              "Configuration"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+            "doc": "Camera Module software and installation",
+            "token_count": 263,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7100087521464337
+          },
+          {
+            "chunk_id": "config-txt:conditional-filters:001",
+            "text": "config.txt > Conditional filters\n\nWhen a single SD card (or card image) is being used with one Raspberry Pi and one monitor, it is easy to set `config.txt` as required for that specific combination and keep it that way, amending it only when something changes.\n\nHowever, if one Raspberry Pi is swapped between different monitors, or if the SD card (or card image) is being swapped between multiple boards, a single set of settings might no longer be sufficient. Conditional filters allow you to define certain sections of the config file to be used only in specific cases, allowing a single `config.txt` to create different configurations when read by different hardware.",
+            "content_hash": "ec858334baee009e8b74d2c2c36d2c757159c22730d5a048c4bdf4173ef8e94c",
+            "heading_path": [
+              "config.txt",
+              "Conditional filters"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 152,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7098705472827492
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 22.30260000214912,
+          "search": 3.9747999981045723,
+          "rewrite": 0.007199996616691351,
+          "generate": 1.1990000202786177,
+          "total": 27.50299999024719
+        }
+      },
+      {
+        "question_id": "Q-A-17",
+        "question": "what physical pin is GP17 on, and what command shows the pin map?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "cross-section",
+          "exact-term"
+        ],
+        "query": "what physical pin is GP17 on, and what command shows the pin map?",
+        "retrieved": [
+          {
+            "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pinout-map:001",
+            "text": "Raspberry Pi computer hardware > 40-pin GPIO header > Pin layout > GPIO pinout map\n\nRaspberry Pi OS includes the GPIO Zero Python library, which allows you to display a map of the GPIO pins on your Raspberry Pi from the Terminal with the following command:\n\n$ pinout\n\nThis command displays a pinout map showing the physical pin positions, logical GPIO identifiers, and pin functions.",
+            "content_hash": "23cbb2c20d3d61f51bf5a859a8329b77d03a8e5de8c7d09cd13291117a14d805",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "40-pin GPIO header",
+              "Pin layout",
+              "GPIO pinout map"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 90,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7754376826380087
+          },
+          {
+            "chunk_id": "raspberry-pi:40-pin-gpio-header-pin-layout-gpio-pin-labels-and-positions:001",
+            "text": "Raspberry Pi computer hardware > 40-pin GPIO header > Pin layout > GPIO pin labels and positions\n\nPhysical pin numbers (1 to 40) don’t match the logical GPIO identifiers used in code. For example, `GP17` is physically located at pin 11 on a Raspberry Pi board.\n\nThe pin labels in the following figure correspond to the logical GPIO identifiers used in code rather than their sequential physical position on the board. This means that the GPIO pin numbering scheme, represented in yellow, isn’t in numerical order.",
+            "content_hash": "407a20ba23b1a49eb42206bcc588f1d98cb473cee06df5b913fe538426dc0141",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "40-pin GPIO header",
+              "Pin layout",
+              "GPIO pin labels and positions"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 119,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7694298991785882
+          },
+          {
+            "chunk_id": "compute-module:wire-peripherals-arm-linux-device-tree:001",
+            "text": "Compute Module hardware > Wire peripherals > Arm Linux Device Tree\n\nAfter `start.elf` reads `dt-blob.bin` and sets up the initial pin states and clocks, it reads `config.txt`, which contains many other options for system setup.\n\nAfter reading `config.txt`, `start.elf` reads a model-specific Device Tree file. For instance, Compute Module 3 uses `bcm2710-rpi-cm.dtb`. This file is a standard Arm Linux Device Tree file that details hardware attached to the processor. It enumerates:\n\nwhat and where peripheral devices exist\n\nwhich GPIOs are used\n\nwhat functions those GPIOs have\n\nwhat physical devices are connected\n\nThis file sets up the GPIOs by overwriting the pin state in `dt-blob.bin` if it is different. It will also try to load drivers for the specific devices.\n\nThe model-specific Device Tree file contains disabled entries for peripherals. It contains no GPIO pin definitions other than the eMMC/SD Card peripheral which has GPIO defs and always uses the same pins.",
+            "content_hash": "39c723bd3392a14d628939786ab1b53b63e7d5231ce47c9b659941f13777dd53",
+            "heading_path": [
+              "Compute Module hardware",
+              "Wire peripherals",
+              "Arm Linux Device Tree"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 235,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7529903282473365
+          },
+          {
+            "chunk_id": "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:003",
+            "text": "Compute Module hardware > Attach a Camera Module > I2C mapping of GPIO pins\n\nCustom carrier boards for CM1, CM3, CM3+, CM4S, CM4, and CM5 might use other pin assignments. Check the documentation for your board and use the following overrides depending on your layout:\n\nSwap | Override\nUse GPIOs 0 and 1 for `i2c0` | `i2c0-gpio0`\n\nSwap | Override\nUse GPIOs 28 and 29 for `i2c0` (default) | `i2c0-gpio28`\n\nSwap | Override\nUse GPIOs 44 and 45 for `i2c0` | `i2c0-gpio44`\n\nSwap | Override\nUse GPIOs 0 and 1 for `i2c10` (default) | `i2c10-gpio0`\n\nSwap | Override\nUse GPIOs 28 and 29 for `i2c10` | `i2c10-gpio28`\n\nSwap | Override\nUse GPIOs 44 and 45 for `i2c10` | `i2c10-gpio44`",
+            "content_hash": "3af283185e40dbb793162e70366e4e681be7585638654060a20fb462c7b16fd9",
+            "heading_path": [
+              "Compute Module hardware",
+              "Attach a Camera Module",
+              "I2C mapping of GPIO pins"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 241,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.74564678408247
+          },
+          {
+            "chunk_id": "compute-module:wire-peripherals-bcm283x-gpios:001",
+            "text": "Compute Module hardware > Wire peripherals > BCM283x GPIOs\n\nBCM283x has three banks of general-purpose input/output (GPIO) pins: 28 pins on Bank 0, 18 pins on Bank 1, and 8 pins on Bank 2, for a total of 54 pins. These pins can be used as true GPIO pins: software can set them as inputs or outputs, read and/or set state, and use them as interrupts. They also can run alternate functions such as I2C, SPI, I2S, UART, SD card, and others.\n\nYou can use Bank 0 or Bank 1 on any Compute Module. Don’t use Bank 2: it controls eMMC, HDMI hot plug detect, and ACT LED/USB boot control.\n\nUse `pinctrl` to check the voltage and function of the GPIO pins to see if your Device Tree is working as expected.",
+            "content_hash": "d7a26ee9bb95f93b302256347f902fa42dff3e7c2ac2873604cdc559a1912016",
+            "heading_path": [
+              "Compute Module hardware",
+              "Wire peripherals",
+              "BCM283x GPIOs"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 193,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7396210688497521
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 20.8996000001207,
+          "search": 4.588400013744831,
+          "rewrite": 0.012800010154023767,
+          "generate": 0.9297000069636852,
+          "total": 26.465399976586923
+        }
+      },
+      {
+        "question_id": "Q-A-20",
+        "question": "how many terabytes can I write to the CM5's 64 GB eMMC before it wears out?",
+        "history_questions": [],
+        "answerable": false,
+        "tags": [
+          "unanswerable",
+          "factual"
+        ],
+        "query": "how many terabytes can I write to the CM5's 64 GB eMMC before it wears out?",
+        "retrieved": [
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 5\n\nCompute Module 5 (CM5) combines the core components of Raspberry Pi 5 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2712.\n\nMemory options. 2 GB, 4 GB, 8 GB, or 16 GB of RAM.\n\nStorage options. 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nForm factor. Two 100-pin high-density connectors for connecting to the companion carrier board.\n\nCM5 uses the same form factor as CM4 and provides input/output (I/O) interfaces beyond those available on standard Raspberry Pi boards, offering expanded options for more complex systems and designs.",
+            "content_hash": "ad3ef3c1d125d3b0e0f9ac8fe510609722a24f366a587ca0ab62de6e3a697e01",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 5"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 153,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7034615516774578
+          },
+          {
+            "chunk_id": "compute-module:compute-module-eeprom-bootloader-flash-storage-devices-other-than-sd-cards:001",
+            "text": "Compute Module hardware > Compute Module EEPROM bootloader > Flash storage devices other than SD cards\n\nThe Linux-based `mass-storage-gadget64` supports flashing of NVMe, eMMC, and USB block devices. `mass-storage-gadget64` writes devices faster than the firmware-based `rpiboot` mechanism, and also provides a UART console to the device for debugging.\n\n`usbboot` also includes a number of extensions that enable you to provision secure-boot or launch custom Linux initramfs images.",
+            "content_hash": "07c9bbae5dec9261089e4c93b1c9e2a694a13df8d7d2cca8eab1254777f07b3b",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Module EEPROM bootloader",
+              "Flash storage devices other than SD cards"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 118,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6811727166724109
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+            "text": "Compute Module hardware > Compute Modules > Memory, storage, and wireless variants\n\nRaspberry Pi Compute Modules are available in several variants, differing in memory, embedded Multi-Media Card (eMMC) flash storage capacity (soldered onto the board), and wireless connectivity (Wi-Fi and Bluetooth).\n\nMemory. Compute Modules 1, 3, and 3+ offer a fixed amount of RAM. Compute Modules 4, 4S, and 5 offer different amounts of RAM; for details about the available options, see the dedicated sections for each Compute Module model on this page.\n\nStorage. Compute Modules 3, 3+, 4, 4S, and 5 offer different storage options, with later models offering more options and larger sizes than earlier models. Compute Module 1 offers a fixed 4 GB of storage. Storage is provided by eMMC flash memory, which provides persistent storage with low power consumption and built-in features that improve reliability. Variants with no on-board storage are referred to with the suffix Lite or L, for example, \"CM5Lite\" or \"CM3L\".\n\nWireless. Compute Modules 4 and 5 offer optional Wi-Fi and Bluetooth.",
+            "content_hash": "d370ca4131efff7fe034d64aa7c8d83b2e5798d95e0656984b08a41807def1fc",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Memory, storage, and wireless variants"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 237,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6759824209170872
+          },
+          {
+            "chunk_id": "compute-module:compute-modules-compute-module-4s:001",
+            "text": "Compute Module hardware > Compute Modules > Compute Module 4S\n\nCompute Module 4S (CM4S) combines the core components of Raspberry Pi 4 with optional flash storage. Key features include:\n\nProcessor. Broadcom BCM2711.\n\nMemory options. 1 GB, 2 GB, 4 GB, or 8 GB of RAM.\n\nStorage options. 0 GB (CM4SLite), 8 GB, 16 GB, 32 GB, or 64 GB of eMMC flash memory.\n\nConnectivity options. Dual-band (either 2.4 GHz or 5 GHz) 802.11ac Wi-Fi (300 Mb/s) and Bluetooth (5 and BLE).\n\nForm factor. Standard DDR2 SODIMM module.\n\nUnlike CM4, CM4S retains the DDR2 SODIMM form factor used in CM1, CM3, and CM3+.",
+            "content_hash": "01aa19b52cd07587c57075c7350345a738ae199521affa57e34439d18304de66",
+            "heading_path": [
+              "Compute Module hardware",
+              "Compute Modules",
+              "Compute Module 4S"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 179,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6426810984944935
+          },
+          {
+            "chunk_id": "getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+            "text": "Getting started > Hardware prerequisites > Boot media > Recommended minimum storage requirements\n\nThe boot media storage that you need depends on how much software is included in the OS version you install.\n\nThe following recommendations are enough to get started based on your chosen OS, but we recommend choosing more storage space to allow room to grow:\n\nFor Raspberry Pi OS (desktop with basic software), we recommend using an SD card with at least 32 GB of storage.\n\nFor Raspberry Pi OS Full (desktop with basic software and recommended applications), we recommend using an SD card with at least 32 GB of storage.\n\nFor Raspberry Pi OS Lite (a command-line-only version for headless setups), we recommend using an SD card with at least 8 GB of storage.\n\nOther operating systems might have different storage requirements, so always check the documentation for the OS you plan to install.",
+            "content_hash": "61667e843e36ab135ca7a3b958dd27bd8ba012b32e036936cc55bec7b417e33a",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Boot media",
+              "Recommended minimum storage requirements"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "doc": "Getting started",
+            "token_count": 183,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6426295610931336
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": null,
+        "retrieval": null,
+        "latency_ms": {
+          "embed": 35.215400013839826,
+          "search": 6.688499997835606,
+          "rewrite": 0.010400020983070135,
+          "generate": 1.0890999983530492,
+          "total": 43.042699981015176
+        }
+      },
+      {
+        "question_id": "Q-A-21",
+        "question": "how many hours does the default DHCP lease last on a Pi?",
+        "history_questions": [],
+        "answerable": false,
+        "tags": [
+          "unanswerable",
+          "factual"
+        ],
+        "query": "how many hours does the default DHCP lease last on a Pi?",
+        "retrieved": [
+          {
+            "chunk_id": "raspberry-pi:network-booting-known-problems-dhcp-requests-time-out-after-five-tries:001",
+            "text": "Raspberry Pi computer hardware > Network booting > Known problems > DHCP requests time out after five tries\n\nThe Raspberry Pi will attempt a DHCP request five times with five seconds in between, for a total period of 25 seconds. If the server is not available to respond in this time, then the Raspberry Pi will drop into a low-power state. There is no workaround for this other than bootcode.bin on an SD card.",
+            "content_hash": "dc90f111c0f939187680e990b0e1a5e4e54ba878f76ea7d66180907e2c5131e4",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Network booting",
+              "Known problems",
+              "DHCP requests time out after five tries"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 96,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8075169734410728
+          },
+          {
+            "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-dhcp-timeout:001",
+            "text": "Raspberry Pi computer hardware > Raspberry Pi bootloader configuration > Configuration properties > DHCP_TIMEOUT\n\nThe timeout in milliseconds for the entire DHCP sequence before failing the current iteration.\n\nMinimum: `5000`\n\nDefault: `45000`",
+            "content_hash": "df8240d33ca73b13aca214b94a774c1f24db1ec0e9cde8de9917df04258ecffe",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Raspberry Pi bootloader configuration",
+              "Configuration properties",
+              "DHCP_TIMEOUT"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 57,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8017512477019094
+          },
+          {
+            "chunk_id": "raspberry-pi:raspberry-pi-bootloader-configuration-configuration-properties-dhcp-req-timeout:001",
+            "text": "Raspberry Pi computer hardware > Raspberry Pi bootloader configuration > Configuration properties > DHCP_REQ_TIMEOUT\n\nThe timeout in milliseconds before retrying DHCP DISCOVER or DHCP REQ.\n\nMinimum: `500`\n\nDefault: `4000`",
+            "content_hash": "940b8763cc3d6d656a1e60f74ebe974550d77f4fc909b86aa5d3934ee8256df8",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Raspberry Pi bootloader configuration",
+              "Configuration properties",
+              "DHCP_REQ_TIMEOUT"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 60,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.788258212337133
+          },
+          {
+            "chunk_id": "raspberry-pi:network-booting-debugging-network-boot-mode-dhcp-request-reply:003",
+            "text": "Raspberry Pi computer hardware > Network booting > Debugging network boot mode > DHCP request / reply\n\n\t    Lease-Time Option 51, length 4: 43200\n\t    RN Option 58, length 4: 21600\n\t    RB Option 59, length 4: 37800\n\t    Subnet-Mask Option 1, length 4: 255.255.255.0\n\t    BR Option 28, length 4: 192.168.1.255\n\t    Vendor-Class Option 60, length 9: \"PXEClient\"\n\t    GUID Option 97, length 17: 0.68.68.68.68.68.68.68.68.68.68.68.68.68.68.68.68\n\t    Vendor-Option Option 43, length 32: 6.1.3.10.4.0.80.88.69.9.20.0.0.17.82.97.115.112.98.101.114.114.121.32.80.105.32.66.111.111.116.255\n\t    END Option 255, length 0\n\n`Vendor-Option Option 43` contains the important part of the reply. This must contain the string \"Raspberry Pi Boot\". Due to a bug in the boot ROM, you might need to add three spaces to the end of the string.",
+            "content_hash": "d094c3d21fb2ee03654ebbcce632885004f870e8fa7810d293e20e4d8288c902",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Network booting",
+              "Debugging network boot mode",
+              "DHCP request / reply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 272,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7509292808735013
+          },
+          {
+            "chunk_id": "raspberry-pi:network-booting-known-problems-dhcp-request-reply-ack-sequence-not-correctly-implemented:001",
+            "text": "Raspberry Pi computer hardware > Network booting > Known problems > DHCP request/reply/ack sequence not correctly implemented\n\nAt boot time, Raspberry Pi broadcasts a DHCPDISCOVER packet. The DHCP server replies with a DHCPOFFER packet. The Raspberry Pi then continues booting without doing a DHCPREQUEST or waiting for DHCPACK. This might result in two separate devices being offered the same IP address and using it without it being properly assigned to the client.\n\nDifferent DHCP servers have different behaviours in this situation. dnsmasq (depending upon settings) will hash the MAC address to determine the IP address, and ping the IP address to make sure it isn’t already in use. This reduces the chances of this happening because it requires a collision in the hash.",
+            "content_hash": "561bcd89057743819a3f9bb460d995b4b4c1f3e47bb7638614700fd08d5ac28d",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Network booting",
+              "Known problems",
+              "DHCP request/reply/ack sequence not correctly implemented"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 170,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7442669995240138
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": null,
+        "retrieval": null,
+        "latency_ms": {
+          "embed": 39.92480001761578,
+          "search": 11.090299987699836,
+          "rewrite": 0.013499986380338669,
+          "generate": 0.8849000150803477,
+          "total": 51.9567999872379
+        }
+      },
+      {
+        "question_id": "Q-B-01",
+        "question": "which sensor do the newer Camera Module 2 boards use?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "factual"
+        ],
+        "query": "which sensor do the newer Camera Module 2 boards use?",
+        "retrieved": [
+          {
+            "chunk_id": "camera:hardware-specifications:007",
+            "text": "Camera Module hardware > Hardware specifications\n\nNote | Camera Module 2s manufactured from November 2026 use the Sony IMX355 sensor instead of the Sony IMX219. Both sensors have the same 8-megapixel resolution. For more information, including how to identify which sensor your camera module uses, see Sensor change.",
+            "content_hash": "a2fd6f5c9b25dedeae9447bb49b2da2b481373b805adc19b9e4c1d794235dddb",
+            "heading_path": [
+              "Camera Module hardware",
+              "Hardware specifications"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 68,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8347418066935892
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change:001",
+            "text": "Camera Module 2 > Sensor change\n\nCamera Module 2s manufactured before November 2026 use the Sony IMX219 sensor. Camera modules manufactured from November 2026 use the Sony IMX355 sensor.\n\nThe IMX355 sensor offers the same 8-megapixel resolution as the IMX219, but benefits from improved tuning algorithms that provide better colour reproduction.",
+            "content_hash": "eb2ef92a9db5724c596f4a418ceb2242b418b35235c6f8b8f53c984906fe86ea",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 77,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8250859217485232
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change-updating-your-linux-driver:001",
+            "text": "Camera Module 2 > Sensor change > Updating your Linux driver\n\nIf you experience any issues running a new Camera Module 2 with the IMX355 sensor, perform a full update from the Terminal:\n\nOpen the Terminal.\n\nRun the following commands:\n\nsudo apt update\nsudo apt full-upgrade\nsudo reboot",
+            "content_hash": "6cb4d379f4cdeab839ea20b2b24b564e3bb8dd51e9440ee866ba48486bdc30da",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change",
+              "Updating your Linux driver"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 64,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7985076962955199
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change-identifying-the-sensor:001",
+            "text": "Camera Module 2 > Sensor change > Identifying the sensor\n\n`IMX355` is printed on the silkscreen of Camera Module 2s that have that sensor installed. You can also use the Terminal to determine which sensor your camera module uses:\n\nOpen the Terminal.\n\nRun the following command:\n\nrpicam-hello --list-cameras\n\nThe terminal returns a list of connected cameras, including the sensor type. For example:\n\nAvailable cameras----------------0 : imx355 [3280x2464 10-bit RGGB]",
+            "content_hash": "a2acae45f4dacdf03d831e1c30375482f0920f11931ce5d0eaeddceb926adcbd",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change",
+              "Identifying the sensor"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 123,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7947642912693119
+          },
+          {
+            "chunk_id": "camera:hardware-specifications:003",
+            "text": "Camera Module hardware > Hardware specifications\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nSensor resolution | 3280 × 2464 pixels | 4608 × 2592 pixels | 4608 × 2592 pixels | 4056 × 3040 pixels | 4056 × 3040 pixels | 1456 × 1088 pixels\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nSensor image area | 3.68 × 2.76 mm (4.6 mm diagonal) | 6.45 × 3.63 mm (7.4 mm diagonal) | 6.45 × 3.63 mm (7.4 mm diagonal) | 6.287 × 4.712 mm (7.9 mm diagonal) | 6.287 × 4.712 mm (7.9 mm diagonal) | 6.3 mm diagonal",
+            "content_hash": "7ec40eb9d2120954b954e5572cd7bbabf116fe6ef84b4d4d4fc3725737497cb6",
+            "heading_path": [
+              "Camera Module hardware",
+              "Hardware specifications"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 187,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7564199980797817
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 0.0,
+          "mrr": 0.5
+        },
+        "latency_ms": {
+          "embed": 20.77659999486059,
+          "search": 6.1759000236634165,
+          "rewrite": 0.019700004486367106,
+          "generate": 0.4796000139322132,
+          "total": 27.481600001920015
+        }
+      },
+      {
+        "question_id": "Q-B-02",
+        "question": "what sensor did the older ones use before the change?",
+        "history_questions": [
+          "which sensor do the newer Camera Module 2 boards use?"
+        ],
+        "answerable": true,
+        "tags": [
+          "factual",
+          "follow-up"
+        ],
+        "query": "what sensor did the older Camera Module 2 use before the change?",
+        "retrieved": [
+          {
+            "chunk_id": "camera:hardware-specifications:007",
+            "text": "Camera Module hardware > Hardware specifications\n\nNote | Camera Module 2s manufactured from November 2026 use the Sony IMX355 sensor instead of the Sony IMX219. Both sensors have the same 8-megapixel resolution. For more information, including how to identify which sensor your camera module uses, see Sensor change.",
+            "content_hash": "a2fd6f5c9b25dedeae9447bb49b2da2b481373b805adc19b9e4c1d794235dddb",
+            "heading_path": [
+              "Camera Module hardware",
+              "Hardware specifications"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 68,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8481413436875407
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change:001",
+            "text": "Camera Module 2 > Sensor change\n\nCamera Module 2s manufactured before November 2026 use the Sony IMX219 sensor. Camera modules manufactured from November 2026 use the Sony IMX355 sensor.\n\nThe IMX355 sensor offers the same 8-megapixel resolution as the IMX219, but benefits from improved tuning algorithms that provide better colour reproduction.",
+            "content_hash": "eb2ef92a9db5724c596f4a418ceb2242b418b35235c6f8b8f53c984906fe86ea",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 77,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.847143649611848
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change-updating-your-linux-driver:001",
+            "text": "Camera Module 2 > Sensor change > Updating your Linux driver\n\nIf you experience any issues running a new Camera Module 2 with the IMX355 sensor, perform a full update from the Terminal:\n\nOpen the Terminal.\n\nRun the following commands:\n\nsudo apt update\nsudo apt full-upgrade\nsudo reboot",
+            "content_hash": "6cb4d379f4cdeab839ea20b2b24b564e3bb8dd51e9440ee866ba48486bdc30da",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change",
+              "Updating your Linux driver"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 64,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8245839126422422
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change-identifying-the-sensor:001",
+            "text": "Camera Module 2 > Sensor change > Identifying the sensor\n\n`IMX355` is printed on the silkscreen of Camera Module 2s that have that sensor installed. You can also use the Terminal to determine which sensor your camera module uses:\n\nOpen the Terminal.\n\nRun the following command:\n\nrpicam-hello --list-cameras\n\nThe terminal returns a list of connected cameras, including the sensor type. For example:\n\nAvailable cameras----------------0 : imx355 [3280x2464 10-bit RGGB]",
+            "content_hash": "a2acae45f4dacdf03d831e1c30375482f0920f11931ce5d0eaeddceb926adcbd",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change",
+              "Identifying the sensor"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 123,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8161145498572342
+          },
+          {
+            "chunk_id": "camera:hardware-specifications:003",
+            "text": "Camera Module hardware > Hardware specifications\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nSensor resolution | 3280 × 2464 pixels | 4608 × 2592 pixels | 4608 × 2592 pixels | 4056 × 3040 pixels | 4056 × 3040 pixels | 1456 × 1088 pixels\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nSensor image area | 3.68 × 2.76 mm (4.6 mm diagonal) | 6.45 × 3.63 mm (7.4 mm diagonal) | 6.45 × 3.63 mm (7.4 mm diagonal) | 6.287 × 4.712 mm (7.9 mm diagonal) | 6.287 × 4.712 mm (7.9 mm diagonal) | 6.3 mm diagonal",
+            "content_hash": "7ec40eb9d2120954b954e5572cd7bbabf116fe6ef84b4d4d4fc3725737497cb6",
+            "heading_path": [
+              "Camera Module hardware",
+              "Hardware specifications"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 187,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7690289864919071
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 0.0,
+          "mrr": 0.5
+        },
+        "latency_ms": {
+          "embed": 19.89039999898523,
+          "search": 4.4744999904651195,
+          "rewrite": 0.2972999936901033,
+          "generate": 0.5689000245183706,
+          "total": 25.263299990911037
+        }
+      },
+      {
+        "question_id": "Q-B-03",
+        "question": "how can I check which one I have from terminal?",
+        "history_questions": [
+          "which sensor do the newer Camera Module 2 boards use?",
+          "what sensor did the older ones use before the change?"
+        ],
+        "answerable": true,
+        "tags": [
+          "exact-term",
+          "follow-up"
+        ],
+        "query": "which sensor do the newer Camera Module 2 boards use? how can I check which one I have from terminal?",
+        "retrieved": [
+          {
+            "chunk_id": "camera-module-2:sensor-change-identifying-the-sensor:001",
+            "text": "Camera Module 2 > Sensor change > Identifying the sensor\n\n`IMX355` is printed on the silkscreen of Camera Module 2s that have that sensor installed. You can also use the Terminal to determine which sensor your camera module uses:\n\nOpen the Terminal.\n\nRun the following command:\n\nrpicam-hello --list-cameras\n\nThe terminal returns a list of connected cameras, including the sensor type. For example:\n\nAvailable cameras----------------0 : imx355 [3280x2464 10-bit RGGB]",
+            "content_hash": "a2acae45f4dacdf03d831e1c30375482f0920f11931ce5d0eaeddceb926adcbd",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change",
+              "Identifying the sensor"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 123,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8318946137685584
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change-updating-your-linux-driver:001",
+            "text": "Camera Module 2 > Sensor change > Updating your Linux driver\n\nIf you experience any issues running a new Camera Module 2 with the IMX355 sensor, perform a full update from the Terminal:\n\nOpen the Terminal.\n\nRun the following commands:\n\nsudo apt update\nsudo apt full-upgrade\nsudo reboot",
+            "content_hash": "6cb4d379f4cdeab839ea20b2b24b564e3bb8dd51e9440ee866ba48486bdc30da",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change",
+              "Updating your Linux driver"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 64,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8310317106442138
+          },
+          {
+            "chunk_id": "camera:hardware-specifications:007",
+            "text": "Camera Module hardware > Hardware specifications\n\nNote | Camera Module 2s manufactured from November 2026 use the Sony IMX355 sensor instead of the Sony IMX219. Both sensors have the same 8-megapixel resolution. For more information, including how to identify which sensor your camera module uses, see Sensor change.",
+            "content_hash": "a2fd6f5c9b25dedeae9447bb49b2da2b481373b805adc19b9e4c1d794235dddb",
+            "heading_path": [
+              "Camera Module hardware",
+              "Hardware specifications"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 68,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7987148857835666
+          },
+          {
+            "chunk_id": "camera-module-2:sensor-change:001",
+            "text": "Camera Module 2 > Sensor change\n\nCamera Module 2s manufactured before November 2026 use the Sony IMX219 sensor. Camera modules manufactured from November 2026 use the Sony IMX355 sensor.\n\nThe IMX355 sensor offers the same 8-megapixel resolution as the IMX219, but benefits from improved tuning algorithms that provide better colour reproduction.",
+            "content_hash": "eb2ef92a9db5724c596f4a418ceb2242b418b35235c6f8b8f53c984906fe86ea",
+            "heading_path": [
+              "Camera Module 2",
+              "Sensor change"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+            "doc": "Camera Module 2",
+            "token_count": 77,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7875224694286476
+          },
+          {
+            "chunk_id": "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:001",
+            "text": "Compute Module hardware > Attach a Camera Module > I2C mapping of GPIO pins\n\nCamera drivers get their configuration from the device tree. The camera overlays use the `i2c_csi_dsi0` and `i2c_csi_dsi1` nodes, and the device tree file for each board maps these nodes to the correct I2C controller:\n\nOn CM1, CM3, CM3+, CM4S, and CM4, both camera connectors share one I2C controller, using different GPIO pins for each connector.\n\nOn CM5, each CAM/DISP connector has its own I2C controller.\n\nThe following table lists the GPIO pins that each Compute Module IO board uses for camera I2C:\n\nIO board | CAM1 (CAM/DISP1 on CM5IO) | CAM0 (CAM/DISP0 on CM5IO)\nCM5IO | GPIOs 0 and 1 (`i2c-0`), routed through J6 | GPIOs 38 and 39 (`i2c-10`)",
+            "content_hash": "3c9a10b1f6f99d015b11e3bc3012f10eefd122db0b9749b26c532409d157da51",
+            "heading_path": [
+              "Compute Module hardware",
+              "Attach a Camera Module",
+              "I2C mapping of GPIO pins"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 226,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7482478340859566
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 28.918800002429634,
+          "search": 5.537799996091053,
+          "rewrite": 0.4470999992918223,
+          "generate": 0.6253999890759587,
+          "total": 35.57750000618398
+        }
+      },
+      {
+        "question_id": "Q-B-16",
+        "question": "what is the HQ camera’s longest exposure and which overlay sets it as a wired sync sink?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "cross-section",
+          "factual"
+        ],
+        "query": "what is the HQ camera’s longest exposure and which overlay sets it as a wired sync sink?",
+        "retrieved": [
+          {
+            "chunk_id": "high-quality-camera:synchronous-captures:001",
+            "text": "High Quality Camera > Synchronous captures\n\nThe High Quality (HQ) Camera supports synchronous captures. One camera (the \"source\") can be configured to generate a pulse on its XVS (vertical sync) pin when a frame capture is initiated. Other (\"sink\") cameras can listen for this pulse, and capture a frame at the same time as the source camera.\n\nThis method is largely superseded by software camera synchronisation, which can operate over long distances without additional wires and has sub-millisecond accuracy. But when cameras are physically close, you can use wired synchronisation.\n\nNote | You can’t synchronise a GS Camera and an HQ Camera. To synchronise GS Cameras, see Synchronous mode (XVS).",
+            "content_hash": "ed0e33bf00124222aa52b49fa6424918188ae5cfb13d096b2d9ebb9dc05a020a",
+            "heading_path": [
+              "High Quality Camera",
+              "Synchronous captures"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 167,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7585692906477848
+          },
+          {
+            "chunk_id": "high-quality-camera:introduction:001",
+            "text": "High Quality Camera\n\nThe 12-megapixel High Quality Camera comes with either an M12 mount or a C/CS mount for compatibility with a broad variety of lenses. For more information, see Lenses. The camera is built around the Sony IMX477 sensor with a resolution of 4056 × 3040 pixels. It can record an exposure time of up to 670.74 seconds.\n\nYou can synchronise multiple High Quality Cameras using the XVS (vertical sync) pin. For more information, see Synchronous captures.\n\nFor detailed information about the hardware characteristics and capabilities of this camera, see the hardware specifications.",
+            "content_hash": "286116579477b7dc25e6d4698129cd547f51d481c1a526a84034794f9c7926d5",
+            "heading_path": [
+              "High Quality Camera"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 130,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7256939755195413
+          },
+          {
+            "chunk_id": "high-quality-camera:synchronous-captures-driver-configuration:001",
+            "text": "High Quality Camera > Synchronous captures > Driver configuration\n\nConfigure the camera drivers to keep their 1.8 V power supplies on when not streaming, and optionally to select the source and sink roles.\n\nEdit `/boot/firmware/config.txt`. Change `camera_auto_detect=1` to `camera_auto_detect=0`.\n\nAppend this line for a source camera:\n\ndtoverlay=imx477,always-on,sync-source\n\nOr for a sink:\n\ndtoverlay=imx477,always-on,sync-sink\n\nWhen using the CAM0 port on a Raspberry Pi 5, Compute Module 4, or Compute Module 5, append `,cam0` to that line without a space. If two cameras are on the same Raspberry Pi, you need two `dtoverlay` lines, only one of them ending with `,cam0`.\n\nAlternatively, if you want to swap the cameras' roles at runtime (and they aren’t both connected to the same Raspberry Pi), omit `,sync-source` or `,sync-sink` above. Instead, you can set a module parameter before starting each camera:\n\nFor the Raspberry Pi with the source camera:",
+            "content_hash": "519bd52eb2c2db0296b1fa318c0ada5842b6ae90b03e88ca4c85108bdd9e1b11",
+            "heading_path": [
+              "High Quality Camera",
+              "Synchronous captures",
+              "Driver configuration"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 272,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6725189563194196
+          },
+          {
+            "chunk_id": "camera:hardware-specifications:006",
+            "text": "Camera Module hardware > Hardware specifications\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nVertical field of view (FoV) | 48.8 degrees | 41 degrees | 67 degrees | Depends on lens | 52.3 ± 3 degrees | Depends on lens\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nFocal ratio (F-Stop) | F2.0 | F1.8 | F2.2 | Depends on lens | F1.79 | Depends on lens\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nMaximum exposure time (seconds) | 11.76 | 112 | 112 | 670.74 | 112 | 15.5\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nLens mount | N/A | N/A | N/A | C/CS- or M12-mount | N/A | C/CS\n\n | Camera Module 2 | Camera Module 3 | Camera Module 3 Wide | HQ Camera | AI Camera | GS Camera\nNoIR version available? | Yes | Yes | Yes | No | No | No",
+            "content_hash": "f78ec5c138bf496e54941c2e8be3f84f2a50f3144a130a1afe23397b1e4536c1",
+            "heading_path": [
+              "Camera Module hardware",
+              "Hardware specifications"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 257,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6662554896624054
+          },
+          {
+            "chunk_id": "camera-software:rpicam-apps-rpicam-still-capture-long-exposures:001",
+            "text": "Camera Module software and installation > rpicam-apps > rpicam-still > Capture long exposures\n\nTo capture very long exposure images, disable the Automatic Exposure/Gain Control (AEC/AGC) and Auto White Balance (AWB). These algorithms will otherwise force the user to wait for a number of frames while they converge.\n\nTo disable these algorithms, supply explicit values for gain and AWB. Because long exposures take plenty of time already, it often makes sense to skip the preview phase entirely with the `immediate` option.\n\nTo perform a 100 second exposure capture, run the following command:\n\n$ rpicam-still -o long_exposure.jpg --shutter 100000000 --gain 1 --awbgains 1,1 --immediate\n\nTo find the maximum exposure times of official Raspberry Pi cameras, see the camera hardware specification.",
+            "content_hash": "e7aec1aecd9dd5a091665d5be9f39ff7d2d0254b0b5c995dff4b741c5de04029",
+            "heading_path": [
+              "Camera Module software and installation",
+              "rpicam-apps",
+              "rpicam-still",
+              "Capture long exposures"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+            "doc": "Camera Module software and installation",
+            "token_count": 185,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6629355544317862
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 0.0,
+          "mrr": 0.5
+        },
+        "latency_ms": {
+          "embed": 38.84290001587942,
+          "search": 7.000299985520542,
+          "rewrite": 0.014299992471933365,
+          "generate": 0.8190000080503523,
+          "total": 46.70360000454821
+        }
+      },
+      {
+        "question_id": "Q-B-17",
+        "question": "what overlay line sets an HQ camera as the wired sync source?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "exact-term"
+        ],
+        "query": "what overlay line sets an HQ camera as the wired sync source?",
+        "retrieved": [
+          {
+            "chunk_id": "high-quality-camera:synchronous-captures:001",
+            "text": "High Quality Camera > Synchronous captures\n\nThe High Quality (HQ) Camera supports synchronous captures. One camera (the \"source\") can be configured to generate a pulse on its XVS (vertical sync) pin when a frame capture is initiated. Other (\"sink\") cameras can listen for this pulse, and capture a frame at the same time as the source camera.\n\nThis method is largely superseded by software camera synchronisation, which can operate over long distances without additional wires and has sub-millisecond accuracy. But when cameras are physically close, you can use wired synchronisation.\n\nNote | You can’t synchronise a GS Camera and an HQ Camera. To synchronise GS Cameras, see Synchronous mode (XVS).",
+            "content_hash": "ed0e33bf00124222aa52b49fa6424918188ae5cfb13d096b2d9ebb9dc05a020a",
+            "heading_path": [
+              "High Quality Camera",
+              "Synchronous captures"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 167,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.771342880275121
+          },
+          {
+            "chunk_id": "high-quality-camera:synchronous-captures-driver-configuration:001",
+            "text": "High Quality Camera > Synchronous captures > Driver configuration\n\nConfigure the camera drivers to keep their 1.8 V power supplies on when not streaming, and optionally to select the source and sink roles.\n\nEdit `/boot/firmware/config.txt`. Change `camera_auto_detect=1` to `camera_auto_detect=0`.\n\nAppend this line for a source camera:\n\ndtoverlay=imx477,always-on,sync-source\n\nOr for a sink:\n\ndtoverlay=imx477,always-on,sync-sink\n\nWhen using the CAM0 port on a Raspberry Pi 5, Compute Module 4, or Compute Module 5, append `,cam0` to that line without a space. If two cameras are on the same Raspberry Pi, you need two `dtoverlay` lines, only one of them ending with `,cam0`.\n\nAlternatively, if you want to swap the cameras' roles at runtime (and they aren’t both connected to the same Raspberry Pi), omit `,sync-source` or `,sync-sink` above. Instead, you can set a module parameter before starting each camera:\n\nFor the Raspberry Pi with the source camera:",
+            "content_hash": "519bd52eb2c2db0296b1fa318c0ada5842b6ae90b03e88ca4c85108bdd9e1b11",
+            "heading_path": [
+              "High Quality Camera",
+              "Synchronous captures",
+              "Driver configuration"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 272,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.751253334447268
+          },
+          {
+            "chunk_id": "camera-software:rpicam-apps-use-multiple-cameras-wired-synchronisation:001",
+            "text": "Camera Module software and installation > rpicam-apps > Use multiple cameras > Wired synchronisation\n\nThe High Quality Camera and the Global Shutter Camera can also be synchronised with a wire between the cameras. After connecting and configuring the cameras as described on their pages, configure libcamera and start the cameras as follows.",
+            "content_hash": "b5b7d1fe27fdc185fbf6c802b6f7ff4ef1598b72f9c960df3ca08c259aeef383",
+            "heading_path": [
+              "Camera Module software and installation",
+              "rpicam-apps",
+              "Use multiple cameras",
+              "Wired synchronisation"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera-software.html",
+            "doc": "Camera Module software and installation",
+            "token_count": 76,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7450045219085561
+          },
+          {
+            "chunk_id": "compute-module:attach-a-camera-module-i2c-mapping-of-gpio-pins:002",
+            "text": "Compute Module hardware > Attach a Camera Module > I2C mapping of GPIO pins\n\nIO board | CAM1 (CAM/DISP1 on CM5IO) | CAM0 (CAM/DISP0 on CM5IO)\nCM4IO | GPIOs 44 and 45 (`i2c-10`) | GPIOs 0 and 1 (`i2c-0`)\n\nIO board | CAM1 (CAM/DISP1 on CM5IO) | CAM0 (CAM/DISP0 on CM5IO)\nCMIO and CMIO3 (CM1, CM3, CM3+, and CM4S) | GPIOs 0 and 1 (`i2c-10`) | GPIOs 28 and 29 (`i2c-0`)\n\nNote | On the CM4IO and CM5IO, GPIOs 0 and 1 are also routed to pins 27 and 28 of the GPIO header.\n\nTo connect a camera to the CMIO or CMIO3, add the following directive to `/boot/firmware/config.txt` to accommodate the swapped pin assignment:\n\ndtoverlay=cm-swap-i2c0\n\nCM5 doesn’t need this overlay, because each CAM/DISP connector has its own I2C controller.",
+            "content_hash": "67b44b39bc69189a8b683937ac736f508063b02740837afd5f2582eb380ff9f6",
+            "heading_path": [
+              "Compute Module hardware",
+              "Attach a Camera Module",
+              "I2C mapping of GPIO pins"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 271,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7086669818675658
+          },
+          {
+            "chunk_id": "compute-module:attach-a-camera-module-connect-two-cameras:002",
+            "text": "Compute Module hardware > Attach a Camera Module > Connect two cameras\n\nAdd the appropriate directive to `/boot/firmware/config.txt` to manually configure the driver for your camera model:\n\nCamera model | Directive\nCamera Module 1 | `dtoverlay=ov5647,cam0`\n\nCamera model | Directive\nCamera Module 2 | `dtoverlay=imx219,cam0`\n\nCamera model | Directive\nCamera Module 3 | `dtoverlay=imx708,cam0`\n\nCamera model | Directive\nHigh Quality Camera | `dtoverlay=imx477,cam0`\n\nCamera model | Directive\nGlobal Shutter Camera | `dtoverlay=imx296,cam0`\n\nReboot your Compute Module with `sudo reboot`.\n\nRun the following command to check the list of detected cameras:\n\n$ rpicam-hello --list-cameras\n\nThe output lists both camera models, referred to by the driver directives in the previous table.",
+            "content_hash": "27d2ec39f49722449a20c8586fdcc4a1c235b5ab8749861ea6d79233700f7e06",
+            "heading_path": [
+              "Compute Module hardware",
+              "Attach a Camera Module",
+              "Connect two cameras"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+            "doc": "Compute Module hardware",
+            "token_count": 206,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6963002061809398
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 0.0,
+          "mrr": 0.5
+        },
+        "latency_ms": {
+          "embed": 25.343300017993897,
+          "search": 5.448099982459098,
+          "rewrite": 0.015600002370774746,
+          "generate": 0.7226000016089529,
+          "total": 31.556100002489984
+        }
+      },
+      {
+        "question_id": "Q-B-20",
+        "question": "what filter thread diameter does the recommended 16 mm HQ telephoto lens have?",
+        "history_questions": [],
+        "answerable": false,
+        "tags": [
+          "unanswerable",
+          "factual"
+        ],
+        "query": "what filter thread diameter does the recommended 16 mm HQ telephoto lens have?",
+        "retrieved": [
+          {
+            "chunk_id": "high-quality-camera:recommended-lenses:001",
+            "text": "High Quality Camera > Recommended lenses\n\nThe following lenses are recommended for use with our HQ Camera.",
+            "content_hash": "84b64f4363c4197c0288dd482dfa0454f028a24e539269e9fa85cce1f9dd6922",
+            "heading_path": [
+              "High Quality Camera",
+              "Recommended lenses"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 20,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7620571911544636
+          },
+          {
+            "chunk_id": "high-quality-camera:recommended-lenses-c-cs-lenses:001",
+            "text": "High Quality Camera > Recommended lenses > C/CS lenses\n\nWe recommend two lenses, a 6 mm wide-angle lens and a 16 mm telephoto lens manufactured by CGL Electronics Co. Ltd. These lenses are available from your nearest Authorised Reseller.\n\n |  | 16 mm telephoto | 6 mm wide-angle\nResolution | Resolution | 10 MP | 3 MP\n\n |  | 16 mm telephoto | 6 mm wide-angle\nImage format | Image format | 1\" | 1/2\"\n\n |  | 16 mm telephoto | 6 mm wide-angle\nAperture | Aperture | F1.4 to F16 | F1.2\n\n |  | 16 mm telephoto | 6 mm wide-angle\nMount | Mount | C | CS\n\n |  | 16 mm telephoto | 6 mm wide-angle\nHQ field of view H° × V° (D°) | HQ field of view H° × V° (D°) | 22.2° × 16.7° (27.8°) | 55° × 45° (71°)\n\n |  | 16 mm telephoto | 6 mm wide-angle\nBack focal length | Back focal length | 17.53 mm | 7.53 mm",
+            "content_hash": "d30db79e9b283e969b3541ad6c706c1abbaca81d25b6e8cc605737f68460f1f6",
+            "heading_path": [
+              "High Quality Camera",
+              "Recommended lenses",
+              "C/CS lenses"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 251,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7557659267993269
+          },
+          {
+            "chunk_id": "high-quality-camera:recommended-lenses-c-cs-lenses:002",
+            "text": "High Quality Camera > Recommended lenses > C/CS lenses\n\n |  | 16 mm telephoto | 6 mm wide-angle\nMinimum object distance | Minimum object distance | 0.2 m | 0.2 m\n\n |  | 16 mm telephoto | 6 mm wide-angle\nDimensions | Dimensions | φ39 × 50 mm | φ30 × 34 mm",
+            "content_hash": "33c90b230e1544f1df8e80c4ddb59f2370e6464211b3ea23c3cb0b37ae637cbb",
+            "heading_path": [
+              "High Quality Camera",
+              "Recommended lenses",
+              "C/CS lenses"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 73,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7548987699285847
+          },
+          {
+            "chunk_id": "high-quality-camera:recommended-lenses-m12-lenses:001",
+            "text": "High Quality Camera > Recommended lenses > M12 lenses\n\nWe recommend three lenses manufactured by Gaojia Optotech. These lenses are available from your nearest Authorised Reseller.\n\n |  | 8 mm | 25 mm | Fisheye\nResolution | Resolution | 12 MP | 5 MP | 15 MP\n\n |  | 8 mm | 25 mm | Fisheye\nImage format | Image format | 1/1.7\" | 1/2\" | 1/2.3\"\n\n |  | 8 mm | 25 mm | Fisheye\nAperture | Aperture | F1.8 | F2.4 | F2.5\n\n |  | 8 mm | 25 mm | Fisheye\nMount | Mount | M12 | M12 | M12\n\n |  | 8 mm | 25 mm | Fisheye\nHQ field of view H° × V° (D°) | HQ field of view H° × V° (D°) | 49° × 36° (62°) | 14.4° × 10.9° (17.9°) | 140° × 102.6° (184.6°)",
+            "content_hash": "513dadd9da32f122efba1e6c3f089d383a4ce7ab3bfc92d0e136ec5abb071b67",
+            "heading_path": [
+              "High Quality Camera",
+              "Recommended lenses",
+              "M12 lenses"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/high-quality-camera.html",
+            "doc": "High Quality Camera",
+            "token_count": 217,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7170638150733606
+          },
+          {
+            "chunk_id": "camera:ir-filter-filter-removal:001",
+            "text": "Camera Module hardware > IR filter > Filter removal\n\nWarning | This procedure can’t be reversed: the adhesive that attaches the filter doesn’t survive being lifted and replaced, and while the IR filter is about 1.1 mm thick, it might crack when it’s removed. Removing it voids the warranty on the product.\n\nYou can remove the filter from both the HQ and GS Cameras. The HQ Camera is shown in the following demonstration.\n\nImportant | To protect the sensor when exposed to the air, ensure that you’re working in a clean and dust-free environment.\n\nUnscrew the two 1.5 mm hex lock keys on the underside of the main circuit board. Be careful not to let the washers roll away.\n\nThere’s a gasket of slightly sticky material between the housing and PCB that requires some force to separate. You can also try some ways to weaken the adhesive, such as a little isopropyl alcohol or heat (~20-30°C).\n\nWhen the adhesive is loose, lift up the board and place it down on a very clean surface. Make sure the sensor doesn’t touch the surface.\n\nFace the lens upwards and place the mount on a flat surface.",
+            "content_hash": "d3a10f056bc6d808bf33f873e44318ee2fa11834c1638f0bca6c0fc1e67a3652",
+            "heading_path": [
+              "Camera Module hardware",
+              "IR filter",
+              "Filter removal"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+            "doc": "Camera Module hardware",
+            "token_count": 255,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6847254094303787
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": null,
+        "retrieval": null,
+        "latency_ms": {
+          "embed": 21.625900000799447,
+          "search": 5.394400010118261,
+          "rewrite": 0.00999998883344233,
+          "generate": 0.9186000097543001,
+          "total": 27.97699999064207
+        }
+      },
+      {
+        "question_id": "Q-C-01",
+        "question": "Which official power supply should I get for a Pi 5?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "factual"
+        ],
+        "query": "Which official power supply should I get for a Pi 5?",
+        "retrieved": [
+          {
+            "chunk_id": "raspberry-pi:power-supply-recommended-power-supplies:001",
+            "text": "Raspberry Pi computer hardware > Power supply > Recommended power supplies\n\nFor Raspberry Pi 1, Raspberry Pi 2, and Raspberry Pi 3, we recommend the 2.5A micro USB supply. For Raspberry Pi 4 and Raspberry Pi 400, we recommend the 3A USB-C Supply for Raspberry Pi 4. For Raspberry Pi 5, we recommend the 27 W USB-C Power Supply.\n\nNote | No Raspberry Pi models support USB-PPS.\n\nNote | If you use a third-party USB-PD multi-port power supply, plugging an additional device into the supply when your Raspberry Pi is connected causes a renegotiation between the supply and the Raspberry Pi. If the Raspberry Pi is powered, this happens seamlessly. If the Raspberry Pi is powered down, this renegotiation can cause the Raspberry Pi to boot.",
+            "content_hash": "8c7af7372ba4f68f7564fc9182bda0344b95d22199393471a8b52aff639c859f",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Recommended power supplies"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 195,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8517196033130069
+          },
+          {
+            "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:004",
+            "text": "Raspberry Pi computer hardware > Power supply > Typical power requirements\n\nNote | Raspberry Pi 5 provides 1.6 A of power to downstream USB peripherals when connected to a power supply capable of 5 A at +5 V (25 W). When connected to any other compatible power supply, Raspberry Pi 5 restricts downstream USB devices to 600 mA of power.\n\nThe power requirements of a Raspberry Pi increase as you use its interfaces and attach peripherals to it.\n\nMost Raspberry Pi computers provide enough current to power standard USB devices such as keyboards, mice, and basic adapters. However, high-demand devices — including modems, external drives, and high-powered antennae — require additional power.\n\nTo check the current status of power output to the USB ports on your Raspberry Pi 5, run:\n\n$ vcgencmd get_config usb_max_current_enable\n\nBefore connecting peripherals, check their power ratings and choose a power supply accordingly. If you’re unsure whether your power supply can deliver sufficient current, connect high-power devices using an externally powered USB hub. For more information, see USB accessories.\n\nThe following table lists typical power requirements for common onboard interfaces and official accessories:\n\nInterface or peripheral | Typical current draw\nGPIO pins (combined) | 50 mA maximum",
+            "content_hash": "4b1fba1967421bb37fe3c4fb9950bc647848c1a86c6b638195865fdb39d26a55",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Typical power requirements"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 270,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8416802989182027
+          },
+          {
+            "chunk_id": "raspberry-pi:power-supply:001",
+            "text": "Raspberry Pi computer hardware > Power supply\n\nThe power supply requirements differ by Raspberry Pi model. All models require a 5.1V supply, but the current required generally increases according to model. All models up to the Raspberry Pi 3 require a micro USB power connector, while Raspberry Pi 4, Raspberry Pi 400, and Raspberry Pi 5 use a USB-C connector.\n\nThe current consumed by each Raspberry Pi depends on the peripherals connected.",
+            "content_hash": "dfbb497f3d349dc5f26665d858ca4213c4c3236dd1a94fd21ac86308c566477f",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 102,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8374216565811115
+          },
+          {
+            "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+            "text": "Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nWe recommend using an official Raspberry Pi power supply.\n\nDifferent Raspberry Pi models require different amounts of power to run properly. The following table lists which USB Power Delivery mode is required for each model.\n\nNote | The recommended voltage requirements shown here are measured at the plug, not the supply. Allow for voltage loss in the cable, especially if your power supply cable is removable.\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 500+ | 5 V at 5 A | 27 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 5 and Raspberry Pi 500 | 5 V at 5 A; 5 V at 3 A limits peripherals to 600 mA | 27 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 3 (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply",
+            "content_hash": "c3dffd78f03ebd62347b09de8d8bdef387a7f5fb38460c0645eb51b22a852e2d",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Power supply",
+              "Recommended power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "doc": "Getting started",
+            "token_count": 261,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8306640344543093
+          },
+          {
+            "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+            "text": "Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 2 Model B | 5 V at 2.5 A | 12.5 W Micro USB power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 1 (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi Zero (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply",
+            "content_hash": "0e8305034a8008ea55d33e7805e5f36a28000cb59c9890fb78ec5b634932eb9e",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Power supply",
+              "Recommended power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "doc": "Getting started",
+            "token_count": 135,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8078555296320739
+          }
+        ],
+        "response": {
+          "outcome": "partial",
+          "answer": "Excerpt: Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nWe recommend using an official Raspberry Pi power supply.\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 5 and Raspberry Pi 500 | 5 V at 5 A; 5 V at 3 A limits peripherals to 600 mA | 27 W USB-C power supply [4]\nMissing: The extractive fallback cannot verify whether this fully answers the question.",
+          "citations": [
+            {
+              "marker": "[4]",
+              "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+              "doc": "Getting started",
+              "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+              "heading_path": [
+                "Getting started",
+                "Hardware prerequisites",
+                "Power supply",
+                "Recommended power supply"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": false,
+          "error": null
+        },
+        "fact_coverage": 1.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 23.465200007194653,
+          "search": 4.038699989905581,
+          "rewrite": 0.010300020221620798,
+          "generate": 1.9413999980315566,
+          "total": 29.478799988282844
+        }
+      },
+      {
+        "question_id": "Q-C-02",
+        "question": "What about the Pi 4 Model B?",
+        "history_questions": [
+          "Which official power supply should I get for a Pi 5?"
+        ],
+        "answerable": true,
+        "tags": [
+          "factual",
+          "follow-up"
+        ],
+        "query": "Which official power supply should I get for a Pi 4 Model B?",
+        "retrieved": [
+          {
+            "chunk_id": "raspberry-pi:power-supply-recommended-power-supplies:001",
+            "text": "Raspberry Pi computer hardware > Power supply > Recommended power supplies\n\nFor Raspberry Pi 1, Raspberry Pi 2, and Raspberry Pi 3, we recommend the 2.5A micro USB supply. For Raspberry Pi 4 and Raspberry Pi 400, we recommend the 3A USB-C Supply for Raspberry Pi 4. For Raspberry Pi 5, we recommend the 27 W USB-C Power Supply.\n\nNote | No Raspberry Pi models support USB-PPS.\n\nNote | If you use a third-party USB-PD multi-port power supply, plugging an additional device into the supply when your Raspberry Pi is connected causes a renegotiation between the supply and the Raspberry Pi. If the Raspberry Pi is powered, this happens seamlessly. If the Raspberry Pi is powered down, this renegotiation can cause the Raspberry Pi to boot.",
+            "content_hash": "8c7af7372ba4f68f7564fc9182bda0344b95d22199393471a8b52aff639c859f",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Recommended power supplies"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 195,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8191418816197465
+          },
+          {
+            "chunk_id": "raspberry-pi:power-supply:001",
+            "text": "Raspberry Pi computer hardware > Power supply\n\nThe power supply requirements differ by Raspberry Pi model. All models require a 5.1V supply, but the current required generally increases according to model. All models up to the Raspberry Pi 3 require a micro USB power connector, while Raspberry Pi 4, Raspberry Pi 400, and Raspberry Pi 5 use a USB-C connector.\n\nThe current consumed by each Raspberry Pi depends on the peripherals connected.",
+            "content_hash": "dfbb497f3d349dc5f26665d858ca4213c4c3236dd1a94fd21ac86308c566477f",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 102,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8165574775876687
+          },
+          {
+            "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+            "text": "Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nWe recommend using an official Raspberry Pi power supply.\n\nDifferent Raspberry Pi models require different amounts of power to run properly. The following table lists which USB Power Delivery mode is required for each model.\n\nNote | The recommended voltage requirements shown here are measured at the plug, not the supply. Allow for voltage loss in the cable, especially if your power supply cable is removable.\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 500+ | 5 V at 5 A | 27 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 5 and Raspberry Pi 500 | 5 V at 5 A; 5 V at 3 A limits peripherals to 600 mA | 27 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 3 (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply",
+            "content_hash": "c3dffd78f03ebd62347b09de8d8bdef387a7f5fb38460c0645eb51b22a852e2d",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Power supply",
+              "Recommended power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "doc": "Getting started",
+            "token_count": 261,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8088058618069651
+          },
+          {
+            "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+            "text": "Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 2 Model B | 5 V at 2.5 A | 12.5 W Micro USB power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 1 (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi Zero (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply",
+            "content_hash": "0e8305034a8008ea55d33e7805e5f36a28000cb59c9890fb78ec5b634932eb9e",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Power supply",
+              "Recommended power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "doc": "Getting started",
+            "token_count": 135,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8042590008055219
+          },
+          {
+            "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:007",
+            "text": "Raspberry Pi computer hardware > Power supply > Typical power requirements\n\n |  | Raspberry Pi 1B+ | Raspberry Pi 2B | Raspberry Pi 3B | Raspberry Pi Zero | Raspberry Pi 4B\n | Avg | 0.32 | 0.75 | 0.85 | 0.23 | 1.2\n\n |  | Raspberry Pi 1B+ | Raspberry Pi 2B | Raspberry Pi 3B | Raspberry Pi Zero | Raspberry Pi 4B\nHalt current |  |  |  | 0.10 | 0.055 | 0.023\n\nNote | These measurements are based on a standard Raspberry Pi OS image (current as of 26 February 2016, or June 2019 for Raspberry Pi 4), at room temperature, with the Raspberry Pi connected to an HDMI monitor, USB keyboard, and USB mouse. Raspberry Pi 3 Model B was connected to a wireless LAN access point, and Raspberry Pi 4 was connected to Ethernet. All power measurements are approximate and don’t include power drawn by additional USB devices; total power consumption can exceed these figures if additional USB devices or a HAT are attached.",
+            "content_hash": "c4b7a1741ab1d99ba98cdb6eb121ba0a86e7542067c2808d7e9384d8e618599e",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Typical power requirements"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 246,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7955443558229336
+          }
+        ],
+        "response": {
+          "outcome": "partial",
+          "answer": "Excerpt: Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nWe recommend using an official Raspberry Pi power supply.\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply [3]\nMissing: The extractive fallback cannot verify whether this fully answers the question.",
+          "citations": [
+            {
+              "marker": "[3]",
+              "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+              "doc": "Getting started",
+              "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+              "heading_path": [
+                "Getting started",
+                "Hardware prerequisites",
+                "Power supply",
+                "Recommended power supply"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": false,
+          "error": null
+        },
+        "fact_coverage": 1.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 0.0,
+          "mrr": 0.3333333333333333
+        },
+        "latency_ms": {
+          "embed": 19.531300000380725,
+          "search": 5.86569998995401,
+          "rewrite": 0.6009999779053032,
+          "generate": 2.33800002024509,
+          "total": 28.371799999149516
+        }
+      },
+      {
+        "question_id": "Q-C-07",
+        "question": "What config.txt setting hides the rainbow screen at startup?",
+        "history_questions": [],
+        "answerable": true,
+        "tags": [
+          "exact-term"
+        ],
+        "query": "What config.txt setting hides the rainbow screen at startup?",
+        "retrieved": [
+          {
+            "chunk_id": "config-txt:boot-options-disable-splash:001",
+            "text": "config.txt > Boot Options > disable_splash\n\nIf `disable_splash` is set to `1`, the rainbow splash screen will not be shown on boot. The default value is `0`.",
+            "content_hash": "804570e1208a24c3b3d8ae6582bb06d1ad0c9dabc656381b8510d53fa1f6c5d4",
+            "heading_path": [
+              "config.txt",
+              "Boot Options",
+              "disable_splash"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 49,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7826296325586802
+          },
+          {
+            "chunk_id": "config-txt:conditional-filters-the-none-filter:001",
+            "text": "config.txt > Conditional filters > The [none] filter\n\nThe `[none]` filter prevents any settings that follow from being applied to any hardware. Although there is nothing that you can’t do without `[none]`, it can be a useful way to keep groups of unused settings in config.txt without having to comment out every line.\n\n# Bootloader EEPROM config.\n# If PM_RSTS is partition 62 then set bootloader properties to disable\n# SD high speed and show HDMI diagnostics\n# Boot from partition 2 with debug option.\n[partition=62]\n# Only high (>31) partition can be remapped.\nPARTITION=2\nSD_QUIRKS=0x1\nHDMI_DELAY=0\n\nExample `config.txt` – (currently, Raspberry Pi 5 onwards)\n\n# config.txt – If the original requested partition number in PM_RSTS was a\n# special number then use an alternate cmdline.txt\n[partition=62]\ncmdline=cmdline-recovery.txt",
+            "content_hash": "a1bd8b32500f80af0b3d72caaf77e61d12d1f85f2dce447b4ceef0893aa8c0ff",
+            "heading_path": [
+              "config.txt",
+              "Conditional filters",
+              "The [none] filter"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 237,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7285064226548816
+          },
+          {
+            "chunk_id": "config-txt:boot-options-os-prefix:003",
+            "text": "config.txt > Boot Options > os_prefix\n\nSee also `overlay_prefix` and `upstream_kernel`.",
+            "content_hash": "b1d5ce3497a9a616a5ad42f5b44ac228717b52919c2c19b691e779c0a71dccb3",
+            "heading_path": [
+              "config.txt",
+              "Boot Options",
+              "os_prefix"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 30,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7284895255970645
+          },
+          {
+            "chunk_id": "configuration:boot-behaviour-configure-splash-screens-customise-the-early-boot-splash-screen-edit-the-cmdline-txt-system-file:001",
+            "text": "Configuration > Boot behaviour > Configure splash screens > Customise the early boot splash screen > Edit the cmdline.txt system file\n\nThe following method requires editing system files and manually updating the `initramfs`.\n\nUse the following command to open `/boot/firmware/cmdline.txt` in a text editor as an administrator:\n\n$ sudo nano /boot/firmware/cmdline.txt\n\nDisable on-screen console messages to prevent boot messages from covering your splash image. Edit `cmdline.txt` to remove the following:\n\n`console=tty1`.\n\n`quiet` (if present).\n\nEdit `cmdline.txt` to add the following parameters:\n\n`fullscreen_logo_name=logo.tga fullscreen_logo=1` to enable fullscreen splash.\n\n`vt.global_cursor_default=0` to remove the flashing cursor in the splash image.\n\nYour entry should end with something like the following:\n\nfullscreen_logo_name=logo.tga fullscreen_logo=1 vt.global_cursor_default=0\n\nPlace the image file in the correct location.\n\nThe kernel expects the image file in `/lib/firmware`.",
+            "content_hash": "dc53a5fa74824dcf0d0945594e9aa385eab03191351473c657194d1119e6e26f",
+            "heading_path": [
+              "Configuration",
+              "Boot behaviour",
+              "Configure splash screens",
+              "Customise the early boot splash screen",
+              "Edit the cmdline.txt system file"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/configuration.html",
+            "doc": "Configuration",
+            "token_count": 270,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6920053876708112
+          },
+          {
+            "chunk_id": "config-txt:boot-options-configuration-properties-boot-load-flags:001",
+            "text": "config.txt > Boot Options > Configuration Properties > boot_load_flags\n\nExperimental property for custom firmware (bare metal).\n\nBit 0 (0x1) indicates that the .elf file is custom firmware. This disables any compatibility checks (for example, is USB MSD boot supported) and resets PCIe before starting the executable.\n\nNot relevant on Raspberry Pi 5 because there is no `start.elf` file.\n\nDefault: `0x0`",
+            "content_hash": "bf8e7b25333ad612dc02753cdf05bab3c42780050f55376c18c595d276508e3e",
+            "heading_path": [
+              "config.txt",
+              "Boot Options",
+              "Configuration Properties",
+              "boot_load_flags"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/config_txt.html",
+            "doc": "config.txt",
+            "token_count": 105,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.6877188855689054
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": 0.0,
+        "retrieval": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "hit@1": 1.0,
+          "mrr": 1.0
+        },
+        "latency_ms": {
+          "embed": 21.344800014048815,
+          "search": 4.052899981616065,
+          "rewrite": 0.013300013961270452,
+          "generate": 0.5080999981146306,
+          "total": 25.942600012058392
+        }
+      },
+      {
+        "question_id": "Q-C-11",
+        "question": "What is the maximum permitted output voltage ripple of the official Pi 5 power supply?",
+        "history_questions": [],
+        "answerable": false,
+        "tags": [
+          "unanswerable",
+          "factual"
+        ],
+        "query": "What is the maximum permitted output voltage ripple of the official Pi 5 power supply?",
+        "retrieved": [
+          {
+            "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:004",
+            "text": "Raspberry Pi computer hardware > Power supply > Typical power requirements\n\nNote | Raspberry Pi 5 provides 1.6 A of power to downstream USB peripherals when connected to a power supply capable of 5 A at +5 V (25 W). When connected to any other compatible power supply, Raspberry Pi 5 restricts downstream USB devices to 600 mA of power.\n\nThe power requirements of a Raspberry Pi increase as you use its interfaces and attach peripherals to it.\n\nMost Raspberry Pi computers provide enough current to power standard USB devices such as keyboards, mice, and basic adapters. However, high-demand devices — including modems, external drives, and high-powered antennae — require additional power.\n\nTo check the current status of power output to the USB ports on your Raspberry Pi 5, run:\n\n$ vcgencmd get_config usb_max_current_enable\n\nBefore connecting peripherals, check their power ratings and choose a power supply accordingly. If you’re unsure whether your power supply can deliver sufficient current, connect high-power devices using an externally powered USB hub. For more information, see USB accessories.\n\nThe following table lists typical power requirements for common onboard interfaces and official accessories:\n\nInterface or peripheral | Typical current draw\nGPIO pins (combined) | 50 mA maximum",
+            "content_hash": "4b1fba1967421bb37fe3c4fb9950bc647848c1a86c6b638195865fdb39d26a55",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Typical power requirements"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 270,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.8096377228643951
+          },
+          {
+            "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+            "text": "Getting started > Hardware prerequisites > Power supply > Recommended power supply\n\nWe recommend using an official Raspberry Pi power supply.\n\nDifferent Raspberry Pi models require different amounts of power to run properly. The following table lists which USB Power Delivery mode is required for each model.\n\nNote | The recommended voltage requirements shown here are measured at the plug, not the supply. Allow for voltage loss in the cable, especially if your power supply cable is removable.\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 500+ | 5 V at 5 A | 27 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 5 and Raspberry Pi 500 | 5 V at 5 A; 5 V at 3 A limits peripherals to 600 mA | 27 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply\n\nModel | Recommended voltage at current | Recommended Raspberry Pi power supply\nRaspberry Pi 3 (all models) | 5 V at 2.5 A | 12.5 W Micro USB power supply",
+            "content_hash": "c3dffd78f03ebd62347b09de8d8bdef387a7f5fb38460c0645eb51b22a852e2d",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Power supply",
+              "Recommended power supply"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "doc": "Getting started",
+            "token_count": 261,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7908297713160536
+          },
+          {
+            "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:003",
+            "text": "Raspberry Pi computer hardware > Power supply > Typical power requirements\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nPi 500 | 5.0A | 1.6A (600mA if using a 3A power supply) | 800mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nPi 500+ | 5.0A | 1.6A | 800mA (with LEDs off and SSD inactive)\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nZero | 1.2A | Limited by PSU, board, and connector ratings only | 100mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nZero W | 1.2A | Limited by PSU, board, and connector ratings only. | 150mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nZero 2 W | 2A | Limited by PSU, board, and connector ratings only. | 350mA",
+            "content_hash": "2bc5f37103bb35191159a8d78212e36f2186598960072839485c81b3573fce10",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Typical power requirements"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 239,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.772636575708717
+          },
+          {
+            "chunk_id": "raspberry-pi:40-pin-gpio-header-voltage-specifications-bcm2835-bcm2836-bcm2837-and-rp3a0:002",
+            "text": "Raspberry Pi computer hardware > 40-pin GPIO header > Voltage specifications > BCM2835, BCM2836, BCM2837, and RP3A0\n\nSymbol | Parameter | Conditions | Min | Typical | Max | Unit\nVOH | Output high voltageb | IOH = 2 mA | 3.0 | - | - | V\n\nSymbol | Parameter | Conditions | Min | Typical | Max | Unit\nIOL | Output low currentc | VO = 0.4 V | 18 | - | - | mA\n\nSymbol | Parameter | Conditions | Min | Typical | Max | Unit\nIOH | Output high currentc | VO = 2.3 V | 17 | - | - | mA\n\nSymbol | Parameter | Conditions | Min | Typical | Max | Unit\nRPU | Pullup resistor | - | 50 | - | 65 | kΩ\n\nSymbol | Parameter | Conditions | Min | Typical | Max | Unit\nRPD | Pulldown resistor | - | 50 | - | 65 | kΩ\n\na Hysteresis enabled b Default drive strength (8 mA) c Maximum drive strength (16 mA)",
+            "content_hash": "d27c44e5d13a2b8faeca93727c4c407441ff77a785b00cea6619e63cd1c2b341",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "40-pin GPIO header",
+              "Voltage specifications",
+              "BCM2835, BCM2836, BCM2837, and RP3A0"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 230,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.767365735346194
+          },
+          {
+            "chunk_id": "raspberry-pi:power-supply-typical-power-requirements:002",
+            "text": "Raspberry Pi computer hardware > Power supply > Typical power requirements\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nRaspberry Pi 3 Model A+ | 2.5A | Limited by PSU, board, and connector ratings only. | 350mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nRaspberry Pi 3 Model B+ | 2.5A | 1.2A | 500mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nRaspberry Pi 4 Model B | 3.0A | 1.2A | 600mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nRaspberry Pi 5 | 5.0A | 1.6A (600mA if using a 3A power supply) | 800mA\n\nProduct | Recommended PSU current capacity | Maximum total USB peripheral current draw | Typical bare-board active current consumption\nPi 400 | 3.0A | 1.2A | 800mA",
+            "content_hash": "267b6c598043cb6b20e48bed726a55c8293b579b8c36f3987f74364b66307dbb",
+            "heading_path": [
+              "Raspberry Pi computer hardware",
+              "Power supply",
+              "Typical power requirements"
+            ],
+            "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+            "doc": "Raspberry Pi computer hardware",
+            "token_count": 235,
+            "embedding_revision": "aa8f8b060edb00e03bfdd08813a2949946c8ba55",
+            "score": 0.7661052540226232
+          }
+        ],
+        "response": {
+          "outcome": "abstain",
+          "answer": "I cannot answer from the available evidence.",
+          "citations": [],
+          "citation_issues": [],
+          "source": "extractive",
+          "fallback_reason": "offline_mode",
+          "failure_detail": null,
+          "abstained": true,
+          "error": null
+        },
+        "fact_coverage": null,
+        "retrieval": null,
+        "latency_ms": {
+          "embed": 17.06929999636486,
+          "search": 9.121800016146153,
+          "rewrite": 0.008300004992634058,
+          "generate": 1.2537000002339482,
+          "total": 27.488899999298155
+        }
+      }
+    ]
+  }
+}

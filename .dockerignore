@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+.scratch
+.venv
+.model-cache
+.qdrant
+.gsd
+.gsd-backups
+__pycache__
+*.pyc
+.pytest_cache
+.codex
+.agents
+.aws

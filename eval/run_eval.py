@@ -11,7 +11,7 @@ from time import perf_counter
 from app.evaluation.normalization import normalize_evidence
 from eval.metrics import score_question, summarize
 
-DEFAULT_MIN_RECALL_AT_5 = None
+DEFAULT_MIN_RECALL_AT_5 = 0.80
 
 
 def percentile(values,p):
@@ -108,11 +108,12 @@ def run_row(questions, retrieve, row_name, output_dir, k=5, bootstrap_samples=10
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gold-dir',default='eval/gold');parser.add_argument('--parsed-dir',default='data/parsed');parser.add_argument('--output-dir',default='eval/results')
-    parser.add_argument('--min-recall-at-5',type=float,default=os.environ.get('EVAL_MIN_RECALL_AT_5'))
+    parser.add_argument('--min-recall-at-5',type=float,default=os.environ.get('EVAL_MIN_RECALL_AT_5',DEFAULT_MIN_RECALL_AT_5))
     parser.add_argument('--no-gate',action='store_true',help='Run a baseline without a regression gate')
     args=parser.parse_args()
     if args.min_recall_at_5 is None and not args.no_gate:parser.error('Regression threshold is unset; set --min-recall-at-5 after the baseline, or explicitly use --no-gate')
     if args.min_recall_at_5 is not None and not 0<=args.min_recall_at_5<=1:parser.error('Threshold must be between 0 and 1')
+    if (Path(args.output_dir)/'row_a.json').exists():parser.error('Row A output exists; choose a new output directory to preserve recorded results')
     from eval.validate_gold import load_gold,load_chunks,validate_questions
     try:
         questions=load_gold(args.gold_dir);corpus=load_chunks(args.parsed_dir);validation=validate_questions(questions,corpus)

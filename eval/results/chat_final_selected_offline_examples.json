@@ -1,0 +1,210 @@
+[
+  {
+    "session": "one",
+    "turns": [
+      {
+        "outcome": "abstain",
+        "answer": "I cannot answer from the available evidence.",
+        "citations": [],
+        "citation_issues": [],
+        "source": "extractive",
+        "fallback_reason": "offline_mode",
+        "failure_detail": null,
+        "abstained": true,
+        "error": null,
+        "session_id": "one",
+        "rewritten_query": "Which official power supply should I get for a Pi 5?",
+        "mode": "offline",
+        "rewrite_source": "rule_original",
+        "rewrite_fallback_reason": null,
+        "retrieved_chunk_ids": [
+          "raspberry-pi:power-supply-recommended-power-supplies:001",
+          "raspberry-pi:power-supply-typical-power-requirements:004",
+          "raspberry-pi:power-supply:001",
+          "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+          "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002"
+        ],
+        "latency_ms": {
+          "embed": 15.921700018225238,
+          "search": 3.5343999916221946,
+          "rewrite": 0.011800002539530396,
+          "generate": 1.647400000365451,
+          "total": 21.154699992621318
+        }
+      },
+      {
+        "outcome": "partial",
+        "answer": "Excerpt: Raspberry Pi 4 Model B and Raspberry Pi 400 | 5 V at 3 A | 15 W USB-C power supply [3]\nMissing: The extractive fallback cannot verify whether this fully answers the question.",
+        "citations": [
+          {
+            "marker": "[3]",
+            "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+            "doc": "Getting started",
+            "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+            "heading_path": [
+              "Getting started",
+              "Hardware prerequisites",
+              "Power supply",
+              "Recommended power supply"
+            ]
+          }
+        ],
+        "citation_issues": [],
+        "source": "extractive",
+        "fallback_reason": "offline_mode",
+        "failure_detail": null,
+        "abstained": false,
+        "error": null,
+        "session_id": "one",
+        "rewritten_query": "Which official power supply should I get for a Pi 4 Model B?",
+        "mode": "offline",
+        "rewrite_source": "rule_resolved",
+        "rewrite_fallback_reason": null,
+        "retrieved_chunk_ids": [
+          "raspberry-pi:power-supply-recommended-power-supplies:001",
+          "raspberry-pi:power-supply:001",
+          "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+          "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002",
+          "raspberry-pi:power-supply-typical-power-requirements:007"
+        ],
+        "latency_ms": {
+          "embed": 14.519199990900233,
+          "search": 2.8541999927256256,
+          "rewrite": 1.070300000719726,
+          "generate": 0.5658000009134412,
+          "total": 19.07270000083372
+        }
+      }
+    ]
+  },
+  {
+    "session": "two",
+    "turns": [
+      {
+        "outcome": "abstain",
+        "answer": "I cannot answer from the available evidence.",
+        "citations": [],
+        "citation_issues": [],
+        "source": "extractive",
+        "fallback_reason": "offline_mode",
+        "failure_detail": null,
+        "abstained": true,
+        "error": null,
+        "session_id": "two",
+        "rewritten_query": "which sensor do the newer Camera Module 2 boards use?",
+        "mode": "offline",
+        "rewrite_source": "rule_original",
+        "rewrite_fallback_reason": null,
+        "retrieved_chunk_ids": [
+          "camera:hardware-specifications:007",
+          "camera-module-2:sensor-change:001",
+          "camera-module-2:sensor-change-updating-your-linux-driver:001",
+          "camera-module-2:sensor-change-identifying-the-sensor:001",
+          "camera:hardware-specifications:003"
+        ],
+        "latency_ms": {
+          "embed": 15.177299996139482,
+          "search": 2.901400002883747,
+          "rewrite": 0.006999995093792677,
+          "generate": 0.4954999894835055,
+          "total": 18.607100006192923
+        }
+      },
+      {
+        "outcome": "abstain",
+        "answer": "I cannot answer from the available evidence.",
+        "citations": [],
+        "citation_issues": [],
+        "source": "extractive",
+        "fallback_reason": "offline_mode",
+        "failure_detail": null,
+        "abstained": true,
+        "error": null,
+        "session_id": "two",
+        "rewritten_query": "what sensor did the older Camera Module 2 use before the change?",
+        "mode": "offline",
+        "rewrite_source": "rule_resolved",
+        "rewrite_fallback_reason": null,
+        "retrieved_chunk_ids": [
+          "camera:hardware-specifications:007",
+          "camera-module-2:sensor-change:001",
+          "camera-module-2:sensor-change-updating-your-linux-driver:001",
+          "camera-module-2:sensor-change-identifying-the-sensor:001",
+          "camera:hardware-specifications:003"
+        ],
+        "latency_ms": {
+          "embed": 14.29300001473166,
+          "search": 2.85210000583902,
+          "rewrite": 0.4697999975178391,
+          "generate": 0.49160001799464226,
+          "total": 18.142700020689517
+        }
+      }
+    ]
+  },
+  {
+    "session": "three",
+    "turns": [
+      {
+        "outcome": "abstain",
+        "answer": "I cannot answer from the available evidence.",
+        "citations": [],
+        "citation_issues": [],
+        "source": "extractive",
+        "fallback_reason": "offline_mode",
+        "failure_detail": null,
+        "abstained": true,
+        "error": null,
+        "session_id": "three",
+        "rewritten_query": "what RAM sizes can I buy the CM5 in?",
+        "mode": "offline",
+        "rewrite_source": "rule_original",
+        "rewrite_fallback_reason": null,
+        "retrieved_chunk_ids": [
+          "compute-module:compute-modules-compute-module-5:001",
+          "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "compute-module:compute-modules-compute-module-4s:001",
+          "compute-module:compute-modules-compute-module-3:001",
+          "compute-module:compute-modules-compute-module-4:001"
+        ],
+        "latency_ms": {
+          "embed": 12.821099982829764,
+          "search": 2.790600003208965,
+          "rewrite": 0.006499991286545992,
+          "generate": 0.7807999791111797,
+          "total": 16.42359999823384
+        }
+      },
+      {
+        "outcome": "abstain",
+        "answer": "I cannot answer from the available evidence.",
+        "citations": [],
+        "citation_issues": [],
+        "source": "extractive",
+        "fallback_reason": "offline_mode",
+        "failure_detail": null,
+        "abstained": true,
+        "error": null,
+        "session_id": "three",
+        "rewritten_query": "and the onboard storage choices of CM5?",
+        "mode": "offline",
+        "rewrite_source": "rule_resolved",
+        "rewrite_fallback_reason": null,
+        "retrieved_chunk_ids": [
+          "compute-module:compute-modules-compute-module-5:001",
+          "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+          "compute-module:compute-modules-compute-module-4s:001",
+          "compute-module:compute-modules-compute-module-4:001",
+          "compute-module:compute-modules-compute-module-3:001"
+        ],
+        "latency_ms": {
+          "embed": 11.986400000751019,
+          "search": 2.837799984263256,
+          "rewrite": 0.34929998219013214,
+          "generate": 0.7851999835111201,
+          "total": 15.994699992006645
+        }
+      }
+    ]
+  }
+]
