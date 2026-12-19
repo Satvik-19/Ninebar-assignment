@@ -1,6 +1,38 @@
 # Best interaction
 
-## Human steering
+## Freezing the corpus before retrieval evaluation
+
+Corpus selection used a structured design session with Codex. I drafted replies with Claude as a reviewing assistant, then read and sent them. My unassisted interventions are summarized below.
+
+Codex recommended retaining a useful section while respecting the agreed exclusions.
+
+> I recommend adding **Network booting** back, while keeping the agreed Remote access exclusions.
+
+It also flagged the evidence boundary for Remote access.
+
+> They do not explicitly name Pi 5, so they cannot alone support a Pi 4-versus-Pi 5 comparison.
+
+I approved the addition and specified a fallback order before ingestion.
+
+> pre-register a fallback now, so nobody can say we tuned the corpus to the results. if the real chunk count after ingestion is under 250, we add back excluded hardware sections in this fixed order: (1) Raspberry Pi boot modes, (2) NVMe SSD boot, (3) USB boot modes, (4) Frequency management and thermal control. before you write it down, check each of those actually has pi 4 / pi 5 specific material, and tell me if the order should change.
+
+I also set a boundary for gold writing.
+
+> anything about pi 4 vs pi 5 has to be answered from the hardware page, and remote access can only support pi 3 / pi 4 questions. i don't want gold questions that quietly need remote access to say something about pi 5.
+
+Codex challenged the fit of one fallback section.
+
+> **USB boot modes does not explicitly name either model.** If model-specific coverage were a strict requirement for every fallback, that section would need reconsideration. I preserved your specified order and recorded the limitation.
+
+Codex also checked IMX355 against the saved page after I questioned the sensor name. Ingestion produced 638 chunks, above the target range. The fallback applied only below 250, so I decided
+
+> 638 is above the approximate 250-600 target and I accept it: boundaries stay frozen.
+
+[D-001](adr/0001-corpus.md) records the boundaries and decision. Gold was written against the frozen parsed text afterwards.
+
+I also made several unassisted scope decisions. I requested a single list of design questions to end the planning loop, reset planning-only work to move implementation forward, and asked to retain the vector-store choice when a review removed too much scope. I delegated gold drafting to a separate Claude session and reviewed the questions myself.
+
+## Camera Module 2 entity preservation
 
 The dev follow-up in Q-B-02 asked about older Camera Module 2 boards. V1 changed the product identity to Camera Module v1. The user meant a manufacturing revision within the same product.
 
