@@ -308,3 +308,9 @@
 - Done: Added a separate non-recording live path, shared Redis budget reservations, request limits, expiring session history and capability-aware defaults. Official recording guards and frozen artifacts remain unchanged.
 - Verification: Mocked live requests and limiter failures; no Gemini calls were made. Deployment requires owner-provided server-side credentials and a shared Redis database.
 - Next: Review the changes and configure the deployment using the README instructions.
+
+### [30] 2026-12-20 | Agent: codex | Tool: Codex | Commit: uncommitted
+
+- Goal: Synchronize reviewer documentation with the managed interactive deployment.
+- Done: Clarified live, recorded and keyless modes and the deployment-specific quota controls, including the legacy local server distinction.
+- Verification: Checked source, configuration and documentation links; no experiments or live calls were run.

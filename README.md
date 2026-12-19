@@ -45,10 +45,10 @@ Expand **How this was answered** for the effective query, source IDs, provenance
 
 1. Open the [Live Demo](https://ninebar-rag.vercel.app/) and select a recorded conversation about power, camera sensors or CM5 memory and storage. Each runs two turns with recorded Gemini answers.
 2. Inspect the follow-up rewrite under **How this was answered**. Open a citation to view the exact source passage and heading.
-3. Start a new session and type a question. When interactive live access is configured, manual questions default to Gemini rewriting and generation. Otherwise they use conservative keyless extractive answers, which may be partial or abstain.
+3. Start a new session and type a question. When interactive live access is configured, manual questions default to Gemini rewriting and generation. Otherwise they default to conservative keyless extractive answers, which may be partial or abstain.
 4. Compare Rows A and B in the [report](docs/FINAL_REPORT.md). Use the local Docker workflow and replay commands for the reproducible evaluation.
 
-The public demo runs on Vercel's Container runtime. Recorded conversations always use the bundled recordings. Docker provides the same application and frozen recordings for independent replay.
+The [public demo](https://ninebar-rag.vercel.app/) runs on Vercel's Container runtime. With interactive live access configured, manually entered questions use Gemini rewriting and generation by default. The application retrieves passages and validates citations for each turn. The three example conversations use bundled recordings for deterministic demonstrations. Keyless extraction remains selectable, and Docker supports the frozen offline evaluation independently of public live access.
 
 ### Interactive live deployment
 
@@ -69,7 +69,7 @@ Create a single-region Upstash Redis database on the free plan with eviction dis
 
 Enable access to Vercel system environment variables and redeploy. Keep secrets in server-side settings only. Disable live access with `INTERACTIVE_LIVE_ENABLED=0` and redeploy. The container entry point provides live interaction independently of the official recording guard. Each live request atomically reserves two calls for a rewrite and answer, even when fewer are needed. Reservations reset at UTC midnight; no upstream retries are made. Redis errors deny live access. Keep eviction disabled and do not reset the database during the day, since either can erase the budget counter. The cap counts calls, not tokens or currency. Use provider-side quotas as an additional safeguard.
 
-Live questions, recent session context and retrieved passages are sent to Gemini. Interactive outputs are not written to recording caches. Sessions retain at most four turns in bounded, expiring instance memory and may be lost across container instances or restarts. Recorded examples and keyless extraction remain available without the live configuration.
+The Docker entry point and the documented `interactive_server:app` command use a shared atomic Redis reservation and per-IP rate limit for live requests. The legacy `app.cli --serve` path is for local development and does not provide those managed controls. Live questions, recent session context and retrieved passages are sent to Gemini. Interactive outputs are not written to recording caches. Sessions retain at most four turns in bounded, expiring instance memory and may be lost across container instances or restarts. Recorded examples and keyless extraction remain available without the live configuration.
 
 ## Architecture
 
@@ -121,10 +121,11 @@ flowchart TD
 flowchart LR
   P[Model + parameters + prompt] --> K[Canonical hash]
   K --> C[Recorded response]
-  K --> L[Live transport when enabled]
+  K --> L[Authorized official recording]
   L --> C
   K --> F[Explicit recorded rewrite failure]
   K --> M[Missing replay fails]
+  I[Managed interactive live calls] --> N[Return response without recording]
 ```
 
 ### Evaluation
@@ -143,7 +144,7 @@ flowchart TD
 
 ## Technical stack and decisions
 
-Python 3.10, FastAPI 0.115.12 and Uvicorn 0.27.0 serve the API and static HTML page. FastEmbed 0.6.1 runs BGE small English embeddings locally; Qdrant Client 1.14.2 provides embedded cosine search. Gemini provides recorded rewrite and answer generation. Docker packages the runtime. Tests use the standard library `unittest`.
+Python 3.10, FastAPI 0.115.12 and Uvicorn 0.27.0 serve the API and static HTML page. FastEmbed 0.6.1 runs BGE small English embeddings locally; Qdrant Client 1.14.2 provides embedded cosine search. Gemini provides conversational rewriting and evidence-based answers in live or recorded mode. Docker packages the runtime. Tests use the standard library `unittest`.
 
 Plain Python keeps the evidence flow, cache identity and baseline inspectable. The [ADRs](docs/DECISIONS.md) record the trade-offs. Frozen HTML and snippet labels make retrieval judgments reproducible. Teacher-forced evaluation uses preceding gold questions and short answers; the application uses actual session turns. The original question reaches generation. Structural citation validation checks current-turn source membership; the score safeguard and generation instructions support abstention. Rules provide keyless query rewriting, and extractive fallback is a separate answer mode.
 
@@ -240,7 +241,7 @@ The small Raspberry Pi dataset limits generalization. Rule-based rewriting can m
 - The ten frozen Raspberry Pi documentation pages and their approved boundaries define the evidence available to the assistant.
 - Results concern this technical domain and small question set; they do not establish performance on other documentation.
 - Evaluation supplies up to four preceding gold question/short-answer pairs to rewriting. The application uses actual session turns.
-- Gemini answers and rewrites in the public examples are recorded. Arbitrary questions rely on keyless extraction and may abstain.
+- Public examples use recorded Gemini outputs. Manual questions default to live Gemini when configured; otherwise they default to keyless extraction. The fallback can also be selected explicitly. Official results use frozen recordings and teacher-forced history, independently of interactive sessions.
 
 ## Documentation
 
