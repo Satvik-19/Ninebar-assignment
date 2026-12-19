@@ -6,7 +6,9 @@
 
 Rows A, B and B-offline share the frozen index, dense ranking, k=5 and V3 answer generator. A searches the original question. B uses the frozen V2 LLM rewrite. B-offline uses deterministic rules. The keyless extractive answerer is a separate fallback and does not contribute to the official common-generator comparison.
 
-The human-owned gold set contains 17 dev and 40 test questions. Rewriting receives up to four preceding gold questions and short answers. Generation receives the original question and prior questions as intent context. Real sessions use generated history. Current gold facts and evidence are not supplied to generation.
+The earlier [Row A commit](../eval/results/row_a.md) already recorded the test retrieval aggregate of 0.611 Recall@5 on 36 answerable questions, alongside 0.846 on 13 dev questions. The official three-row reports retain the same baseline aggregate.
+
+The human-owned gold set contains 17 dev and 40 test questions. Rewriting receives up to four preceding gold questions and short answers. Generation receives the original question and prior questions as intent context. Real sessions use generated history. Current gold facts and evidence are not supplied to generation. Retrieval relevance is determined by normalized containment of the labelled snippets in retrieved chunks.
 
 ## Measures
 
@@ -45,9 +47,18 @@ The image contains the frozen index and recordings. Container reports retain the
 
 The recovery manifest derives four observed original-query fallbacks from the live report and canonical cache identities. The original exceptions were not recorded. The manifest cannot establish HTTP statuses or distinguish transport from persistence failures. The [original freeze](../eval/results/FREEZE.md) and [amendment](../eval/results/FREEZE_AMENDMENT.md) retain the experimental identities and document the infrastructure repair.
 
+### Artifact guide
+
+- [Official dev replay](../eval/results/official_dev_replay.json) contains the three-row common-generator dev comparison.
+- [Official test recording](../eval/results/official_test_live.json) is the original held-out run. [Recovered test replay](../eval/results/official_test_recovered_replay.json) reproduces its substantive outputs using the [recovery manifest](../eval/results/official_test_rewrite_recovery.json).
+- [Row A](../eval/results/row_a.md), [V2 dev rewrites](../eval/results/row_b_v2_dev_replay.json) and [extractive results](../eval/results/extractive_supported_final_dev.json) are earlier development evidence. The extractive results use a different answerer.
+- [Recorded demos](../eval/results/demo_replay.json) use real session history. [Citation review](../eval/results/citation_review_sheet.md) records the owner-approved, AI-assisted sample judgments.
+
+Test abstention precision is 0.286 / 0.400 / 0.308 for A / B / B-offline. The 0.60 safeguard caught no unanswerable questions; all true abstentions came from V3. The [final report](FINAL_REPORT.md) separates source counts and mixed recording timings from offline replay timings.
+
 ## Review and gates
 
-`make eval` runs the dev regression gate. The approved Row A Recall@5 threshold is 0.80 and the retrieval-score safeguard is 0.60. Cosine similarity is not a calibrated probability. The gate passed at 0.846 on 13 answerable dev questions.
+`make eval` runs the dev regression gate. The frozen Row A Recall@5 threshold is 0.80 and the retrieval-score safeguard is 0.60. Cosine similarity is not a calibrated probability. The gate passed at 0.846 on 13 answerable dev questions.
 
 To generate a new blank review sheet from recorded reports:
 

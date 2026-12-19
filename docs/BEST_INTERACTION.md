@@ -8,7 +8,7 @@ The human directed a general correction
 
 > Preserve the exact identity of the entity established in the conversation, including its product family, model and generation. References to older, newer, previous or updated versions of an entity do not imply a different product model or generation unless the conversation explicitly establishes that change. Distinguish changes within the same product from changes between different products.
 
-Codex added that instruction to V2 while preserving V1 and its recordings. The recorded V2 rewrite was “Raspberry Pi Camera Module 2 sensor model before change”; Recall@5 for Q-B-02 was 1.0. Across the five dev follow-ups, Recall@5 rose from 0.800 for V1 to 1.000 for V2. The bounded experiment also exposed topic-switch and ambiguous-reference limitations.
+Codex added the human's instruction to V2 while preserving V1 and its recordings. The recorded V2 rewrite was “Raspberry Pi Camera Module 2 sensor model before change”; Recall@5 for Q-B-02 was 1.0. Across the five dev follow-ups, Recall@5 rose from 0.800 for V1 to 1.000 for V2. The bounded experiment also exposed topic-switch and ambiguous-reference limitations.
 
 The human then set the boundary for further work
 
@@ -17,6 +17,7 @@ The human then set the boundary for further work
 This decision kept a small dev sample from becoming a repeated tuning target. Work moved to the deterministic path. The recorded camera interaction below shows the resulting behavior in a real session.
 
 ## Recorded camera conversation
+
 ## Turn 1
 
 Question: which sensor do the newer Camera Module 2 boards use?

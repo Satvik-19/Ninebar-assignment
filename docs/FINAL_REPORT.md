@@ -57,6 +57,18 @@ Milliseconds, p50 / p95. Dev and recovered test values are replay timings. Live 
 
 ## Interpretation and failures
 
+### Paired comparison
+
+Matching A and B by question ID on the 36 answerable test questions gives eight Recall@5 improvements, no regressions and 28 ties. The mean paired delta is +0.222, with a 95% bootstrap interval of [0.111, 0.361]. Expected-fact coverage also improves by +0.222. Its paired interval is [0.111, 0.361] under the same procedure. The audit reports a lower endpoint of 0.083 for facts; that endpoint was not reproduced with the repository's bootstrap settings.
+
+For each metric, the analysis subtracts A from B per question, resamples the 36 differences with replacement 1,000 times using seed 0, and takes the interpolated 2.5th and 97.5th percentiles of the means. Questions are ordered by ID. The two metrics have different winning questions despite equal aggregate deltas. These intervals describe this sample.
+
+### Abstention and latency
+
+On test, abstention precision was 4/14 (0.286) for A, 4/10 (0.400) for B and 4/13 (0.308) for B-offline. Recall was 1.0 for each row. All four unanswerable cases per row abstained at the Gemini V3 answer stage. The 0.60 cosine safeguard caught none of the eight unanswerable questions across dev and test. On test it blocked two distinct answerable questions, Q-A-05 and Q-B-05. The remaining false abstentions came from V3: 8/10 for A, 5/6 for B and 8/9 for B-offline. Similarity measures proximity and does not establish answerability.
+
+The [test recording](../eval/results/official_test_live.json) reports total p50/p95 of 24/808 ms for A, 41/3916 ms for B and 20/36 ms for B-offline. These are mixed live-call and cache-hit backend timings. B's rewrite p95 was 3839 ms and generation p95 was 1019 ms. The [recovered replay](../eval/results/official_test_recovered_replay.json) reports backend total p50/p95 of 22/33, 21/45 and 19/26 ms respectively. Neither measures browser rendering or network latency.
+
 Earlier manual review identified Q-A-21 treating an example DHCP lease duration as a default, Q-A-02 adding unsupported storage claims, Q-B-17 dropping a device qualification, and Q-C-02 answering a different attribute. These illustrate grounding and relevance failures that structural checks cannot establish. Retrieval success alone cannot establish answer support. See the recorded responses and retrieved passages in the reports for review.
 
 The original test report used freeze `fc48490` and implementation `56fe290`. Repair `172cd29` and amendment `e99c98e` add failure recording and retrospective recovery. Four fallback causes were not recorded. The manifest proves the observed original-query fallback behavior, and cannot establish original HTTP statuses. No prompt or threshold changed.
@@ -64,6 +76,32 @@ The original test report used freeze `fc48490` and implementation `56fe290`. Rep
 The owner approved the [citation support review](../eval/results/citation_review_sheet.md). Of 15 sampled answerable answers, 13 support their stated claims, one has partial support and one abstains unnecessarily. All 24 sampled unanswerable answers abstain appropriately. B / Q-B-16 omits the conditional CAM0 qualification despite support for its stated claims. B / Q-C-02 conflates supply voltage with the recommendation measured at the plug. The review records its AI-assisted provenance. Extractive fallback is excluded from official answer-quality comparisons.
 
 Source reports are `official_dev_replay.json`, `official_test_live.json` and `official_test_recovered_replay.json` under `eval/results/`.
+
+### Generalization and standalone queries
+
+B-offline reached Recall@5 of 100% on five answerable dev follow-ups and 25% on 16 held-out follow-ups. On test, Row A retrieved the labelled evidence for 3 of 16 and B-offline for 4 of 16. The rules were developed on a small dev sample, and lexical entity carryover is fragile when references or attributes change. The gap is consistent with possible dev-set overfitting, although the sample does not establish its cause.
+
+Standalone Recall@5 was 95% for A, B and B-offline on 20 answerable test questions. Eighteen of Row B's standalone questions had no history and bypassed rewriting. The two topic switches, Q-A-14 and Q-B-14, used rewrites and both retained Recall@5 of 1.0. These two cases provide limited evidence about context interference.
+
+### Held-out examples
+
+- **B / Q-B-05 — missing context.** “what about on a 4?” followed a question about connecting an official camera to a Pi 5. The effective query remained “what about on a 4?” after a recorded rewrite fallback. Top results included `compute-module:compute-modules-compute-module-4s:001` and `compute-module:compute-modules-compute-module-4:001`. Recall@5 was 0 and the answer abstained. The original query omits the cable attribute; the labelled passage is `camera-software:install-a-raspberry-pi-camera-step-1-prepare:001`.
+- **B / Q-C-06 — retrieval after a rewrite.** “And for the Pi 5 and Pi 500?” followed a question about the Pi 4B/400 config.txt filter. The rewrite was “Which config.txt model filter covers the Pi 5 and Pi 500?” Top results included `config-txt:conditional-filters-the-serial-number-filter:002`, `config-txt:conditional-filters-the-none-filter:001` and `config-txt:conditional-filters-model-filters:003`. The model-filter result at rank 4 referenced `[pi5]` through the CM5 entry; the labelled `[pi5]` row was in `config-txt:conditional-filters-model-filters:001`. Recall@5 was 0 and the answer abstained. Similar filter terminology ranked above the exact model row.
+- **B-offline / Q-B-18 — evidence utilization.** “does changing the filename extension in rpicam-still change the image format?” was searched unchanged. `camera-software:rpicam-apps-rpicam-still-encoders:001` ranked fourth and explicitly says `encoding` sets the format while the output filename does not. Recall@5 was 1.0, yet the generator abstained. The recording does not establish the model's internal reasoning.
+
+Q-C-05 asked which config.txt model filter covers the Pi 4B and Pi 400. All rows ranked `config-txt:conditional-filters-the-serial-number-filter:002` first (score 0.794), missed the labelled model-filter row and abstained. For Q-C-06, A and B-offline instead retrieved `config-txt:boot-options-arm-64bit:002` first and answered “The Raspberry Pi 5 and Raspberry Pi 500 only support the 64-bit kernel [1].” The citation was structurally valid but addressed a different attribute. B abstained after the rewrite and section-level retrieval miss above.
+
+### Bracket parsing limitation
+
+The citation parser treats every square-bracket group as a reference. A focused check with “Use [pi4] [1]”, “[all]” and “[cm4]” flags a malformed citation; the answer path then abstains even with a valid [1]. A numeric code index such as `pin[1]` can also be mistaken for a citation. A rewrite beginning with `[pi4]` is rejected by the leading-bracket guard.
+
+The official dev and recovered test reports contain no citation-validation failures. Inspection of the 26 dev and 51 test answer records found only numeric citation markers, with no adjacent code indices; the 5 dev and 14 test rewrite records contained no leading bracket filters. The collision is reproducible on synthetic text, with no observed effect on these official outputs. A targeted future correction would preserve literal code spans and config.txt filters, recognize citation markers in context, and distinguish JSON arrays from filter-prefixed rewrites. Unknown or malformed references must still fail closed.
+
+### Recorded rewrite fallbacks
+
+The [live report](../eval/results/official_test_live.json) contains five Row B answerable follow-ups with Recall@5 of 0. Four overlap the [recovery manifest](../eval/results/official_test_rewrite_recovery.json): Q-B-05, Q-B-06, Q-B-08 and Q-B-09. The remaining miss, Q-C-06, used a recorded rewrite. These are retrieval misses, not necessarily incorrect answers. The retrospective records do not establish the original exception details or what an unavailable rewrite would have retrieved.
+
+Among the 12 answerable follow-ups with a recorded successful rewrite, 11 had Recall@5 of 1.0 (91.7%). This conditioned diagnostic excludes the four fallbacks. The official follow-up result remains 11/16 (68.75%).
 
 ## Dev failure analysis
 
@@ -98,8 +136,6 @@ Question: What about the Pi 4 Model B?
 Top retrieved chunk: `raspberry-pi:power-supply:001`.
 
 Earlier output answered a different attribute. The current response discusses the Pi 4 power supply. The answer includes connector and supply details. The recommendation table measures voltage at the plug, which should remain distinct from the supply specification.
-
-For B-offline / Q-B-18, the encoding passage was retrieved at rank 4 with Recall@5 of 1.0. It states that the encoding option determines the format, independent of the filename. The answer abstained despite the available evidence, an evidence-utilization failure.
 
 The three recorded real-session examples are in `eval/results/demo_replay.json` with rewritten queries and citations. They use generated history. The camera transcript and verbatim cited passages are in [BEST_INTERACTION.md](BEST_INTERACTION.md).
 
@@ -196,7 +232,7 @@ The frozen comparison supports using conversational rewriting for this corpus, e
 | Documentation | README, evaluation guide, decisions, agent workflow, handoff, attribution and steering excerpt are present. |
 | Release | Submission tagged `v1.0-submission`; source credits and license terms are recorded in [attribution](../data/ATTRIBUTION.md). |
 
-The brief suggests 25–40 commits. Early planning history was consolidated with human approval. The Git history records the resulting sequence of implementation and evaluation milestones.
+The internal workflow targeted 25–40 commits. Early planning history was consolidated with human approval; the Git history records the implementation and evaluation milestones.
 
 ## Dev evidence excerpts
 

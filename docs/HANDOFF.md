@@ -288,3 +288,17 @@
 - Files touched: docs/PROJECT_BRIEF.md, README.md, docs/FINAL_REPORT.md, docs/EVAL.md, AGENT_WORKFLOW.md, docs/BEST_INTERACTION.md, docs/HANDOFF.md.
 - Verification: Documentation links, recorded metrics and diff integrity checked; no evaluation or implementation changes.
 - Next: Owner review of the editorial diff.
+
+### [27] 2026-12-19 | Agent: codex | Tool: Codex | Commit: uncommitted
+- Goal: Incorporate the submission-readiness review.
+- Done: Documented the public demo, clarified evaluation and tool provenance, and analyzed held-out failures and rewrite-fallback overlap from preserved reports.
+- Files touched: README.md, docs/FINAL_REPORT.md, AGENT_WORKFLOW.md, docs/BEST_INTERACTION.md, docs/EVAL.md, docs/DECISIONS.md, docs/HANDOFF.md.
+- Verification: Compared recorded metrics and recovery IDs; no evaluations or live calls were run.
+- Next: Owner review of the documentation changes.
+
+### [28] 2026-12-19 | Agent: codex | Tool: Codex | Commit: uncommitted
+- Goal: Reconcile independent audit findings with the frozen evidence.
+- Done: Added paired comparisons, abstention and latency attribution, held-out examples, bracket-parser findings and artifact navigation.
+- Status: The owner-approved citation review supersedes the pending status in entry [25]. Attribution and release approval were recorded before the original submission tag.
+- Verification: Read existing reports and caches and performed focused offline parser and bootstrap checks. No model calls, evaluation reruns or implementation changes.
+- Next: Owner review of the documentation diff.

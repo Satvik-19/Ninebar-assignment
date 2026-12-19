@@ -2,6 +2,8 @@
 
 A local-first documentation assistant and reproducible evaluation of conversational query rewriting. Makers and support engineers often ask follow-ups such as “What about the Pi 4 Model B?” A dense search on that sentence alone loses the requested attribute. This project compares the original query with a standalone rewrite while keeping the corpus, index, retrieval settings and answer generator fixed.
 
+**[Live Demo](https://ninebar-rag.vercel.app/)** · Public, keyless demonstration
+
 The system includes 10 frozen documentation pages, 638 indexed chunks, a browser and CLI, source citations, keyless replay and a separate deterministic rewriting path.
 
 ## Results at a glance
@@ -41,11 +43,12 @@ Expand **How this was answered** for the effective query, source IDs, provenance
 
 ## Recommended reviewer walkthrough
 
-1. Start Compose and open the chat page.
-2. Run the Camera example. The questions are “which sensor do the newer Camera Module 2 boards use?” and “what sensor did the older ones use before the change?”
-3. Inspect the standalone rewrite and open the sensor-change citation.
-4. Compare Rows A and B in the [report](docs/FINAL_REPORT.md). Try a new session with extractive mode and a question outside the corpus to observe abstention.
-5. Run the dev gate and the official replay commands below.
+1. Open the [Live Demo](https://ninebar-rag.vercel.app/) and select a recorded conversation about power, camera sensors or CM5 memory and storage. Each runs two turns with recorded Gemini answers.
+2. Inspect the follow-up rewrite under **How this was answered**. Open a citation to view the exact source passage and heading.
+3. Start a new session and type a question. Manual questions default to conservative keyless extractive answers, which may be partial or abstain. The public deployment has no Gemini key.
+4. Compare Rows A and B in the [report](docs/FINAL_REPORT.md). Use the local Docker workflow and replay commands for the reproducible evaluation.
+
+The public demo runs on Vercel's Container runtime. Its recorded conversations demonstrate the Gemini path; arbitrary questions use the local retrieval and extractive path. Docker provides the same application and frozen recordings for independent replay.
 
 ## Architecture
 
@@ -142,7 +145,7 @@ The initial ingestion downloads embedding weights if absent. Keep `REPLAY=1` for
 ## API and CLI
 
 - `GET /health` returns `{"status":"ok"}`.
-- `POST /chat` accepts `session_id`, `message`, `mode` (baseline, rewrite, offline), `answer_mode` (extractive, replay, live), and `recording` (default or demo). Live requires explicit local configuration and a valid freeze.
+- `POST /chat` accepts `session_id`, `message`, `mode` (baseline, rewrite, offline), `answer_mode` (extractive, replay, live), and `recording` (default or demo). Compose and the public demo support recorded replay and keyless extraction. Local live mode requires `REPLAY=0`, a local `GEMINI_API_KEY`, the frozen model configuration and a Git checkout that passes the committed freeze guard. Live calls can write to the demo cache directories; use a separate local checkout.
 - `GET /sources/{chunk_id}` returns the frozen source text and metadata.
 
 ```json
@@ -162,6 +165,8 @@ A follow-up response excerpt from the recorded camera demo is
 ```
 
 Responses include `answer`, `citations`, `outcome`, `abstained`, `rewritten_query`, `rewrite_source`, `retrieved_chunk_ids` and `latency_ms`. Sessions are isolated by ID. Replay misses return HTTP 409; invalid inputs return 400. For terminal chat run `python -m app.cli`; use `quit` to exit.
+
+For an abstention example, the recorded dev Row B response to “how many hours does the default DHCP lease last on a Pi?” is `{"outcome":"abstain","answer":"I cannot answer from the available evidence.","source":"gemini_replay","citations":[],"abstained":true}`. This is an excerpt from [official dev replay](eval/results/official_dev_replay.json), Q-A-21.
 
 ## Evaluation and reproducibility
 
@@ -207,7 +212,14 @@ Track p95 stage latency, model cost, failures, re-asks, reformulations, feedback
 
 ## Limitations
 
-The small Raspberry Pi dataset limits generalization. Rule-based rewriting can miss references, and the LLM can alter intent. Conservative abstention can omit answerable material. Replay covers recorded inputs only. Citation membership cannot establish claim support. The local service has no public deployment controls.
+The small Raspberry Pi dataset limits generalization. Rule-based rewriting can miss references, and the LLM can alter intent. Conservative abstention can omit answerable material. Replay covers recorded inputs only. Citation membership cannot establish claim support.
+
+## Assumptions
+
+- The ten frozen Raspberry Pi documentation pages and their approved boundaries define the evidence available to the assistant.
+- Results concern this technical domain and small question set; they do not establish performance on other documentation.
+- Evaluation supplies up to four preceding gold question/short-answer pairs to rewriting. The application uses actual session turns.
+- Gemini answers and rewrites in the public examples are recorded. Arbitrary questions rely on keyless extraction and may abstain.
 
 ## Documentation
 
