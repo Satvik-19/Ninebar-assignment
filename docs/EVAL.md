@@ -330,3 +330,8 @@ RPU | Pull-up resistor | - | 37 | 55 | 86 | kΩ
 Symbol | Parameter | Conditions | Min | Typical | Max | Unit
 RPD | Pulldown resistor | - | 35 | 55 | 98 | kΩ
 ```
+# Post-execution freeze amendment proposed (2026-12-19)
+
+The original implementation `56fe290` and freeze `fc48490` remain intact. After the held-out live recording, replay revealed that rewrite fallback events were not recorded. The proposed amendment records future official rewrite failures separately from Gemini responses and adds explicit, validated retrospective recovery for the existing recording. It changes no model, prompt, retrieval, thresholds, data or metrics. This amendment is uncommitted and requires human review; the original live-recording freeze guard continues to reject the changed implementation. It is not authorization for another live evaluation.
+
+The recovery manifest is generated from the preserved live report and canonical rewrite identities. Its four entries represent observed original-query fallbacks with no response record; they do not establish the original exception, HTTP status, or whether the underlying OS error arose in transport or cache persistence. Cached malformed responses remain ordinary response records. Recovery replay requires explicit `--rewrite-recovery` and verifies the manifest against the original report, freeze hash and available rewrite records. New live failures are stored as typed events in a separate directory; an event recording failure aborts evaluation. Genuine replay misses still fail. Recovery replay is labeled retrospective rather than a new live recording.

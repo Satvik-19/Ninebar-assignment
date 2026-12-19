@@ -1,0 +1,35 @@
+{
+  "events": [
+    {
+      "key": "aa8bf06dadd801bb117feeafe93a894d8a2e8495994d0ee47d9f4db0f6a5c064",
+      "kind": "rewrite_unavailable",
+      "original_failure_detail": null,
+      "provenance": "retrospective_from_live_report",
+      "question_id": "Q-B-05"
+    },
+    {
+      "key": "873d31d201a439e7c6042699f5b5d280413712c46f5b7d4511842184db6cd28f",
+      "kind": "rewrite_unavailable",
+      "original_failure_detail": null,
+      "provenance": "retrospective_from_live_report",
+      "question_id": "Q-B-06"
+    },
+    {
+      "key": "55e167109122bddd4e14d75276228ac5afb006178015cc7a61d5cf562b855754",
+      "kind": "rewrite_unavailable",
+      "original_failure_detail": null,
+      "provenance": "retrospective_from_live_report",
+      "question_id": "Q-B-08"
+    },
+    {
+      "key": "c3e760b0188af7a3977e2130e494fe90b71c9478462fe887cefd100cf6717a7e",
+      "kind": "rewrite_unavailable",
+      "original_failure_detail": null,
+      "provenance": "retrospective_from_live_report",
+      "question_id": "Q-B-09"
+    }
+  ],
+  "freeze_sha256": "36c5e8c1eb50b6c01dc642f30bb12fe10d022f9d45932bc653f936338fbba1c4",
+  "live_report_sha256": "f7d31208c3d8fed2a62362d42819f927e5a196049f564335664835ca5278443f",
+  "schema": "rewrite-recovery-v1"
+}

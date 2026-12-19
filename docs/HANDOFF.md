@@ -227,3 +227,13 @@
 - Next (max 3, ordered): 1. Human runs authorized recording commands. 2. Human completes seeded citation-support review. 3. Rebuild release image after recordings and finish release review.
 - Gotchas: Docker host-published HTTP was verified; the image requires rebuilding after final commits and recordings. Prior Row A held-out aggregate already exists in 2b57966.
 - Needs human input: Run recording and replay, review citations and attribution, and approve the final release.
+### [21] 2026-12-19 16:58 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Recover reproducible official held-out replay without live calls or held-out tuning.
+- Done: Confirmed four original-query fallbacks lack canonical response records; generated a separately labelled manifest from the preserved live report, added typed future failure recording and sanitized official answer-fallback diagnostics.
+- Files touched: eval/rewrite_recovery.py, eval/official.py, eval/integrated_dev.py, tests/test_rewrite_recovery.py, eval/results/official_test_rewrite_recovery.json, eval/results/official_test_recovered_replay.json, docs/EVAL.md, this entry.
+- Tests/eval status: Keyless, network-blocked test replay matched all three recorded rows for queries, retrieved IDs/order, answer text, citations, outcomes and quality metrics; timings and execution sources differ. Snapshot and dev regression checks passed.
+- Broken / in progress: Original exception details were not captured. The post-execution amendment is uncommitted and the original freeze guard still blocks new official live recordings until an explicit reviewed freeze amendment is established.
+- Decisions (D-NNN): Original freeze and report remain unchanged; no tuning or threshold changes.
+- Next (max 3, ordered): 1. Human reviews the retrospective recovery and proposed amendment. 2. Establish a reviewed committed amendment before any further official live recording. 3. Complete the human citation-support review.
+- Gotchas: Missing response records establish replay fallback behavior in conjunction with the preserved live report, not the original HTTP status or precise failure cause. Existing official recordings remain untracked and must be preserved deliberately.
+- Needs human input: Review this recovery, freeze amendment and recording retention.

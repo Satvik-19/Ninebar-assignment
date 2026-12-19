@@ -37,7 +37,12 @@ def evaluate(questions,retriever,rewrite_cache,answer_cache,model,modes=('A','B'
             # Prior questions are context; prior gold answers and current labels are never passed to generation.
             response=answer_question(q['question'],chunks,answer_cache,model,history=[{'q':h['q']} for h in history],prompt_version=prompt_version,threshold=threshold,
                                      extraction_query=query if mode=='B-offline' and rewrite.source=='rule_resolved' else None)
-            if require_recorded and response['source']=='extractive':raise RuntimeError('Official evaluation cannot substitute extractive answers')
+            if require_recorded and response['source']=='extractive':
+                reason=response.get('fallback_reason')
+                detail=response.get('failure_detail')
+                safe_reason=reason if reason in ('offline_mode','llm_unavailable','malformed_model_output') else 'unknown'
+                safe_detail=detail if isinstance(detail,str) and (detail in ('timeout_or_network','invalid_or_empty_response','request_failed') or detail in ('http_429','http_500','http_502','http_503','http_504')) else 'unavailable'
+                raise RuntimeError('Official evaluation cannot substitute extractive answers: '+safe_reason+' ('+safe_detail+')')
             latency['generate']=(perf_counter()-t)*1000;latency['total']=(perf_counter()-begin)*1000
             if response.get('fallback_reason')=='llm_unavailable':raise ConnectionError('Live answer unavailable ('+str(response.get('failure_detail') or 'unknown')+'); prior recordings retained')
             if q['answerable']:

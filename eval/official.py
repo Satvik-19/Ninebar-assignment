@@ -12,6 +12,7 @@ from app.generation.abstention import DEFAULT_RETRIEVAL_THRESHOLD
 from app.generation.cache import LLMCache
 from app.generation.config import load_settings
 from eval.integrated_dev import evaluate
+from eval.rewrite_recovery import RewriteEventCache, derive_recovery
 from eval.metrics import bootstrap_ci
 from eval.run_eval import percentile
 from eval.validate_gold import load_gold
@@ -67,10 +68,30 @@ def check_freeze():
         freeze_commit=subprocess.check_output(['git','log','-1','--format=%H','--',str(path)],text=True).strip()
         if freeze_commit==match.group(1):raise RuntimeError('Freeze must be committed after implementation')
         frozen=['app','data/raw','data/parsed','data/manifest.json','eval/gold','eval/metrics.py',
-                'eval/integrated_dev.py','eval/official.py','eval/dev_gate.py','eval/run_eval.py',
+                'eval/integrated_dev.py','eval/official.py','eval/rewrite_recovery.py','eval/dev_gate.py','eval/run_eval.py',
                 'eval/record_demos.py','eval/review_sheet.py','eval/freeze_manifest.py','eval/validate_gold.py',
                 'Makefile','requirements.txt']
-        if subprocess.run(['git','diff','--quiet',match.group(1),'HEAD','--',*frozen],capture_output=True).returncode:
+        baseline=match.group(1)
+        amendment=Path('eval/results/FREEZE_AMENDMENT.md')
+        if amendment.is_file():
+            content=amendment.read_text(encoding='utf8')
+            original=re.search(r'^Original freeze: ([0-9a-f]{40})$',content,re.MULTILINE)
+            repair=re.search(r'^Repair commit: ([0-9a-f]{40})$',content,re.MULTILINE)
+            if not original or not repair or original.group(1)!=freeze_commit:
+                raise RuntimeError('Invalid freeze amendment identity')
+            subprocess.run(['git','merge-base','--is-ancestor',baseline,freeze_commit],check=True,capture_output=True)
+            subprocess.run(['git','merge-base','--is-ancestor',freeze_commit,repair.group(1)],check=True,capture_output=True)
+            subprocess.run(['git','merge-base','--is-ancestor',repair.group(1),'HEAD'],check=True,capture_output=True)
+            amendment_commit=subprocess.check_output(['git','log','-1','--format=%H','--',str(amendment)],text=True).strip()
+            if not amendment_commit or amendment_commit==repair.group(1):raise RuntimeError('Amendment must be committed after repair')
+            subprocess.run(['git','merge-base','--is-ancestor',repair.group(1),amendment_commit],check=True,capture_output=True)
+            allowed={'eval/official.py','eval/integrated_dev.py','eval/rewrite_recovery.py'}
+            changed=set(subprocess.check_output(['git','diff','--name-only',freeze_commit,repair.group(1),'--',*frozen],text=True).splitlines())
+            if changed-allowed:raise RuntimeError('Amendment includes unauthorized frozen changes')
+            if subprocess.run(['git','status','--porcelain','--',str(amendment)],capture_output=True,text=True).stdout.strip():
+                raise RuntimeError('Freeze amendment has uncommitted changes')
+            baseline=repair.group(1)
+        if subprocess.run(['git','diff','--quiet',baseline,'HEAD','--',*frozen],capture_output=True).returncode:
             raise RuntimeError('Frozen implementation or data differs from the implementation commit')
         if subprocess.check_output(['git','status','--porcelain','--',*frozen],text=True).strip():
             raise RuntimeError('Frozen implementation or data has uncommitted changes')
@@ -85,7 +106,10 @@ def main():
     p.add_argument('--split',choices=('dev','test'),required=True)
     p.add_argument('--rows',nargs='+',choices=('A','B','B-offline'),default=['A','B','B-offline'])
     p.add_argument('--live',action='store_true');p.add_argument('--output',required=True)
+    p.add_argument('--rewrite-recovery',help='Explicit retrospective recovery manifest (test replay only)')
     args=p.parse_args();path=Path(args.output)
+    if args.rewrite_recovery and (args.live or args.split!='test'):
+        p.error('Retrospective recovery is permitted only for test replay')
     if path.exists():p.error('Output already exists; choose a new file')
     if args.live:check_freeze()
     elif args.split=='test':
@@ -98,7 +122,12 @@ def main():
     if settings['model']!='gemini-3.5-flash-lite':raise ValueError('Configured model differs from the frozen model')
     rewrite_dir='cache/rewrite_dev_v2' if args.split=='dev' else 'cache/official_test_rewrites'
     answer_dir='cache/answer_grounding_v3_dev' if args.split=='dev' else 'cache/official_test_answers'
-    rewrites=LLMCache(rewrite_dir,replay=not args.live,transport=transport)
+    recovery=None
+    if args.rewrite_recovery:
+        recovery=json.loads(Path(args.rewrite_recovery).read_text(encoding='utf8'))
+        if recovery != derive_recovery('eval/results/official_test_live.json',rewrite_dir):
+            raise ValueError('Recovery manifest does not match its live report and response records')
+    rewrites=RewriteEventCache(LLMCache(rewrite_dir,replay=not args.live,transport=transport),rewrite_dir+'_failures',recovery)
     answers=LLMCache(answer_dir,replay=not args.live,transport=transport)
     questions=[q for q in load_gold('eval/gold') if q['split']==args.split]
     retriever=open_local_baseline(Path.cwd())
@@ -123,6 +152,9 @@ def main():
              'freeze_commit':freeze_commit,'freeze_sha256':hashlib.sha256(freeze_path.read_bytes()).hexdigest() if freeze_path.exists() else None,
              'bootstrap':{'method':'question-level percentile','samples':SAMPLES,'seed':SEED,'confidence':.95},
              'recording_mode':'live' if args.live else 'replay','rows':result}
+    if recovery is not None:
+        payload['rewrite_recovery']={'kind':'retrospective_from_live_report','live_report_sha256':recovery['live_report_sha256'],
+                                     'amendment':'uncommitted; pending human review'}
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print('Completed',args.split,'rows',', '.join(args.rows),'with common V3 generator')
 
