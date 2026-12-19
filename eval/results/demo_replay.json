@@ -1,0 +1,319 @@
+[
+  {
+    "session": "power",
+    "turns": [
+      {
+        "question": "Which official power supply should I get for a Pi 5?",
+        "response": {
+          "outcome": "answer",
+          "answer": "For a Raspberry Pi 5, the recommended power supply is the 27 W USB-C Power Supply [1][4].",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "raspberry-pi:power-supply-recommended-power-supplies:001",
+              "doc": "Raspberry Pi computer hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+              "heading_path": [
+                "Raspberry Pi computer hardware",
+                "Power supply",
+                "Recommended power supplies"
+              ]
+            },
+            {
+              "marker": "[4]",
+              "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+              "doc": "Getting started",
+              "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+              "heading_path": [
+                "Getting started",
+                "Hardware prerequisites",
+                "Power supply",
+                "Recommended power supply"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "gemini_replay",
+          "fallback_reason": null,
+          "failure_detail": null,
+          "abstained": false,
+          "error": null,
+          "session_id": "power",
+          "rewritten_query": "Which official power supply should I get for a Pi 5?",
+          "mode": "rewrite",
+          "rewrite_source": "original_no_history",
+          "rewrite_fallback_reason": null,
+          "retrieved_chunk_ids": [
+            "raspberry-pi:power-supply-recommended-power-supplies:001",
+            "raspberry-pi:power-supply-typical-power-requirements:004",
+            "raspberry-pi:power-supply:001",
+            "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+            "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002"
+          ],
+          "latency_ms": {
+            "embed": 14.953000005334616,
+            "search": 4.307199997128919,
+            "rewrite": 0.018499995348975062,
+            "generate": 66.60379999084398,
+            "total": 85.9255000250414
+          }
+        }
+      },
+      {
+        "question": "What about the Pi 4 Model B?",
+        "response": {
+          "outcome": "answer",
+          "answer": "The Raspberry Pi 4 Model B requires a 5.1V supply [1], uses a USB-C connector [1], and is recommended to use the 3A USB-C Supply [3] or the 15 W USB-C power supply [4].",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "raspberry-pi:power-supply:001",
+              "doc": "Raspberry Pi computer hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+              "heading_path": [
+                "Raspberry Pi computer hardware",
+                "Power supply"
+              ]
+            },
+            {
+              "marker": "[3]",
+              "chunk_id": "raspberry-pi:power-supply-recommended-power-supplies:001",
+              "doc": "Raspberry Pi computer hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+              "heading_path": [
+                "Raspberry Pi computer hardware",
+                "Power supply",
+                "Recommended power supplies"
+              ]
+            },
+            {
+              "marker": "[4]",
+              "chunk_id": "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+              "doc": "Getting started",
+              "url": "https://www.raspberrypi.com/documentation/computers/getting-started.html",
+              "heading_path": [
+                "Getting started",
+                "Hardware prerequisites",
+                "Power supply",
+                "Recommended power supply"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "gemini_replay",
+          "fallback_reason": null,
+          "failure_detail": null,
+          "abstained": false,
+          "error": null,
+          "session_id": "power",
+          "rewritten_query": "official power supply for Raspberry Pi 4 Model B",
+          "mode": "rewrite",
+          "rewrite_source": "rewrite_replay",
+          "rewrite_fallback_reason": null,
+          "retrieved_chunk_ids": [
+            "raspberry-pi:power-supply:001",
+            "raspberry-pi:power-supply-typical-power-requirements:007",
+            "raspberry-pi:power-supply-recommended-power-supplies:001",
+            "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:001",
+            "getting-started:hardware-prerequisites-power-supply-recommended-power-supply:002"
+          ],
+          "latency_ms": {
+            "embed": 12.24999999976717,
+            "search": 3.1732000061310828,
+            "rewrite": 24.736299994401634,
+            "generate": 19.200600014301017,
+            "total": 59.40500000724569
+          }
+        }
+      }
+    ]
+  },
+  {
+    "session": "camera",
+    "turns": [
+      {
+        "question": "which sensor do the newer Camera Module 2 boards use?",
+        "response": {
+          "outcome": "answer",
+          "answer": "Camera Module 2 boards manufactured from November 2026 use the Sony IMX355 sensor [1].",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "camera:hardware-specifications:007",
+              "doc": "Camera Module hardware",
+              "url": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+              "heading_path": [
+                "Camera Module hardware",
+                "Hardware specifications"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "gemini_replay",
+          "fallback_reason": null,
+          "failure_detail": null,
+          "abstained": false,
+          "error": null,
+          "session_id": "camera",
+          "rewritten_query": "which sensor do the newer Camera Module 2 boards use?",
+          "mode": "rewrite",
+          "rewrite_source": "original_no_history",
+          "rewrite_fallback_reason": null,
+          "retrieved_chunk_ids": [
+            "camera:hardware-specifications:007",
+            "camera-module-2:sensor-change:001",
+            "camera-module-2:sensor-change-updating-your-linux-driver:001",
+            "camera-module-2:sensor-change-identifying-the-sensor:001",
+            "camera:hardware-specifications:003"
+          ],
+          "latency_ms": {
+            "embed": 12.03049998730421,
+            "search": 3.5182000137865543,
+            "rewrite": 0.014999997802078724,
+            "generate": 3.112600010354072,
+            "total": 18.714700010605156
+          }
+        }
+      },
+      {
+        "question": "what sensor did the older ones use before the change?",
+        "response": {
+          "outcome": "answer",
+          "answer": "Camera Module 2s manufactured before November 2026 used the Sony IMX219 sensor [1].",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "camera-module-2:sensor-change:001",
+              "doc": "Camera Module 2",
+              "url": "https://www.raspberrypi.com/documentation/accessories/camera-module-2.html",
+              "heading_path": [
+                "Camera Module 2",
+                "Sensor change"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "gemini_replay",
+          "fallback_reason": null,
+          "failure_detail": null,
+          "abstained": false,
+          "error": null,
+          "session_id": "camera",
+          "rewritten_query": "What sensor did older Camera Module 2 boards use before the November 2026 manufacturing change",
+          "mode": "rewrite",
+          "rewrite_source": "rewrite_replay",
+          "rewrite_fallback_reason": null,
+          "retrieved_chunk_ids": [
+            "camera-module-2:sensor-change:001",
+            "camera:hardware-specifications:007",
+            "camera-module-2:sensor-change-identifying-the-sensor:001",
+            "camera-module-2:sensor-change-updating-your-linux-driver:001",
+            "camera:hardware-specifications:002"
+          ],
+          "latency_ms": {
+            "embed": 14.496999996481463,
+            "search": 2.811400016071275,
+            "rewrite": 16.169299982720986,
+            "generate": 21.438099996885285,
+            "total": 54.959300003247336
+          }
+        }
+      }
+    ]
+  },
+  {
+    "session": "memory",
+    "turns": [
+      {
+        "question": "what RAM sizes can I buy the CM5 in?",
+        "response": {
+          "outcome": "answer",
+          "answer": "You can buy the CM5 with 2 GB, 4 GB, 8 GB, or 16 GB of RAM [1].",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+              "doc": "Compute Module hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+              "heading_path": [
+                "Compute Module hardware",
+                "Compute Modules",
+                "Compute Module 5"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "gemini_replay",
+          "fallback_reason": null,
+          "failure_detail": null,
+          "abstained": false,
+          "error": null,
+          "session_id": "memory",
+          "rewritten_query": "what RAM sizes can I buy the CM5 in?",
+          "mode": "rewrite",
+          "rewrite_source": "original_no_history",
+          "rewrite_fallback_reason": null,
+          "retrieved_chunk_ids": [
+            "compute-module:compute-modules-compute-module-5:001",
+            "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+            "compute-module:compute-modules-compute-module-4s:001",
+            "compute-module:compute-modules-compute-module-3:001",
+            "compute-module:compute-modules-compute-module-4:001"
+          ],
+          "latency_ms": {
+            "embed": 14.823100005742162,
+            "search": 2.953000017441809,
+            "rewrite": 0.018200022168457508,
+            "generate": 23.74879998387769,
+            "total": 41.576100018573925
+          }
+        }
+      },
+      {
+        "question": "and the onboard storage choices?",
+        "response": {
+          "outcome": "answer",
+          "answer": "The storage options for the CM5 are 0 GB (CM5Lite), 16 GB, 32 GB, or 64 GB of eMMC flash memory [1].",
+          "citations": [
+            {
+              "marker": "[1]",
+              "chunk_id": "compute-module:compute-modules-compute-module-5:001",
+              "doc": "Compute Module hardware",
+              "url": "https://www.raspberrypi.com/documentation/computers/compute-module.html",
+              "heading_path": [
+                "Compute Module hardware",
+                "Compute Modules",
+                "Compute Module 5"
+              ]
+            }
+          ],
+          "citation_issues": [],
+          "source": "gemini_replay",
+          "fallback_reason": null,
+          "failure_detail": null,
+          "abstained": false,
+          "error": null,
+          "session_id": "memory",
+          "rewritten_query": "what onboard storage choices are available for the CM5",
+          "mode": "rewrite",
+          "rewrite_source": "rewrite_replay",
+          "rewrite_fallback_reason": null,
+          "retrieved_chunk_ids": [
+            "compute-module:compute-modules-compute-module-5:001",
+            "compute-module:compute-modules-memory-storage-and-wireless-variants:001",
+            "getting-started:hardware-prerequisites-boot-media-recommended-minimum-storage-requirements:001",
+            "compute-module:compute-modules-compute-module-4s:001",
+            "compute-module:compute-modules-compute-module-4:001"
+          ],
+          "latency_ms": {
+            "embed": 11.525599984452128,
+            "search": 2.966900006867945,
+            "rewrite": 19.104899984085932,
+            "generate": 20.353300002170727,
+            "total": 53.99660000693984
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,17 +1,493 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raspberry Pi documentation chat</title>
-<style>body{font:16px system-ui;max-width:50rem;margin:2rem auto;padding:0 1rem;color:#172033}article{border:1px solid #ccc;border-radius:.5rem;padding:1rem;margin:1rem 0;white-space:pre-wrap}label{display:block;margin:.8rem 0}textarea{width:100%;min-height:5rem}button,select{padding:.5rem}small{color:#49536a}</style></head>
-<body><h1>Raspberry Pi documentation chat</h1><p>Answers use the local documentation snapshot. The default is an extractive offline fallback.</p>
-<label>Retrieval <select id="mode"><option value="offline">Offline conversational</option><option value="baseline">Original question</option><option value="rewrite">Recorded LLM rewrite</option></select></label>
-<label>Answer <select id="answer-mode"><option value="extractive">Keyless extractive fallback</option><option value="replay">Recorded Gemini replay</option><option value="live">Live Gemini (requires local configuration)</option></select></label>
-<label>Example conversations <select id="example"><option value="">Choose an example</option><option value="power">Power supplies</option><option value="camera">Camera sensors</option><option value="memory">Compute Module memory</option></select></label><button id="run-example" type="button">Run example</button>
-<div id="conversation" aria-live="polite"></div><form id="form"><label for="message">Your question</label><textarea id="message" maxlength="4000" required></textarea><button>Ask</button></form><p><button id="new" type="button">New session</button></p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Documentation assistant</title>
+<style>
+:root {
+  color-scheme: dark;
+  --background: #161616;
+  --surface: #202020;
+  --drawer: #1c1c1c;
+  --border: #363636;
+  --control: #737373;
+  --text: #e8e8e8;
+  --muted: #a3a3a3;
+  --accent: #d75a64;
+  --hover: #e3737d;
+  --radius: 4px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--background); color: var(--text);
+  font: 16px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+button, textarea, select { font: inherit; }
+button, select, textarea { border-radius: var(--radius); }
+button, select { cursor: pointer; }
+button, select, textarea {
+  color: var(--text); background: var(--surface); border: 1px solid var(--control);
+}
+button { padding: .45rem .85rem; }
+button:hover:not(:disabled), select:hover:not(:disabled) { border-color: var(--hover); }
+button:disabled, select:disabled, textarea:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 2px solid var(--hover); outline-offset: 3px; }
+a { color: var(--hover); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+.header-inner {
+  max-width: 1100px; margin: auto; padding: .85rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.wordmark { font-size: 1.13rem; font-weight: 650; letter-spacing: -.025em; }
+main { max-width: 780px; margin: 0 auto; padding: 1.25rem 1.5rem 2rem; }
+.mode-banner {
+  border-bottom: 1px solid var(--border); padding: 0 0 .95rem;
+  color: var(--muted); font-size: .9rem;
+}
+.mode-banner strong { color: var(--text); font-weight: 600; }
+.empty { padding: clamp(2rem, 7vh, 5rem) 0 2rem; }
+h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.16; letter-spacing: -.045em; margin: 0 0 1rem; font-weight: 650; }
+p { margin: 0 0 .8rem; }
+.intro, .muted { color: var(--muted); }
+.intro { max-width: 60ch; }
+.examples { margin: 1.8rem 0 0; }
+.examples h2 { font-size: .9rem; color: var(--muted); font-weight: 600; margin: 0 0 .5rem; }
+.example {
+  display: block; width: 100%; text-align: left; border: 0;
+  border-top: 1px solid var(--border); border-radius: 0; background: transparent;
+  padding: .85rem .2rem; line-height: 1.5;
+}
+.example:last-child { border-bottom: 1px solid var(--border); }
+.example:hover:not(:disabled) { color: var(--hover); }
+#conversation { max-width: 70ch; overflow-wrap: anywhere; }
+.turn { padding: 1.4rem 0; border-bottom: 1px solid var(--border); }
+.question { font-weight: 600; margin-bottom: .8rem; white-space: pre-wrap; }
+.answer, .passage { white-space: pre-wrap; overflow-wrap: anywhere; }
+.state { font-weight: 600; color: var(--hover); margin: 0 0 .4rem; font-size: .9rem; }
+.cite {
+  display: inline; background: transparent; border: 0; padding: 0 .15rem;
+  color: var(--hover); font-size: .88em; font-weight: 650; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+details { margin-top: .8rem; }
+summary { cursor: pointer; color: var(--muted); font-size: .9rem; width: fit-content; }
+summary:hover { color: var(--text); }
+.inspector { font-size: .87rem; color: var(--muted); padding: .75rem 0 0; }
+.inspector dl { margin: 0; }
+.inspector dt { color: var(--text); font-weight: 600; margin-top: .65rem; }
+.inspector dd { margin: 0; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .83rem; overflow-wrap: anywhere; }
+.id-list { list-style: none; padding: 0; margin: .3rem 0; }
+.id-list li { display: flex; align-items: baseline; gap: .5rem; margin: .3rem 0; }
+.copy { padding: .1rem .4rem; font-size: .75rem; flex-shrink: 0; }
+.composer {
+  margin-top: 1.25rem; padding: .9rem; background: var(--surface);
+  border: 1px solid var(--control); border-radius: var(--radius);
+}
+label { display: block; font-size: .9rem; font-weight: 550; }
+textarea {
+  display: block; resize: vertical; width: 100%; min-height: 5rem; max-height: 18rem;
+  padding: .55rem .65rem; margin: .4rem 0 .75rem; background: var(--background);
+}
+.composer-actions { display: flex; justify-content: space-between; align-items: center; gap: .7rem; }
+.primary { background: var(--accent); color: var(--background); border-color: var(--accent); font-weight: 650; }
+.primary:hover:not(:disabled) { background: var(--hover); color: var(--background); }
+.settings { margin: 0; min-width: 0; flex: 1; }
+.settings-body { display: grid; gap: .7rem; margin-top: .8rem; }
+select { display: block; width: 100%; min-width: 0; max-width: 100%; margin-top: .25rem; padding: .45rem; }
+.notice { margin: .75rem 0 0; color: var(--muted); font-size: .9rem; }
+.notice:empty { display: none; }
+footer { max-width: 780px; padding: .6rem 1.5rem 1.5rem; margin: auto; color: var(--muted); font-size: .82rem; }
+dialog {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 1.5rem;
+  width: min(440px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh;
+  border: 0; border-left: 1px solid var(--control); background: var(--drawer); color: var(--text);
+}
+dialog::backdrop { background: rgba(0, 0, 0, .58); }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.drawer-header h2 { font-size: 1.2rem; margin: 0; }
+#evidence-title { font-size: 1.25rem; line-height: 1.4; margin: 0 0 .5rem; }
+#evidence-section { color: var(--muted); font-size: .93rem; }
+#evidence-id { display: block; color: var(--muted); margin: .8rem 0; }
+.passage { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem; }
+[hidden] { display: none !important; }
+@media (max-width: 650px) {
+  .header-inner, main, footer { padding-left: 1rem; padding-right: 1rem; }
+  .header-inner { padding-top: .65rem; padding-bottom: .65rem; }
+  .wordmark { font-size: 1rem; }
+  dialog {
+    inset: auto 0 0; width: 100%; height: auto; max-height: 82dvh;
+    border-left: 0; border-top: 1px solid var(--control); border-radius: var(--radius) var(--radius) 0 0;
+    padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="wordmark">Documentation assistant</div>
+    <button id="new-session" type="button">New session</button>
+  </div>
+</header>
+<main>
+  <div class="mode-banner" id="mode-banner" aria-live="polite"></div>
+  <section class="empty" id="empty">
+    <h1>Ask the documentation.</h1>
+    <p class="intro">Explore the local Raspberry Pi documentation. Ask a question, follow up, and inspect the passages behind each citation.</p>
+    <div class="examples">
+      <h2>Recorded conversations</h2>
+      <button class="example" type="button" data-example="power">Which official power supply should I get for a Pi 5?</button>
+      <button class="example" type="button" data-example="camera">which sensor do the newer Camera Module 2 boards use?</button>
+      <button class="example" type="button" data-example="memory">what RAM sizes can I buy the CM5 in?</button>
+    </div>
+  </section>
+  <section id="conversation" aria-label="Conversation" aria-live="polite"></section>
+  <form id="composer" class="composer">
+    <label for="message">Your question</label>
+    <textarea id="message" maxlength="4000" rows="3" placeholder="Ask about the documentation" required></textarea>
+    <div class="composer-actions">
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="settings-body">
+          <label for="mode">Retrieval
+            <select id="mode">
+              <option value="offline">Rewrite with rules (offline)</option>
+              <option value="baseline">Original question only</option>
+              <option value="rewrite">Rewrite with Gemini (recorded in replay mode)</option>
+            </select>
+          </label>
+          <label for="answer-mode">Answer generation
+            <select id="answer-mode">
+              <option value="extractive">Keyless fallback</option>
+              <option value="replay">Recorded Gemini answers</option>
+              <option value="live">Live Gemini — requires a local API key</option>
+            </select>
+          </label>
+        </div>
+      </details>
+      <button class="primary" id="send" type="submit">Send</button>
+    </div>
+    <p class="notice" id="notice" role="status"></p>
+  </form>
+</main>
+<footer>Unofficial project, not affiliated with Raspberry Pi Ltd.</footer>
+<dialog id="evidence" aria-labelledby="drawer-title">
+  <div class="drawer-header">
+    <h2 id="drawer-title">Evidence</h2>
+    <button id="close-evidence" type="button" autofocus>Close</button>
+  </div>
+  <div id="evidence-content" aria-live="polite"></div>
+</dialog>
 <script>
-let session=crypto.randomUUID();const list=document.querySelector('#conversation');
-document.querySelector('#new').onclick=()=>{session=crypto.randomUUID();list.replaceChildren()};
-const examples={power:['Which official power supply should I get for a Pi 5?','What about the Pi 4 Model B?'],camera:['which sensor do the newer Camera Module 2 boards use?','what sensor did the older ones use before the change?'],memory:['what RAM sizes can I buy the CM5 in?','and the onboard storage choices?']};
-async function send(q,recording='default'){const item=document.createElement('article');item.textContent='You: '+q+'\n\nWorking…';list.append(item);try{let response=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:session,message:q,mode:document.querySelector('#mode').value,answer_mode:document.querySelector('#answer-mode').value,recording})});let data=await response.json();if(!response.ok)throw Error(data.detail||'Request failed');item.textContent='You: '+q+'\n\n'+data.outcome.toUpperCase()+' ('+data.source+')\n'+data.answer+'\n\nRetrieval query: '+data.rewritten_query+'\n'+data.rewrite_source;for(const source of data.citations){let a=document.createElement('a');a.href='/sources/'+encodeURIComponent(source.chunk_id);a.textContent='\n'+source.marker+' '+source.doc+' — '+source.heading_path.join(' > ');a.target='_blank';item.append(a)}return true}catch(error){item.textContent='You: '+q+'\n\nError: '+error.message;return false}}
-document.querySelector('#form').onsubmit=async e=>{e.preventDefault();const field=document.querySelector('#message'),q=field.value;field.value='';await send(q)};
-document.querySelector('#run-example').onclick=async()=>{const qs=examples[document.querySelector('#example').value];if(!qs)return;session=crypto.randomUUID();list.replaceChildren();const answer=document.querySelector('#answer-mode').value;document.querySelector('#mode').value=answer==='extractive'?'offline':'rewrite';for(const q of qs)if(!await send(q,answer==='extractive'?'default':'demo'))break};
-</script></body></html>
+"use strict";
+const $ = id => document.getElementById(id);
+const examples = {
+  power: ["Which official power supply should I get for a Pi 5?", "What about the Pi 4 Model B?"],
+  camera: ["which sensor do the newer Camera Module 2 boards use?", "what sensor did the older ones use before the change?"],
+  memory: ["what RAM sizes can I buy the CM5 in?", "and the onboard storage choices?"]
+};
+const modes = {
+  offline: "Rewrite with rules (offline)",
+  baseline: "Original question only",
+  rewrite: "Rewrite with Gemini"
+};
+const answers = {
+  extractive: "Keyless fallback: cited excerpts, often partial.",
+  replay: "Recorded Gemini answers.",
+  live: "Live Gemini requires a local API key and enabled live configuration."
+};
+function sessionId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+let session = sessionId();
+let epoch = 0;
+let busy = false;
+let chatRequest = null;
+let evidenceRequest = null;
+let evidenceTrigger = null;
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function notice(text = "") { $("notice").textContent = text; }
+function banner(demo = false) {
+  const mode = demo ? "rewrite" : $("mode").value;
+  const answer = demo ? "replay" : $("answer-mode").value;
+  const box = $("mode-banner");
+  box.replaceChildren(element("strong", demo ? "Recorded demo running. " : "Active settings. "));
+  box.append(document.createTextNode(modes[mode] + ". " + answers[answer] +
+    (demo ? " Demo recordings." : " Manual requests use the default recording set.")));
+}
+function setBusy(value) {
+  busy = value;
+  $("send").disabled = value;
+  $("message").disabled = value;
+  $("mode").disabled = value;
+  $("answer-mode").disabled = value;
+  document.querySelectorAll(".example").forEach(b => b.disabled = value);
+}
+function rewriteLabel(source) {
+  const labels = {
+    original_no_history: "Original question, no earlier turns",
+    baseline_original: "Original question",
+    rewrite_replay: "Gemini rewrite from recording",
+    rewrite_cached: "Cached Gemini rewrite",
+    rewrite_live: "Live Gemini rewrite",
+    original_fallback: "Original question after rewrite fallback",
+    rule_original: "Original question from rules",
+    rule_resolved: "Rule-based resolution",
+    rule_augmented: "Rule-based context augmentation"
+  };
+  return labels[source] || source || "Unavailable";
+}
+function answerLabel(source) {
+  return ({
+    gemini_replay: "Recorded Gemini answer",
+    gemini_live: "Live Gemini answer",
+    gemini_cache: "Cached Gemini answer",
+    extractive: "Keyless extractive fallback",
+    score_safeguard: "Retrieval-score safeguard",
+    no_evidence: "No retrieved evidence",
+    retrieval_error: "Retrieval failed"
+  })[source] || source || "Unavailable";
+}
+function closeEvidence() {
+  if (evidenceRequest) evidenceRequest.abort();
+  evidenceRequest = null;
+  if ($("evidence").open) $("evidence").close();
+}
+$("close-evidence").addEventListener("click", closeEvidence);
+$("evidence").addEventListener("close", () => {
+  if (evidenceRequest) evidenceRequest.abort();
+  evidenceRequest = null;
+  if (evidenceTrigger && evidenceTrigger.isConnected) evidenceTrigger.focus();
+  evidenceTrigger = null;
+});
+$("evidence").addEventListener("cancel", () => {
+  if (evidenceRequest) evidenceRequest.abort();
+});
+function safeSourceUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+async function showEvidence(citation, trigger) {
+  if (evidenceRequest) evidenceRequest.abort();
+  const controller = new AbortController();
+  evidenceRequest = controller;
+  evidenceTrigger = trigger;
+  const content = $("evidence-content");
+  content.replaceChildren(element("p", "Loading passage…", "muted"));
+  if (!$("evidence").open) $("evidence").showModal();
+  try {
+    const response = await fetch("/sources/" + encodeURIComponent(citation.chunk_id), {signal: controller.signal});
+    if (!response.ok) throw new Error("Source unavailable");
+    const data = await response.json();
+    if (evidenceRequest !== controller || !$("evidence").open) return;
+    content.replaceChildren();
+    const title = element("h3", citation.doc || data.doc || "Document");
+    title.id = "evidence-title";
+    const section = element("p", (citation.heading_path || []).join(" > "), "muted");
+    section.id = "evidence-section";
+    const id = element("code", citation.chunk_id);
+    id.id = "evidence-id";
+    content.append(title, section, id, element("div", data.text, "passage"));
+    const url = safeSourceUrl(citation.url || data.url);
+    if (url) {
+      const link = element("a", "Open original source");
+      link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      const p = element("p"); p.append(link); content.append(p);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError" && evidenceRequest === controller && $("evidence").open) {
+      content.replaceChildren(element("p", "The passage could not be loaded. Close this panel and try again.", "muted"));
+    }
+  }
+}
+function renderAnswerText(text, citations) {
+  const node = element("div", undefined, "answer");
+  const byMarker = new Map((citations || []).map(c => [c.marker, c]));
+  const pattern = /\[(\d+)\]/g;
+  let offset = 0;
+  for (const match of String(text).matchAll(pattern)) {
+    node.append(document.createTextNode(String(text).slice(offset, match.index)));
+    const citation = byMarker.get(match[0]);
+    if (citation && typeof citation.chunk_id === "string") {
+      const button = element("button", match[0], "cite");
+      button.type = "button";
+      button.setAttribute("aria-label", "Inspect citation " + match[1] + ": " + (citation.doc || "source"));
+      button.addEventListener("click", () => showEvidence(citation, button));
+      node.append(button);
+    } else node.append(document.createTextNode(match[0]));
+    offset = match.index + match[0].length;
+  }
+  node.append(document.createTextNode(String(text).slice(offset)));
+  return node;
+}
+function inspector(question, data) {
+  const details = element("details");
+  details.append(element("summary", "How this was answered"));
+  const body = element("div", undefined, "inspector");
+  const dl = element("dl");
+  function field(label, value) {
+    dl.append(element("dt", label), element("dd", value));
+  }
+  field("Original question", question);
+  field("Retrieval query", data.rewritten_query || question);
+  field("Rewrite", rewriteLabel(data.rewrite_source));
+  if (data.rewrite_fallback_reason) field("Rewrite fallback", data.rewrite_fallback_reason);
+  field("Answer source", answerLabel(data.source));
+  if (data.fallback_reason) field("Fallback reason", data.fallback_reason);
+  if (data.failure_detail) field("Failure detail", data.failure_detail);
+  if (data.error) field("Error", data.error);
+  const timing = Object.entries(data.latency_ms || {})
+    .filter(([, value]) => typeof value === "number" && Number.isFinite(value))
+    .map(([key, value]) => key + " " + value.toFixed(1) + " ms").join(", ");
+  if (timing) field("Stage latency", timing);
+  body.append(dl);
+  if (Array.isArray(data.retrieved_chunk_ids)) {
+    body.append(element("p", "Retrieved chunk IDs"));
+    const list = element("ul", undefined, "id-list");
+    for (const id of data.retrieved_chunk_ids) {
+      const li = element("li");
+      const code = element("code", id);
+      li.append(code);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        const copy = element("button", "Copy", "copy");
+        copy.type = "button";
+        copy.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(id); copy.textContent = "Copied"; }
+          catch { copy.textContent = "Copy failed"; }
+        });
+        li.append(copy);
+      }
+      list.append(li);
+    }
+    body.append(list);
+  }
+  details.append(body);
+  return details;
+}
+function renderTurn(question, data) {
+  const turn = element("article", undefined, "turn");
+  turn.append(element("div", question, "question"));
+  if (data.outcome === "partial") turn.append(element("p", "Partial answer", "state"));
+  if (data.outcome === "abstain" || data.abstained) turn.append(element("p", "No answer found", "state"));
+  turn.append(renderAnswerText(data.answer || "No answer was returned.", data.citations));
+  turn.append(inspector(question, data));
+  $("conversation").append(turn);
+  $("empty").hidden = true;
+  turn.scrollIntoView({block: "nearest"});
+}
+function resetSession() {
+  epoch++;
+  if (chatRequest) chatRequest.abort();
+  chatRequest = null;
+  closeEvidence();
+  session = sessionId();
+  $("conversation").replaceChildren();
+  $("empty").hidden = false;
+  $("message").value = "";
+  setBusy(false);
+  notice();
+  banner();
+}
+$("new-session").addEventListener("click", () => { resetSession(); $("message").focus(); });
+$("mode").addEventListener("change", () => banner());
+$("answer-mode").addEventListener("change", () => banner());
+async function sendQuestion(question, settings, generation) {
+  const controller = new AbortController();
+  chatRequest = controller;
+  notice("Working…");
+  const response = await fetch("/chat", {
+    method: "POST", headers: {"Content-Type": "application/json"}, signal: controller.signal,
+    body: JSON.stringify({session_id: session, message: question, ...settings})
+  });
+  if (generation !== epoch) return false;
+  if (response.status === 409) {
+    throw new Error("This request has no matching recording or live access is unavailable. Try a recorded conversation or select Keyless fallback.");
+  }
+  if (!response.ok) {
+    if (response.status === 400 || response.status === 422) throw new Error("Check the question and settings, then try again.");
+    throw new Error("The assistant could not complete this request. Please try again.");
+  }
+  const data = await response.json();
+  if (generation !== epoch) return false;
+  renderTurn(question, data);
+  return true;
+}
+function errorMessage(error) {
+  if (error.name === "AbortError") return "";
+  if (error instanceof TypeError) return "The server could not be reached. Check the connection and try again.";
+  return error.message || "Something went wrong. Please try again.";
+}
+$("composer").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (busy) return;
+  const question = $("message").value.trim();
+  if (!question || question.length > 4000) {
+    notice("Enter a question of up to 4,000 characters.");
+    return;
+  }
+  const generation = epoch;
+  const settings = {mode: $("mode").value, answer_mode: $("answer-mode").value, recording: "default"};
+  setBusy(true);
+  try {
+    if (await sendQuestion(question, settings, generation)) $("message").value = "";
+    if (generation === epoch) notice();
+  } catch (error) {
+    if (generation === epoch) notice(errorMessage(error));
+  } finally {
+    if (generation === epoch) { chatRequest = null; setBusy(false); $("message").focus(); }
+  }
+});
+$("message").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    if (!busy) $("composer").requestSubmit();
+  }
+});
+document.querySelectorAll(".example").forEach(button => button.addEventListener("click", async () => {
+  if (busy) return;
+  const questions = examples[button.dataset.example];
+  if (!questions) return;
+  resetSession();
+  const generation = epoch;
+  setBusy(true);
+  banner(true);
+  try {
+    for (const question of questions) {
+      if (!await sendQuestion(question, {mode: "rewrite", answer_mode: "replay", recording: "demo"}, generation)) return;
+    }
+    if (generation === epoch) notice("Recorded conversation completed.");
+  } catch (error) {
+    if (generation === epoch) notice(errorMessage(error));
+  } finally {
+    if (generation === epoch) {
+      chatRequest = null; setBusy(false);
+      // Manual settings remain visible and apply to the next request.
+      banner();
+    }
+  }
+}));
+banner();
+</script>
+</body>
+</html>
