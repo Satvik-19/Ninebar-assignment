@@ -1,0 +1,62 @@
+[
+  {
+    "id": "same_model_revision",
+    "history": [
+      {
+        "q": "Which sensor is in newer AuroraCam 2 boards?",
+        "a": "Sensor X."
+      }
+    ],
+    "question": "What sensor did older boards use before that change?",
+    "rewrite": "What sensor did older AuroraCam 2 boards use before the sensor change?",
+    "source": "rewrite_live"
+  },
+  {
+    "id": "explicit_new_generation",
+    "history": [
+      {
+        "q": "What connector does the AuroraCam 2 use?",
+        "a": "Connector X."
+      }
+    ],
+    "question": "What connector does the AuroraCam 3 use?",
+    "rewrite": "What connector does the AuroraCam 3 use?",
+    "source": "rewrite_live"
+  },
+  {
+    "id": "self_contained",
+    "history": [
+      {
+        "q": "What connector does the AuroraCam 2 use?",
+        "a": "Connector X."
+      }
+    ],
+    "question": "What is the field of view of the AuroraCam 3?",
+    "rewrite": "AuroraCam 3 field of view",
+    "source": "rewrite_live"
+  },
+  {
+    "id": "topic_switch",
+    "history": [
+      {
+        "q": "How do I attach the AuroraCam 2?",
+        "a": "Use a cable."
+      }
+    ],
+    "question": "How do I configure a wireless network?",
+    "rewrite": "How do I configure a wireless network on Raspberry Pi?",
+    "source": "rewrite_live"
+  },
+  {
+    "id": "ambiguous",
+    "history": [
+      {
+        "q": "Compare the AuroraCam 2 and BorealisCam 3.",
+        "a": "Both support video."
+      }
+    ],
+    "question": "How much does it weigh?",
+    "rewrite": "AuroraCam 2 and BorealisCam 3 weight comparison",
+    "source": "rewrite_live"
+  }
+]

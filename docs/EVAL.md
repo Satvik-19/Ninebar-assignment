@@ -1,5 +1,35 @@
 # Evaluation
 
+## Row B development retrieval review
+
+The human-supplied rewrite prompt is evaluated on dev only, with at most four preceding teacher-forced questions and short answers. The current question's answer, evidence snippets and labels are not supplied to the rewriter. Row A is the previously recorded dense baseline; Row B uses the same dense retriever and k=5. Retrieval relevance is separate from citation validity, support, and answer relevance. No test-set evaluation or threshold tuning was performed.
+
+For 13 answerable dev questions, Row A vs B: Recall@3 0.769 vs 0.846; Recall@5 0.846 vs 0.923; MRR 0.631 vs 0.750; Hit@1 0.462 vs 0.615. For five tagged follow-ups: Recall@3 0.400 vs 0.600; Recall@5 0.600 vs 0.800; MRR 0.340 vs 0.650; Hit@1 0.200 vs 0.600. Bootstrap intervals and per-question results are in `eval/results/row_b_dev.json`; this small sample has wide intervals and is not a final test result.
+
+Q-B-03 retrieved the camera-identification evidence at rank 1 after rewriting; Q-C-02 retrieved the Pi 4 15 W USB-C supply row at rank 4. Q-A-02 improved from rank 5 to rank 1. Q-B-02 regressed: the model rewrote the older Camera Module 2 sensor question as a Camera Module v1 question, dropping Recall@5 from 1 to 0. No prompt tuning followed this result. The dev set has no standalone or topic-switch case with supplied history, so empirical behavior on those situations remains unmeasured.
+
+The five actual live rewrite calls had p50 609.8 ms and p95 835.1 ms; offline replay of those calls had p50 15.7 ms and p95 21.5 ms on this run. These small-sample timings are not interchangeable. The original fallback handles failed rewriting; the separate minimal rule-based query helper is not evaluated as B-offline and may leave ambiguous entities unresolved.
+
+Human-reviewed generation findings retained for later: Q-A-21 generalized a packet example into a DHCP default; Q-A-02 added inadequately supported storage claims; Q-B-17 lost the device qualification on CAM0; Q-C-02 contained some supported facts but did not answer the power-supply question. Answer relevance is distinct from factual support.
+
+### Controlled rewrite-prompt comparison
+
+One v2 experiment appends the human-supplied entity-identity instruction to v1; v1 caches and results remain unchanged. Dev-only answerable n=13: A/v1/v2 Recall@3 0.769/0.846/0.923; Recall@5 0.846/0.923/1.000; MRR 0.631/0.750/0.788; Hit@1 0.462/0.615/0.615. Follow-up n=5: Recall@3 0.400/0.600/0.800; Recall@5 0.600/0.800/1.000; MRR 0.340/0.650/0.750; Hit@1 0.200/0.600/0.600. Q-B-02 v2 retains Camera Module 2 and restores the relevant evidence at rank 2; the other four follow-ups retain their v1 metric values. No further prompt tuning occurred; sample size is small and bootstrap intervals are wide.
+
+The separately recorded v2 synthetic diagnostics preserved an older revision within a product and an explicit generation change. They also exposed three failures against the requested behavior: a self-contained question was rephrased; a topic switch acquired an unsupported Raspberry Pi constraint; an ambiguous pronoun was converted to a two-device comparison. These are synthetic diagnostics, not gold metrics or proof of broader model quality. See `eval/results/rewrite_diagnostics_v2_replay.json`.
+
+The brief requires B-offline separately. The previous incomplete helper prepended the last question on a few elliptical patterns and did not explicitly resolve pronouns or replace entities. Its dev-only Recall@3/Recall@5/MRR/Hit@1 were 1.000/1.000/0.795/0.615 overall (n=13) and 1.000/1.000/0.767/0.600 for follow-ups (n=5). This diagnostic is preserved in `eval/results/row_b_offline_dev.json`.
+
+The subsequently implemented deterministic lexical rules attempt unambiguous recent entity carryover, pronoun substitution and explicit entity replacement; unclear or unrecognized references remain unchanged. The completed helper scores 0.769/0.846/0.669/0.538 overall and 0.400/0.600/0.440/0.400 for follow-ups on the same dev metrics. The earlier helper benefited from including the prior question as extra retrieval text, even when it did not resolve the intended entity. The new helper leaves Q-A-02, Q-B-03 and Q-C-02 unresolved and shortens Q-B-02's compound product name; Q-B-02 nonetheless improved from rank 2 to rank 1. It does not meet full general entity-preservation reliability. Retrieval scores do not establish query correctness. See `eval/results/row_b_offline_completed_dev.json`.
+
+The human froze v2 as the official Row B default. Its synthetic limitations remain: the model added an unsupported Raspberry Pi constraint to a topic switch, changed a self-contained question, and turned an ambiguous reference into an unrequested comparison. These are not established as reliably solved.
+
+### Combined offline rewriter
+
+The current rule-based path resolves recognizable unambiguous references and preserves compound names; otherwise it can add the most recent identifiable question as retrieval context for a detected follow-up. It labels results `rule_resolved`, `rule_augmented`, or `rule_original`; augmentation is not a standalone rewrite. Multiple identifiable entities prevent augmentation. The original question remains separate for generation.
+
+One bounded dev-only run of this combined path produced Recall@3/Recall@5/MRR/Hit@1 of 1.000/1.000/0.795/0.615 overall (n=13) and 1.000/1.000/0.767/0.600 for follow-ups (n=5). Compared with the preceding rule-only run, Q-A-02, Q-B-03 and Q-C-02 improved, while Q-B-02 fell from rank 1 to rank 2; Q-A-03 was unchanged. The combined scores match the earlier augmentation-only diagnostic, but Q-B-03 still uses an augmented, not resolved, query. This sample is small and retrieval relevance does not prove intent preservation; compound recognition and follow-up detection remain heuristic. See `eval/results/row_b_offline_combined_dev.json` and retain both previous offline reports.
+
 ## Design and experiment matrix
 
 ## Human-owned gold and teacher-forced history

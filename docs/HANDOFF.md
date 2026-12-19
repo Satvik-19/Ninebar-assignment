@@ -120,3 +120,51 @@
 - Next (max 3, ordered): 1. Human reviews deterministic answer, partial, and historical failure examples in docs/EVAL.md. 2. Human reviews citation support. 3. Decide next work after review.
 - Gotchas: Citation validity is structural, not proof of claim support; fresh and original recordings can differ. Original caches, gold, frozen chunker, 638-point index, and Row A results remain unchanged.
 - Needs human input: Review example claims against cited retrieved chunks; abstention and regression thresholds remain undecided.
+
+### [12] 2026-12-19 11:09 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Build and review Row B rewriting and session context on dev only.
+- Done: Human supplied the prompt and approved four-turn teacher-forced history and public seams; added isolated sessions, cached rewriting, Row B dev comparison, and five rewrite recordings.
+- Files touched: app/conversation/, eval/row_b_dev.py, eval/results/row_b_dev*.json, cache/rewrite_dev/, tests/, AGENT_WORKFLOW.md, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0005-generation-replay.md, this entry.
+- Tests/eval status: 74 tests passed; replay of 17 dev questions with network blocked and no key matched live rewrites, chunk order and metrics; `make eval` fails because its threshold is unset.
+- Dev retrieval: answerable n=13; Recall@5 A 0.846/B 0.923, MRR A 0.631/B 0.750; follow-up n=5 Recall@5 A 0.600/B 0.800. No held-out evaluation.
+- Broken / in progress: Q-B-02 rewrite incorrectly changes Camera Module 2 to v1; standalone/topic-switch behavior with nonempty history is not empirically measured. The basic rule-based helper is not an evaluated B-offline row.
+- Decisions (D-NNN): D-005 records teacher-forced rewriting; threshold decisions remain open.
+- Next (max 3, ordered): 1. Human reviews dev rewrites, regression and retained generation-audit findings. 2. Decide response to Q-B-02 before held-out evaluation. 3. Complete and evaluate a separate offline-rule baseline if required.
+- Gotchas: Dev results do not establish generation or citation support quality; live and replay latency are reported separately. Original caches, Row A and frozen inputs remain unchanged.
+- Needs human input: Review dev regression and authorize any further tuning; held-out evaluation must remain protected until review is complete.
+
+### [13] 2026-12-19 11:19 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Compare one human-directed v2 rewrite prompt with v1 and the existing rule-based helper on dev.
+- Done: Preserved v1; recorded five v2 dev rewrites and five synthetic diagnostics; evaluated the existing B-offline helper without expanding it.
+- Files touched: app/conversation/rewrite.py, app/conversation/row_b.py, eval/row_b_dev.py, eval/rewrite_diagnostics.py, eval/results/, cache/rewrite_dev_v2/, cache/rewrite_diagnostics_v2/, tests/test_rewrite.py, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0005-generation-replay.md, this entry.
+- Tests/eval status: 75 tests passed; v1, v2 and synthetic recordings replayed with network blocked and no key; B-offline also ran offline. Regression gate remains unset.
+- Dev n=13: Recall@5 A/v1/v2/B-offline 0.846/0.923/1.000/1.000; follow-up n=5 0.600/0.800/1.000/1.000. No held-out evaluation.
+- Broken / in progress: v2 synthetic cases changed a standalone question, added a Raspberry Pi constraint on a topic switch, and guessed an ambiguous reference. The rule helper does not truly resolve pronouns or entity changes.
+- Decisions (D-NNN): D-005 documents prompt comparison; selection and score thresholds remain human decisions.
+- Next (max 3, ordered): 1. Human reviews v1/v2 and synthetic failures. 2. Decide prompt version and B-offline scope. 3. Protect held-out test until the approved final evaluation.
+- Gotchas: Five follow-ups and five diagnostics are too few for generalization; B-offline retrieval scores do not establish semantic correctness. No original cache or Row A result changed.
+- Needs human input: Prompt version selection and how to address the incomplete rule-based baseline.
+
+### [14] 2026-12-19 11:25 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Freeze human-approved v2 and implement the required deterministic B-offline rewrite path.
+- Done: V2 is the default; v1 artifacts retained. Added lexical entity carryover, pronoun and replacement rules and evaluated once on dev without an LLM or cache.
+- Files touched: app/conversation/rewrite.py and row_b.py, eval/row_b_dev.py, eval/results/row_b_offline_completed_dev.json, tests/test_rewrite.py and test_row_b.py, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0005-generation-replay.md, this entry.
+- Tests/eval status: 80 tests passed; B-offline ran without a key with network blocked; default v2 replay matched the existing five recordings. `make eval` fails because the regression threshold is unset.
+- Dev n=13 Recall@5 A/v1/v2/old-offline/new-offline 0.846/0.923/1.000/1.000/0.846; follow-up n=5 0.600/0.800/1.000/1.000/0.600.
+- Broken / in progress: Lexical rules miss unresolved references and can shorten compound names; Q-B-02 becomes 'Module 2'. V2 synthetic topic-switch scope addition and ambiguity failures remain.
+- Decisions (D-NNN): D-005 v2 officially frozen by human; no held-out evaluation or prompt tuning.
+- Next (max 3, ordered): 1. Human reviews weak offline rewrites and whether they satisfy the brief. 2. Decide any separate offline improvement without tuning on dev. 3. Review milestone before held-out evaluation.
+- Gotchas: Earlier helper's higher retrieval scores reflect concatenated previous questions, not necessarily correct standalone rewrites; both reports are preserved.
+- Needs human input: Assess whether rule-based limitations are acceptable for submission; select regression and abstention thresholds separately.
+
+### [15] 2026-12-19 11:31 | Agent: codex, model reported by human: GPT-6.1 Terra (Medium) | Tool: Codex | Commit: uncommitted
+- Goal: Combine offline resolution with labelled contextual retrieval fallback and audit submission requirements.
+- Done: Preserved compound entity names, resolved unambiguous references and labelled augmentation; retained both prior offline result artifacts and ran one dev-only comparison.
+- Files touched: app/conversation/rewrite.py, eval/row_b_dev.py, tests/test_rewrite.py and test_row_b.py, eval/results/row_b_offline_combined_dev.json, docs/EVAL.md, docs/DECISIONS.md, docs/adr/0005-generation-replay.md, this entry.
+- Tests/eval status: 83 tests passed; offline B and frozen v2 replay ran without a key with network blocked; all 10 snapshots verified; `make eval` fails because the threshold is unset.
+- Dev n=13: combined B-offline Recall@5 1.000, MRR 0.795; follow-up n=5 Recall@5 1.000, MRR 0.767. No held-out evaluation or prompt tuning.
+- Broken / in progress: Heuristic augmentation is not a standalone rewrite; topic-switch and ambiguous-reference behavior remains imperfect. Full conversational app and official Row B evaluation are unfinished.
+- Decisions (D-NNN): D-005 keeps frozen v2 and documents the labelled offline fallback; threshold choices remain with human.
+- Next (max 3, ordered): 1. Integrate conversation, generation and evaluation with dev calibration. 2. Package offline app/Docker and complete human-reviewed final evaluation. 3. Finish attribution, docs, checks and release.
+- Gotchas: The combined offline result matches the old helper aggregate, not proof of semantic correctness. Existing recordings and results were not overwritten.
+- Needs human input: Choose score and regression thresholds from dev, review citation support and failure analysis, and authorize final held-out evaluation when ready.
