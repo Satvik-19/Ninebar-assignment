@@ -8,4 +8,4 @@ COPY . .
 # Build-time model download and index creation; runtime replay needs no network.
 RUN python -m app.ingestion.run
 EXPOSE 8000
-CMD ["python", "-m", "app.cli", "--serve", "--host", "0.0.0.0"]
+CMD ["python", "-m", "uvicorn", "interactive_server:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log", "--no-proxy-headers"]

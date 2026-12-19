@@ -170,7 +170,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .58); }
             <select id="answer-mode">
               <option value="extractive">Keyless fallback</option>
               <option value="replay">Recorded Gemini answers</option>
-              <option value="live">Live Gemini — requires a local API key</option>
+              <option value="live" disabled>Live Gemini — server configured</option>
             </select>
           </label>
         </div>
@@ -204,8 +204,18 @@ const modes = {
 const answers = {
   extractive: "Keyless fallback: cited excerpts, often partial.",
   replay: "Recorded Gemini answers.",
-  live: "Live Gemini requires a local API key and enabled live configuration."
+  live: "Live Gemini receives your question, recent context and retrieved passages."
 };
+let settingsTouched = false;
+fetch("/capabilities").then(response => response.ok ? response.json() : null).then(data => {
+  if (!data || !data.interactive_live) return;
+  $("answer-mode").querySelector('[value="live"]').disabled = false;
+  if (!settingsTouched && !busy && !$("conversation").children.length) {
+    $("mode").value = "rewrite";
+    $("answer-mode").value = "live";
+    banner();
+  }
+}).catch(() => {}); // Keyless mode remains available if discovery fails.
 function sessionId() {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
   const bytes = new Uint8Array(16);
@@ -410,8 +420,14 @@ function resetSession() {
   banner();
 }
 $("new-session").addEventListener("click", () => { resetSession(); $("message").focus(); });
-$("mode").addEventListener("change", () => banner());
-$("answer-mode").addEventListener("change", () => banner());
+$("mode").addEventListener("change", () => { settingsTouched = true; banner(); });
+$("answer-mode").addEventListener("change", () => {
+  settingsTouched = true;
+  if ($("answer-mode").value === "extractive" && $("mode").value === "rewrite") {
+    $("mode").value = "offline";
+  }
+  banner();
+});
 async function sendQuestion(question, settings, generation) {
   const controller = new AbortController();
   chatRequest = controller;
@@ -424,6 +440,18 @@ async function sendQuestion(question, settings, generation) {
   if (response.status === 409) {
     throw new Error("This request has no matching recording or live access is unavailable. Try a recorded conversation or select Keyless fallback.");
   }
+  if (response.status === 429 || response.status === 503) {
+    const error = await response.json().catch(() => ({}));
+    const messages = {
+      daily_cap: "The shared daily Gemini allowance has been reached. Select Keyless fallback or try tomorrow.",
+      rate_limit: "Request limit reached. Please wait a minute or select Keyless fallback.",
+      server_busy: "Live requests are busy. Please try again shortly or select Keyless fallback.",
+      limiter_unavailable: "Live access is temporarily unavailable. Select Keyless fallback.",
+      client_address_unavailable: "Live access could not verify this request. Select Keyless fallback.",
+      live_unavailable: "Live Gemini is unavailable. Select Keyless fallback or a recorded example."
+    };
+    throw new Error(messages[error.detail] || "Live access is temporarily unavailable. Select Keyless fallback.");
+  }
   if (!response.ok) {
     if (response.status === 400 || response.status === 422) throw new Error("Check the question and settings, then try again.");
     throw new Error("The assistant could not complete this request. Please try again.");
@@ -431,6 +459,13 @@ async function sendQuestion(question, settings, generation) {
   const data = await response.json();
   if (generation !== epoch) return false;
   renderTurn(question, data);
+  if (data.live_warnings && data.live_warnings.length) {
+    notice(data.live_warnings.includes("http_429")
+      ? "Gemini quota was reached. The inspector shows which fallback was used."
+      : "Gemini was unavailable. The inspector shows which fallback was used.");
+  } else if (data.fallback_reason === "malformed_model_output") {
+    notice("Gemini returned an unusable answer. The inspector shows the fallback.");
+  } else notice();
   return true;
 }
 function errorMessage(error) {
@@ -451,7 +486,6 @@ $("composer").addEventListener("submit", async event => {
   setBusy(true);
   try {
     if (await sendQuestion(question, settings, generation)) $("message").value = "";
-    if (generation === epoch) notice();
   } catch (error) {
     if (generation === epoch) notice(errorMessage(error));
   } finally {

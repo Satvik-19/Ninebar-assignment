@@ -2,7 +2,7 @@
 
 A local-first documentation assistant and reproducible evaluation of conversational query rewriting. Makers and support engineers often ask follow-ups such as “What about the Pi 4 Model B?” A dense search on that sentence alone loses the requested attribute. This project compares the original query with a standalone rewrite while keeping the corpus, index, retrieval settings and answer generator fixed.
 
-**[Live Demo](https://ninebar-rag.vercel.app/)** · Public, keyless demonstration
+**[Live Demo](https://ninebar-rag.vercel.app/)** · Public demonstration
 
 The system includes 10 frozen documentation pages, 638 indexed chunks, a browser and CLI, source citations, keyless replay and a separate deterministic rewriting path.
 
@@ -45,10 +45,31 @@ Expand **How this was answered** for the effective query, source IDs, provenance
 
 1. Open the [Live Demo](https://ninebar-rag.vercel.app/) and select a recorded conversation about power, camera sensors or CM5 memory and storage. Each runs two turns with recorded Gemini answers.
 2. Inspect the follow-up rewrite under **How this was answered**. Open a citation to view the exact source passage and heading.
-3. Start a new session and type a question. Manual questions default to conservative keyless extractive answers, which may be partial or abstain. The public deployment has no Gemini key.
+3. Start a new session and type a question. When interactive live access is configured, manual questions default to Gemini rewriting and generation. Otherwise they use conservative keyless extractive answers, which may be partial or abstain.
 4. Compare Rows A and B in the [report](docs/FINAL_REPORT.md). Use the local Docker workflow and replay commands for the reproducible evaluation.
 
-The public demo runs on Vercel's Container runtime. Its recorded conversations demonstrate the Gemini path; arbitrary questions use the local retrieval and extractive path. Docker provides the same application and frozen recordings for independent replay.
+The public demo runs on Vercel's Container runtime. Recorded conversations always use the bundled recordings. Docker provides the same application and frozen recordings for independent replay.
+
+### Interactive live deployment
+
+Create a single-region Upstash Redis database on the free plan with eviction disabled. Use the same database and limits for every instance of this deployment. In Vercel Project Settings → Environment Variables, configure Production:
+
+| Variable | Value |
+|---|---|
+| `INTERACTIVE_LIVE_ENABLED` | `1` |
+| `GEMINI_API_KEY` | Secret, restricted to the Gemini API |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` |
+| `UPSTASH_REDIS_REST_URL` | HTTPS REST endpoint from the database |
+| `UPSTASH_REDIS_REST_TOKEN` | Secret read/write REST token |
+| `LIVE_RATE_LIMIT_SECRET` | Secret random value of at least 32 characters |
+| `LIVE_DAILY_CALL_CAP` | `100` (example daily upstream-call budget) |
+| `LIVE_REQUESTS_PER_MINUTE` | `5` (per IP) |
+| `REPLAY` | `1` |
+| `PORT` | `8000` |
+
+Enable access to Vercel system environment variables and redeploy. Keep secrets in server-side settings only. Disable live access with `INTERACTIVE_LIVE_ENABLED=0` and redeploy. The container entry point provides live interaction independently of the official recording guard. Each live request atomically reserves two calls for a rewrite and answer, even when fewer are needed. Reservations reset at UTC midnight; no upstream retries are made. Redis errors deny live access. Keep eviction disabled and do not reset the database during the day, since either can erase the budget counter. The cap counts calls, not tokens or currency. Use provider-side quotas as an additional safeguard.
+
+Live questions, recent session context and retrieved passages are sent to Gemini. Interactive outputs are not written to recording caches. Sessions retain at most four turns in bounded, expiring instance memory and may be lost across container instances or restarts. Recorded examples and keyless extraction remain available without the live configuration.
 
 ## Architecture
 
@@ -140,12 +161,12 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m app.cli --serve
 ```
 
-The initial ingestion downloads embedding weights if absent. Keep `REPLAY=1` for keyless operation. A local key is only needed for explicitly enabled live generation. On Unix use `.venv/bin/python` and the same module commands. With Make installed, `make ingest`, `make test`, `make eval` and `make run` provide shortcuts.
+The initial ingestion downloads embedding weights if absent. Keep `REPLAY=1` for keyless operation. For the deployment entry point, run `python -m uvicorn interactive_server:app --host 127.0.0.1 --port 8000 --no-proxy-headers`. Interactive live access requires the configuration above. On Unix use `.venv/bin/python` and the same module commands. With Make installed, `make ingest`, `make test`, `make eval` and `make run` provide shortcuts.
 
 ## API and CLI
 
 - `GET /health` returns `{"status":"ok"}`.
-- `POST /chat` accepts `session_id`, `message`, `mode` (baseline, rewrite, offline), `answer_mode` (extractive, replay, live), and `recording` (default or demo). Compose and the public demo support recorded replay and keyless extraction. Local live mode requires `REPLAY=0`, a local `GEMINI_API_KEY`, the frozen model configuration and a Git checkout that passes the committed freeze guard. Live calls can write to the demo cache directories; use a separate local checkout.
+- `POST /chat` accepts `session_id`, `message`, `mode` (baseline, rewrite, offline), `answer_mode` (extractive, replay, live), and `recording` (default or demo). The deployment entry point enables live interaction only with the shared limiter configured. Official recording continues to require the committed freeze guard.
 - `GET /sources/{chunk_id}` returns the frozen source text and metadata.
 
 ```json

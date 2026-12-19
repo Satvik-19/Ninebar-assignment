@@ -302,3 +302,9 @@
 - Status: The owner-approved citation review supersedes the pending status in entry [25]. Attribution and release approval were recorded before the original submission tag.
 - Verification: Read existing reports and caches and performed focused offline parser and bootstrap checks. No model calls, evaluation reruns or implementation changes.
 - Next: Owner review of the documentation diff.
+
+### [29] 2026-12-19 | Agent: codex | Tool: Codex | Commit: uncommitted
+- Goal: Enable bounded interactive Gemini access in the deployment container.
+- Done: Added a separate non-recording live path, shared Redis budget reservations, request limits, expiring session history and capability-aware defaults. Official recording guards and frozen artifacts remain unchanged.
+- Verification: Mocked live requests and limiter failures; no Gemini calls were made. Deployment requires owner-provided server-side credentials and a shared Redis database.
+- Next: Review the changes and configure the deployment using the README instructions.
